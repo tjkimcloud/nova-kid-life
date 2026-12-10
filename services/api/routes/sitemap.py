@@ -1,5 +1,5 @@
 """
-GET /sitemap — returns all published event slugs for Next.js static sitemap generation.
+GET /sitemap, returns all published event slugs for Next.js static sitemap generation.
 
 Used by apps/web at build time to generate /events/[slug] static params.
 Also returns pokemon event slugs for /pokemon/events/[slug].

@@ -8,7 +8,7 @@ import { EventDetailClient } from './EventDetailClient'
 
 function buildSeoTitle(event: Event): string {
   const city    = extractCity(event)
-  const suffix  = ` — ${city}, VA`
+  const suffix  = `, ${city}, VA`
   const maxTitle = 60 - suffix.length
   const title   = event.title.length > maxTitle
     ? event.title.slice(0, maxTitle - 1) + '…'
@@ -51,7 +51,7 @@ export async function generateStaticParams() {
     const slugs = items.map((item) => (typeof item === 'string' ? item : item.slug))
     if (slugs.length > 0) return slugs.map((slug) => ({ slug }))
   } catch {
-    // API unavailable at build time — fall through to placeholder
+    // API unavailable at build time, fall through to placeholder
   }
   // Next.js requires at least one entry for static export.
   // The placeholder slug hits notFound() in the page component.
@@ -87,7 +87,7 @@ export async function generateMetadata(
       twitter: { card: 'summary_large_image' },
     }
   } catch {
-    return { title: 'Event — Northern Virginia | NovaKidLife' }
+    return { title: 'Event, Northern Virginia | NovaKidLife' }
   }
 }
 

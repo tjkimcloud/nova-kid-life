@@ -1,4 +1,4 @@
-# Architectural Decision Records — NovaKidLife
+# Architectural Decision Records, NovaKidLife
 
 Format: ADR-NNN | Title | Status | Date
 
@@ -14,15 +14,15 @@ The frontend is a Next.js 14 app. Vercel is the default deployment target for Ne
 Deploy as a static export to S3 + CloudFront.
 
 ### Rationale
-- **Portfolio:** Project is explicitly an AWS portfolio piece — all infrastructure should live in AWS
+- **Portfolio:** Project is explicitly an AWS portfolio piece, all infrastructure should live in AWS
 - **Cost:** Vercel Pro is ~$20/mo; S3 + CloudFront for a small site is <$2/mo at this traffic level
 - **Control:** Full control over cache headers, CDN behavior, and invalidation strategy
 - **Lock-in:** Avoids Vercel-specific features (ISR, Edge Functions) that don't translate to other platforms
 - **SSR not needed:** Events data changes ~daily; static export with daily rebuilds is sufficient
 
 ### Trade-offs Accepted
-- No ISR (Incremental Static Regeneration) — full rebuild on content changes
-- No Vercel preview deployments — must configure manually in GitHub Actions
+- No ISR (Incremental Static Regeneration), full rebuild on content changes
+- No Vercel preview deployments, must configure manually in GitHub Actions
 - More infrastructure to manage (2 Terraform resources vs. zero)
 
 ---
@@ -38,13 +38,13 @@ Use SQS queues between pipeline stages with DLQs for failed messages.
 
 ### Rationale
 - **Decoupling:** Each stage scales independently; image-gen Lambda can lag without blocking scraper
-- **Retry logic:** SQS provides built-in retry with configurable visibility timeout — no custom retry code
+- **Retry logic:** SQS provides built-in retry with configurable visibility timeout, no custom retry code
 - **DLQ:** Failed events park in DLQ for inspection, not silently dropped
 - **Cost:** SQS is essentially free at this volume (<$1/month for millions of messages)
 - **Simplicity:** Step Functions adds visual appeal but significant complexity overhead for a solo project
 
 ### Trade-offs Accepted
-- No native ordering guarantees (Standard Queue) — acceptable since events are independent
+- No native ordering guarantees (Standard Queue), acceptable since events are independent
 - Debugging pipeline failures requires checking SQS + CloudWatch together
 
 ---
@@ -83,13 +83,13 @@ Use Supabase (PostgreSQL).
 
 ### Rationale
 - **Query flexibility:** Event discovery requires complex filtering (date range, location radius, age range, tags). SQL is dramatically easier than DynamoDB filter expressions
-- **pgvector:** Semantic search ("outdoor activities for toddlers") requires vector similarity — pgvector is a first-class Supabase extension; DynamoDB has no native vector search
+- **pgvector:** Semantic search ("outdoor activities for toddlers") requires vector similarity, pgvector is a first-class Supabase extension; DynamoDB has no native vector search
 - **Managed auth:** Supabase Auth handles newsletter subscription auth if added later
 - **Development speed:** Supabase dashboard, auto-generated API, and SQL editor are far faster for a solo developer than DynamoDB + PartiQL
 - **Cost:** Supabase free tier handles early-stage traffic; Pro is $25/mo when needed
 
 ### Trade-offs Accepted
-- Not "pure AWS" — Supabase is an external service
+- Not "pure AWS", Supabase is an external service
 - PostgreSQL connection pooling must be managed at Lambda cold-start (use pgBouncer or Supabase connection pooler)
 
 ---
@@ -101,11 +101,11 @@ Use Supabase (PostgreSQL).
 Next.js supports SSR, ISR, and static export. Event data changes daily. Static export generates HTML at build time.
 
 ### Decision
-Use `output: 'export'` — full static export, rebuilt daily via CI/CD.
+Use `output: 'export'`, full static export, rebuilt daily via CI/CD.
 
 ### Rationale
 - **Performance:** Pre-rendered HTML = fastest possible TTFB from CloudFront edge
-- **Cost:** No server compute — just S3 + CloudFront
+- **Cost:** No server compute, just S3 + CloudFront
 - **Simplicity:** No Lambda@Edge, no Node.js server, no cold starts for page renders
 - **SEO:** Static HTML is the gold standard for search engine crawlability
 - **Rebuild cadence:** Daily scrape → daily rebuild → content freshness is acceptable (events don't change hour-to-hour)
@@ -128,7 +128,7 @@ Run Supabase locally via Docker + Supabase CLI for all development. Migrate to a
 ### Rationale
 - **Standard workflow:** Local-first is Supabase's own recommended dev pattern
 - **Free and unlimited:** No tier limits, no cost during development
-- **Same tooling:** Migrations written locally apply identically to cloud — `supabase db push` at launch
+- **Same tooling:** Migrations written locally apply identically to cloud, `supabase db push` at launch
 - **Docker already installed:** No additional tooling cost
 - **Offline capable:** Development works without internet
 
@@ -173,4 +173,4 @@ Terraform with S3 backend and DynamoDB state locking.
 
 ### Trade-offs Accepted
 - HCL syntax is less familiar than TypeScript (CDK)
-- No native Lambda packaging — must zip manually (or use `archive_file` data source)
+- No native Lambda packaging, must zip manually (or use `archive_file` data source)

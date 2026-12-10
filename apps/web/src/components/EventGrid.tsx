@@ -73,7 +73,7 @@ function EventRow({ event }: { event: Event }) {
         href={href}
         className="flex items-start gap-3 px-4 py-3.5 hover:bg-primary-50/40 transition-colors group"
       >
-        {/* Time badge — hidden for deals (start_at is scrape timestamp, not event time) */}
+        {/* Time badge, hidden for deals (start_at is scrape timestamp, not event time) */}
         <span
           className="shrink-0 w-[64px] text-[11px] font-bold font-body pt-0.5 text-right leading-tight whitespace-nowrap"
           style={{ color: 'var(--orange)' }}

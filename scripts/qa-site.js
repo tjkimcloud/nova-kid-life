@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * qa-site.js — Comprehensive site QA for novakidlife.com
+ * qa-site.js, Comprehensive site QA for novakidlife.com
  *
  * Checks every user-facing concern:
  *  - All pages load without error
@@ -32,7 +32,7 @@ const JSON_OUT   = process.argv.includes('--json')
 const SAMPLE_IDX = process.argv.indexOf('--sample')
 const SAMPLE_N   = SAMPLE_IDX !== -1 ? parseInt(process.argv[SAMPLE_IDX + 1] || '30', 10) : 30
 
-// Known aggregator domains — registration_url should NEVER point here
+// Known aggregator domains, registration_url should NEVER point here
 const AGGREGATORS = [
   'dullesmoms.com', 'patch.com', 'macaronikid.com', 'mommypoppins.com',
   'dcmetromoms.com', 'kidsandkaboodle.com', 'funinfairfaxva.com',
@@ -142,7 +142,7 @@ async function checkHomepage() {
     ]
     for (const [label, needle] of checks) {
       if (body.includes(needle)) ok(label)
-      else bad(`Homepage — ${label} not found`, CATEGORIES.BROKEN_PAGES)
+      else bad(`Homepage, ${label} not found`, CATEGORIES.BROKEN_PAGES)
     }
     if (visible.includes('Page not found'))
       bad(`Homepage shows "Page not found"`, CATEGORIES.BROKEN_PAGES)
@@ -154,8 +154,8 @@ async function checkHomepage() {
       if (r.status >= 300 && r.status < 400 && r.location?.includes('https'))
         ok('HTTP → HTTPS redirect works')
       else if (r.status === 200)
-        warning('http:// is not redirecting to https:// — CloudFront may be misconfigured')
-    } catch { /* ignore — DNS may not resolve http */ }
+        warning('http:// is not redirecting to https://, CloudFront may be misconfigured')
+    } catch { /* ignore, DNS may not resolve http */ }
 
   } catch (e) {
     bad(`Homepage fetch failed: ${e.message}`, CATEGORIES.BROKEN_PAGES)
@@ -175,7 +175,7 @@ async function checkEventsPage() {
       bad(`Events page shows "Page not found"`, CATEGORIES.BROKEN_PAGES)
     else ok('Events page has no "Page not found"')
 
-    // Note: tabs (Local Events / Deals) are client-rendered — not checkable in static HTML
+    // Note: tabs (Local Events / Deals) are client-rendered, not checkable in static HTML
   } catch (e) {
     bad(`Events page fetch failed: ${e.message}`, CATEGORIES.BROKEN_PAGES)
   }
@@ -192,7 +192,7 @@ async function checkNoPastEvents() {
     if (status !== 200) { bad(`API HTTP ${status}`, CATEGORIES.PAST_EVENTS); return }
     const data = JSON.parse(body)
     const items = data.items ?? []
-    if (items.length === 0) { warning('No events returned — cannot check for past events'); return }
+    if (items.length === 0) { warning('No events returned, cannot check for past events'); return }
 
     const now = Date.now()
     const pastEvents = items.filter(ev => {
@@ -204,11 +204,11 @@ async function checkNoPastEvents() {
       ok(`No past events in feed (${items.length} events checked)`)
     } else {
       bad(
-        `${pastEvents.length} past event(s) visible in feed — users will see expired content`,
+        `${pastEvents.length} past event(s) visible in feed, users will see expired content`,
         CATEGORIES.PAST_EVENTS
       )
       pastEvents.slice(0, 5).forEach(ev => {
-        if (!JSON_OUT) console.log(`     → "${ev.title?.slice(0, 50)}" — started ${ev.start_at}`)
+        if (!JSON_OUT) console.log(`     → "${ev.title?.slice(0, 50)}", started ${ev.start_at}`)
       })
     }
 
@@ -219,7 +219,7 @@ async function checkNoPastEvents() {
     })
     if (expiredEndAt.length > 0) {
       bad(
-        `${expiredEndAt.length} event(s) with past end_at still visible — archive migration may need re-run`,
+        `${expiredEndAt.length} event(s) with past end_at still visible, archive migration may need re-run`,
         CATEGORIES.PAST_EVENTS
       )
     } else {
@@ -248,7 +248,7 @@ async function checkRegistrationUrls() {
     const aggExamples = []
     const deadExamples = []
 
-    // Check for aggregator URLs (sync — fast)
+    // Check for aggregator URLs (sync, fast)
     for (const ev of items) {
       const reg = ev.registration_url
       if (!reg) { nullCount++; continue }
@@ -272,7 +272,7 @@ async function checkRegistrationUrls() {
     }
 
     if (nullCount > items.length * 0.5)
-      warning(`${nullCount}/${items.length} events have no registration_url — users have no way to learn more`, CATEGORIES.REG_URLS)
+      warning(`${nullCount}/${items.length} events have no registration_url, users have no way to learn more`, CATEGORIES.REG_URLS)
     else
       ok(`${goodCount} events have valid registration URLs (${nullCount} have none)`)
 
@@ -302,7 +302,7 @@ async function checkRegistrationUrls() {
 
 // ── Check: Event time sanity ──────────────────────────────────────────────────
 // If the scraper didn't capture times, start_at defaults to midnight UTC.
-// In ET (UTC-4/5) that becomes 7pm or 8pm — a consistent wrong time.
+// In ET (UTC-4/5) that becomes 7pm or 8pm, a consistent wrong time.
 // Threshold: if >60% of events start exactly at midnight UTC, flag it.
 
 async function checkEventTimes() {
@@ -318,15 +318,15 @@ async function checkEventTimes() {
     const pct = midnight.length / items.length
 
     if (pct < 0.5) {
-      ok(`Event times look healthy — only ${midnight.length}/${items.length} (${Math.round(pct*100)}%) are midnight UTC`)
+      ok(`Event times look healthy, only ${midnight.length}/${items.length} (${Math.round(pct*100)}%) are midnight UTC`)
     } else if (pct < 0.8) {
       warning(
-        `${midnight.length}/${items.length} events (${Math.round(pct*100)}%) have midnight UTC start times — scraper may not be capturing event times`,
+        `${midnight.length}/${items.length} events (${Math.round(pct*100)}%) have midnight UTC start times, scraper may not be capturing event times`,
         CATEGORIES.TIMES
       )
     } else {
       bad(
-        `${midnight.length}/${items.length} events (${Math.round(pct*100)}%) start at midnight UTC — all times are likely wrong`,
+        `${midnight.length}/${items.length} events (${Math.round(pct*100)}%) start at midnight UTC, all times are likely wrong`,
         CATEGORIES.TIMES
       )
     }
@@ -347,7 +347,7 @@ async function checkImageUrls() {
     const data = JSON.parse(body)
     const items = (data.items ?? []).filter(ev => ev.image_url)
 
-    if (items.length === 0) { warning('No events have image_url — images may not be generating'); return }
+    if (items.length === 0) { warning('No events have image_url, images may not be generating'); return }
 
     const sample = shuffle([...items]).slice(0, 8)
     let good = 0, broken = 0
@@ -374,7 +374,7 @@ async function checkImageUrls() {
     // Also check: how many events have NO image at all?
     const noImage = (data.items ?? []).filter(ev => !ev.image_url)
     if (noImage.length > 0)
-      warning(`${noImage.length}/${data.items.length} events have no image_url — image pipeline may have gaps`, CATEGORIES.IMAGES)
+      warning(`${noImage.length}/${data.items.length} events have no image_url, image pipeline may have gaps`, CATEGORIES.IMAGES)
     else
       ok(`All ${data.items.length} events have an image_url`)
 
@@ -418,7 +418,7 @@ async function checkFiltersAndTabs() {
     { label: 'Category: sports',      url: `${API}/events?section=main&category=sports&limit=5` },
   ]
 
-  // Run sequentially — parallel requests overwhelm the cold Lambda instance
+  // Run sequentially, parallel requests overwhelm the cold Lambda instance
   // and cause false 500s. Warm Lambda is <500ms; cold start ~3-5s.
   for (const { label, url } of tests) {
     try {
@@ -495,7 +495,7 @@ async function checkEventDetailPages(slugs) {
 
       // Check registration URL isn't an aggregator
       if (isAggregator(ev.registration_url)) {
-        bad(`"${ev.title?.slice(0, 40)}" — registration_url is aggregator: ${ev.registration_url?.slice(0,60)}`, CATEGORIES.REG_URLS)
+        bad(`"${ev.title?.slice(0, 40)}", registration_url is aggregator: ${ev.registration_url?.slice(0,60)}`, CATEGORIES.REG_URLS)
       } else {
         ok(`API data OK: "${ev.title?.slice(0, 40)}"`)
       }
@@ -580,7 +580,7 @@ const API_ARTIFACTS = [
   { pattern: /&amp;lt;/,    label: 'triple-escaped entity' },
 ]
 
-// HTML numeric entities in plain text fields (titles, venue names) —
+// HTML numeric entities in plain text fields (titles, venue names) -
 // these should have been decoded by the scraper (e.g. &#038; → &, &#8217; → ')
 const TITLE_ENTITY_PATTERN = /&#\d+;|&amp;|&quot;|&apos;/
 
@@ -591,7 +591,7 @@ async function checkDescriptionQuality() {
     if (status !== 200) { bad(`API HTTP ${status}`, CATEGORIES.DESCRIPTIONS); return }
     const data = JSON.parse(body)
     const items = data.items ?? []
-    if (items.length === 0) { warning('No events returned — skipping description check'); return }
+    if (items.length === 0) { warning('No events returned, skipping description check'); return }
 
     // Check titles and venue names for un-decoded HTML entities
     let titleEntityCount = 0
@@ -612,7 +612,7 @@ async function checkDescriptionQuality() {
       const hits = API_ARTIFACTS.filter(({ pattern }) => pattern.test(desc))
       if (hits.length) {
         dirty++
-        bad(`"${ev.title?.slice(0, 40)}" — ${hits.map(h => h.label).join(', ')}`, CATEGORIES.DESCRIPTIONS)
+        bad(`"${ev.title?.slice(0, 40)}", ${hits.map(h => h.label).join(', ')}`, CATEGORIES.DESCRIPTIONS)
       } else {
         clean++
       }
@@ -638,7 +638,7 @@ async function checkBlogPages() {
     if (status !== 200) return bad(`/blog HTTP ${status}`, CATEGORIES.BROKEN_PAGES)
     ok(`/blog HTTP 200`)
     if (stripScripts(body).includes('Page not found')) bad('/blog shows "Page not found"', CATEGORIES.BROKEN_PAGES)
-    else ok('/blog — no "Page not found"')
+    else ok('/blog, no "Page not found"')
   } catch (e) { bad(`/blog fetch failed: ${e.message}`, CATEGORIES.BROKEN_PAGES); return }
 
   try {
@@ -655,8 +655,8 @@ async function checkBlogPages() {
         const visible = stripScripts(b)
         if (visible.includes('Page not found')) { bad(`/blog/${slug} shows "Page not found"`, CATEGORIES.BROKEN_PAGES); return }
         const hits = RENDER_ARTIFACTS.filter(({ pattern }) => pattern.test(b))
-        if (hits.length) bad(`/blog/${slug} — ${hits.map(h => h.label).join(', ')}`, CATEGORIES.DESCRIPTIONS)
-        else ok(`/blog/${slug} — clean`)
+        if (hits.length) bad(`/blog/${slug}, ${hits.map(h => h.label).join(', ')}`, CATEGORIES.DESCRIPTIONS)
+        else ok(`/blog/${slug}, clean`)
       } catch (e) {
         bad(`/blog/${slug} failed: ${e.message}`, CATEGORIES.BROKEN_PAGES)
       }
@@ -686,8 +686,8 @@ async function checkSeoMetadata() {
         ['meta description', /name="description"/],
       ]
       for (const [name, pattern] of seoChecks) {
-        if (pattern.test(body)) ok(`${label} — ${name}`)
-        else bad(`${label} — missing ${name}`, CATEGORIES.SEO)
+        if (pattern.test(body)) ok(`${label}, ${name}`)
+        else bad(`${label}, missing ${name}`, CATEGORIES.SEO)
       }
     } catch (e) {
       bad(`${label} SEO check failed: ${e.message}`, CATEGORIES.SEO)
@@ -704,7 +704,7 @@ async function checkScraperFreshness() {
     if (status !== 200) { bad(`API HTTP ${status}`, CATEGORIES.SCRAPER); return }
     const data = JSON.parse(body)
     const items = data.items ?? []
-    if (items.length === 0) { bad('No events in feed — scraper may be down', CATEGORIES.SCRAPER); return }
+    if (items.length === 0) { bad('No events in feed, scraper may be down', CATEGORIES.SCRAPER); return }
 
     const now = Date.now()
     const twoWeeks = now + 14 * 24 * 60 * 60 * 1000
@@ -712,11 +712,11 @@ async function checkScraperFreshness() {
       const t = new Date(ev.start_at).getTime()
       return t > now && t < twoWeeks
     })
-    if (upcoming.length > 0) ok(`${upcoming.length} events in next 14 days — scraper is active`)
-    else bad('No events found in next 14 days — scraper may be stale or down', CATEGORIES.SCRAPER)
+    if (upcoming.length > 0) ok(`${upcoming.length} events in next 14 days, scraper is active`)
+    else bad('No events found in next 14 days, scraper may be stale or down', CATEGORIES.SCRAPER)
 
     // Check total event count isn't dropping fast
-    if (data.total < 50) warning(`Only ${data.total} total events — unusually low, scraper may have issues`, CATEGORIES.SCRAPER)
+    if (data.total < 50) warning(`Only ${data.total} total events, unusually low, scraper may have issues`, CATEGORIES.SCRAPER)
     else ok(`${data.total} total events in feed`)
   } catch (e) {
     bad(`Scraper freshness check failed: ${e.message}`, CATEGORIES.SCRAPER)
@@ -727,7 +727,7 @@ async function checkScraperFreshness() {
 
 function checkApiLatency() {
   section('API Latency')
-  // Lambda cold starts take 3-5s on first daily invocation — expected.
+  // Lambda cold starts take 3-5s on first daily invocation, expected.
   // Warm responses should be <1s. Fail threshold is generous for cold starts.
   const WARN_MS = 5000, FAIL_MS = 12000
   let checked = 0, slow = 0
@@ -746,7 +746,7 @@ function checkApiLatency() {
 async function main() {
   const start = Date.now()
   if (!JSON_OUT) {
-    console.log(`\n🔍 NovaKidLife Site QA — ${new Date().toISOString()}`)
+    console.log(`\n🔍 NovaKidLife Site QA, ${new Date().toISOString()}`)
     console.log(`   Mode: ${FAST ? 'fast' : `full (sampling ${SAMPLE_N} slugs)`}`)
   }
 

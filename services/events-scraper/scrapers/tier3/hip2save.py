@@ -1,5 +1,5 @@
 """
-Tier 3 — Hip2Save restaurant and family deal scraper.
+Tier 3, Hip2Save restaurant and family deal scraper.
 """
 from __future__ import annotations
 
@@ -103,7 +103,7 @@ class Hip2SaveScraper(BaseScraper):
         raw = json.loads(response.choices[0].message.content)
         items = raw if isinstance(raw, list) else raw.get("deals", [])
         now = datetime.now(timezone.utc)
-        # Deals have no meaningful start time — anchor to today's midnight UTC
+        # Deals have no meaningful start time, anchor to today's midnight UTC
         # so they never display the Lambda run timestamp as a "time".
         today_midnight = now.replace(hour=0, minute=0, second=0, microsecond=0)
         deals = []

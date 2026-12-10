@@ -1,5 +1,5 @@
 """
-quality-agent Lambda — post-scrape event filter + source scorecard.
+quality-agent Lambda, post-scrape event filter + source scorecard.
 
 Triggered by: EventBridge (daily 6:15 AM EST, 15 min after scraper)
               or manual: {"mode": "full"} | {"mode": "score_only"}
@@ -41,7 +41,7 @@ _NOVA_KEYWORDS = [
 ]
 
 _RELEVANCE_SYSTEM = """You are a relevance filter for NovaKidLife, a family events platform
-serving Northern Virginia (NoVA) — Fairfax, Arlington, Loudoun, Prince William counties
+serving Northern Virginia (NoVA), Fairfax, Arlington, Loudoun, Prince William counties
 and cities including Alexandria, Reston, Herndon, McLean, Vienna, Falls Church, Leesburg,
 Ashburn, Sterling, Chantilly, Centreville, Manassas, Woodbridge, Dulles.
 
@@ -64,7 +64,7 @@ Scoring guide:
 - 0.0–0.2: Wrong geography (Louisville, etc.) OR completely irrelevant to families
 
 Set keep=false only for score < 0.3.
-National kids deals from major chains (Chick-fil-A, etc.) score 0.4 — borderline keep=true."""
+National kids deals from major chains (Chick-fil-A, etc.) score 0.4, borderline keep=true."""
 
 
 def _load_secrets() -> None:
@@ -130,7 +130,7 @@ def _fetch_recent_events(hours: int = 26) -> list[dict]:
 
 
 def _quick_nova_check(event: dict) -> bool:
-    """Fast keyword check before calling AI — skip AI for obviously local events."""
+    """Fast keyword check before calling AI, skip AI for obviously local events."""
     text = " ".join([
         event.get("title", ""),
         event.get("location_text", ""),
@@ -210,7 +210,7 @@ def _update_source_metrics(
     removed: int,
     nova_score: float,
 ) -> None:
-    """Upsert source metrics — rolling average nova score."""
+    """Upsert source metrics, rolling average nova score."""
     # Fetch existing row
     resp = httpx.get(
         f"{_SUPABASE_URL}/rest/v1/scraper_metrics?source_name=eq.{source_name}",

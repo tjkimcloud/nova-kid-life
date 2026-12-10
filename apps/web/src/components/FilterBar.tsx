@@ -84,7 +84,7 @@ export function FilterBar({ filters, categories, totalCount, onChange, hideDateP
   return (
     <div className="flex flex-col gap-3">
       <div className="flex flex-wrap items-center gap-2">
-        {/* Date presets — hidden on tabs where date filtering is irrelevant */}
+        {/* Date presets, hidden on tabs where date filtering is irrelevant */}
         {!hideDatePresets && DATE_PRESETS.map(({ key, label }) => (
           <button
             key={key}

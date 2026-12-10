@@ -55,7 +55,7 @@ SAMPLE_EVENTS = [
     },
     {
         "title": "NoVa Kids Coding Workshop",
-        "short_description": "Intro to Scratch programming. No experience needed — just curiosity!",
+        "short_description": "Intro to Scratch programming. No experience needed, just curiosity!",
         "location_text": "McLean, VA",
         "age_range": "7–12 years",
         "tags": ["educational", "indoor", "technology"],

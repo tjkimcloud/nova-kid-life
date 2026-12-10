@@ -105,7 +105,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     ],
   }
 
-  // Event schemas (nested — one per event in the post)
+  // Event schemas (nested, one per event in the post)
   const eventSchemas = post.events.map(e => ({
     '@context': 'https://schema.org',
     '@type':    'Event',
@@ -189,7 +189,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             dangerouslySetInnerHTML={{ __html: renderMarkdown(post.content) }}
           />
 
-          {/* Event cards grid — visual anchor for the events mentioned in the post */}
+          {/* Event cards grid, visual anchor for the events mentioned in the post */}
           {post.events.length > 0 && (
             <section className="mt-14 pt-10 border-t border-secondary-100" aria-label="Events in this guide">
               <h2 className="text-xl font-heading font-bold text-secondary-800 mb-6">

@@ -1,6 +1,6 @@
 ---
 name: next-15-patterns
-description: Next.js 15 static export patterns and gotchas for NovaKidLife — generateStaticParams, params Promise type, notFound() placement, force-static, client component rules, Suspense boundaries, TypeScript error table, runtime issues, and required build-time environment variables. Reference file for writing correct App Router code.
+description: Next.js 15 static export patterns and gotchas for NovaKidLife, generateStaticParams, params Promise type, notFound() placement, force-static, client component rules, Suspense boundaries, TypeScript error table, runtime issues, and required build-time environment variables. Reference file for writing correct App Router code.
 triggers:
   - generateStaticParams
   - params Promise
@@ -20,11 +20,11 @@ For the build checklist, see `qa-build.md`.
 
 ---
 
-## 1. Dynamic Route — `generateStaticParams` Required
+## 1. Dynamic Route, `generateStaticParams` Required
 
 **Error:** `Page "/path/[slug]" is missing "generateStaticParams()"`
 
-Every `[slug]` route MUST export `generateStaticParams`. Never return an empty array — Next.js 15 rejects it.
+Every `[slug]` route MUST export `generateStaticParams`. Never return an empty array, Next.js 15 rejects it.
 
 ```tsx
 export const dynamicParams = false  // required alongside generateStaticParams
@@ -38,14 +38,14 @@ export async function generateStaticParams() {
     const slugs = data.slugs ?? []
     if (slugs.length > 0) return slugs.map((slug: string) => ({ slug }))
   } catch { /* API unavailable at build time */ }
-  // Must return at least 1 entry — empty array is rejected by Next.js 15
+  // Must return at least 1 entry, empty array is rejected by Next.js 15
   return [{ slug: '_placeholder' }]
 }
 ```
 
 ---
 
-## 2. `notFound()` Inside `try/catch` — Swallowed
+## 2. `notFound()` Inside `try/catch`, Swallowed
 
 **Error:** Page renders blank or throws unexpected error instead of 404.
 
@@ -117,7 +117,7 @@ Remove `async headers()` from `next.config.js`. Set all cache/security headers a
 ## 6. Forms Must Be Client Components
 
 HTML `<form>` with `onSubmit`, `useState`, or any interactivity must be `'use client'`.
-Do NOT use `action="/api/..."` — there is no API server in static export. POST to `NEXT_PUBLIC_API_URL` from a client component.
+Do NOT use `action="/api/..."`, there is no API server in static export. POST to `NEXT_PUBLIC_API_URL` from a client component.
 
 ---
 
@@ -132,7 +132,7 @@ Wrap any `'use client'` component using `useSearchParams` in `<Suspense>` from i
 export default function EventsPage() {
   return (
     <Suspense fallback={<EventGridSkeleton />}>
-      <EventsClient />    {/* 'use client' — uses useSearchParams */}
+      <EventsClient />    {/* 'use client', uses useSearchParams */}
     </Suspense>
   )
 }
@@ -144,7 +144,7 @@ export default function EventsPage() {
 
 | Error | Fix |
 |-------|-----|
-| `Property 'x' does not exist on type 'never'` | `notFound()` return type is `never` — check control flow above |
+| `Property 'x' does not exist on type 'never'` | `notFound()` return type is `never`, check control flow above |
 | `Type 'null' is not assignable to type 'Event'` | Use `.catch(() => null)` + null guard |
 | `Object is possibly 'null'` | Add null check or `!` if you're certain |
 | `Cannot find module '@/...'` | Check `tsconfig.json` path alias and file exists |
@@ -153,7 +153,7 @@ export default function EventsPage() {
 
 ---
 
-## Runtime Issues (won't fail build — break UX)
+## Runtime Issues (won't fail build, break UX)
 
 | Issue | Location | Fix |
 |-------|----------|-----|
@@ -167,11 +167,11 @@ export default function EventsPage() {
 
 ## Environment Variables Required at Build Time
 
-Any `NEXT_PUBLIC_` variable not set at build time becomes `undefined` in the bundle — silently breaks features.
+Any `NEXT_PUBLIC_` variable not set at build time becomes `undefined` in the bundle, silently breaks features.
 
 | Variable | Used for | Required at build? |
 |----------|----------|--------------------|
-| `NEXT_PUBLIC_API_URL` | API calls, newsletter form | Yes — baked into JS bundle |
+| `NEXT_PUBLIC_API_URL` | API calls, newsletter form | Yes, baked into JS bundle |
 | `NEXT_PUBLIC_SITE_URL` | Canonical URLs, sitemap | Yes |
 | `NEXT_PUBLIC_SUPABASE_URL` | If used client-side | Yes |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | If used client-side | Yes |

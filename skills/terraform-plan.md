@@ -33,10 +33,10 @@ terraform plan -out=tfplan 2>&1 | tee /tmp/terraform-plan.txt
 
 ### 5. Review the plan carefully
 
-**Green (`+`)** — resources being created (usually safe)
-**Yellow (`~`)** — resources being updated in-place (review carefully)
-**Red (`-`)** — resources being destroyed (STOP and verify intent)
-**Red/Green (`-/+`)** — resource replacement (destroy + recreate — check for data loss)
+**Green (`+`)**, resources being created (usually safe)
+**Yellow (`~`)**, resources being updated in-place (review carefully)
+**Red (`-`)**, resources being destroyed (STOP and verify intent)
+**Red/Green (`-/+`)**, resource replacement (destroy + recreate, check for data loss)
 
 ### High-Risk Changes to Escalate
 - Any `aws_db_instance`, `aws_dynamodb_table` destroy

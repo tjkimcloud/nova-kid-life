@@ -4,16 +4,16 @@ Pokémon TCG Product Drops Scraper
 Tracks upcoming set releases and where to buy in Northern Virginia.
 
 Sources:
-  1. pokemon.com/us/pokemon-tcg/product-releases/ — official release calendar
-  2. pokebeach.com — earliest reliable release date leaks + confirmed dates
-  3. Static NoVa retailer matrix — curated store list with product links
+  1. pokemon.com/us/pokemon-tcg/product-releases/, official release calendar
+  2. pokebeach.com, earliest reliable release date leaks + confirmed dates
+  3. Static NoVa retailer matrix, curated store list with product links
 
 Strategy:
   - Scrape release dates and set details (AI extractor on both sites)
   - Pair each release with the full NoVa retailer matrix
   - Store as event_type=product_drop, section=pokemon
   - image_url left None → image-gen picks up the official set artwork prompt
-  - No real-time inventory (fragile) — link to each retailer's search page instead
+  - No real-time inventory (fragile), link to each retailer's search page instead
 """
 from __future__ import annotations
 
@@ -94,7 +94,7 @@ NOVA_RETAILERS: list[dict] = [
             "Chantilly", "Fairfax", "Tysons Corner (McLean)",
             "Sterling", "Woodbridge",
         ],
-        "notes": "Best value — carries 3-pack booster bundles and elite trainer box bundles, often below MSRP. Seasonal and major sets only.",
+        "notes": "Best value, carries 3-pack booster bundles and elite trainer box bundles, often below MSRP. Seasonal and major sets only.",
     },
     {
         "name":    "Sam's Club",
@@ -104,7 +104,7 @@ NOVA_RETAILERS: list[dict] = [
         "nova_locations": [
             "Chantilly", "Woodbridge",
         ],
-        "notes": "Similar to Costco — bundle value packs at competitive prices for major sets.",
+        "notes": "Similar to Costco, bundle value packs at competitive prices for major sets.",
     },
     {
         "name":    "Five Below",
@@ -173,7 +173,7 @@ NOVA_RETAILERS: list[dict] = [
         "search_url": "https://www.dreamwizards.com/",
         "locator": "https://www.dreamwizards.com/contact",
         "nova_locations": [
-            "Rockville, MD (12420 Wilkins Ave) — 10 min from NoVa border",
+            "Rockville, MD (12420 Wilkins Ave), 10 min from NoVa border",
         ],
         "notes": "One of the DC metro's oldest LGS. Large TCG section, active Pokémon league, prereleases.",
     },
@@ -287,7 +287,7 @@ class PokemonDropsScraper(BaseScraper):
             "card_count (string or null, e.g. '198 cards'), "
             "product_types (array of strings, e.g. ['Booster Pack', 'Elite Trainer Box', 'Booster Bundle']), "
             "description (string, 1-2 sentences about the set), "
-            "image_url (string or null — official set artwork URL if present). "
+            "image_url (string or null, official set artwork URL if present). "
             "Only include future or very recent releases (within last 60 days). "
             "Return raw JSON only."
         )

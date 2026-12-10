@@ -2,9 +2,9 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 
 export const metadata: Metadata = {
-  title: 'About NovaKidLife — Family Events in Northern Virginia',
+  title: 'About NovaKidLife, Family Events in Northern Virginia',
   description:
-    'NovaKidLife aggregates family events across Fairfax, Loudoun, Arlington, and Prince William counties — updated daily from 59+ local sources. Free for Northern Virginia families.',
+    'NovaKidLife aggregates family events across Fairfax, Loudoun, Arlington, and Prince William counties, updated daily from 59+ local sources. Free for Northern Virginia families.',
   alternates: { canonical: 'https://novakidlife.com/about' },
 }
 
@@ -29,7 +29,7 @@ export default function AboutPage() {
         <div className="prose prose-secondary max-w-none text-secondary-700 leading-relaxed space-y-6">
 
           <p className="text-lg text-secondary-600">
-            NovaKidLife is a free family events calendar for Northern Virginia — covering
+            NovaKidLife is a free family events calendar for Northern Virginia, covering
             Fairfax, Loudoun, Arlington, and Prince William counties.
           </p>
 
@@ -37,7 +37,7 @@ export default function AboutPage() {
           <p>
             Finding things to do with kids in Northern Virginia shouldn&rsquo;t be hard.
             But between county library websites, Meetup, Eventbrite, local Facebook groups,
-            and dozens of venue calendars — it is. NovaKidLife pulls it all together in one
+            and dozens of venue calendars, it is. NovaKidLife pulls it all together in one
             place, updated daily, completely free.
           </p>
 
@@ -67,7 +67,7 @@ export default function AboutPage() {
           <h2 className="font-heading font-bold text-2xl text-secondary-900">Always free</h2>
           <p>
             NovaKidLife is and always will be free to use. No account required. No paywalls.
-            We link directly to event organizers — we&rsquo;re a discovery tool, not a ticketing platform.
+            We link directly to event organizers, we&rsquo;re a discovery tool, not a ticketing platform.
           </p>
 
           <h2 className="font-heading font-bold text-2xl text-secondary-900">Contact</h2>

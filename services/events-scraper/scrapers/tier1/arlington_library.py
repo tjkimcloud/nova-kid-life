@@ -1,11 +1,11 @@
 """
-Tier 1 scraper — Arlington Public Library events.
+Tier 1 scraper, Arlington Public Library events.
 
 Strategies (in order):
-1. LibCal iCal feed  — plain text, not JS-rendered, most reliable
-2. LibCal JSON API   — deprecated api_events.php (currently returns empty)
-3. JSON-LD           — LibCal calendar page JSON-LD (JS-rendered, usually 0 events)
-4. AI fallback       — library website HTML
+1. LibCal iCal feed , plain text, not JS-rendered, most reliable
+2. LibCal JSON API  , deprecated api_events.php (currently returns empty)
+3. JSON-LD          , LibCal calendar page JSON-LD (JS-rendered, usually 0 events)
+4. AI fallback      , library website HTML
 """
 from __future__ import annotations
 
@@ -18,10 +18,10 @@ from ..models import EventType, RawEvent
 
 logger = logging.getLogger(__name__)
 
-# LibCal iCal feed — plain text, server-rendered, works without JavaScript
+# LibCal iCal feed, plain text, server-rendered, works without JavaScript
 # api_events.php?out=ical returns iCal format even when JSON format is empty
 _ICAL_URL = "https://arlingtonva.libcal.com/api_events.php?cal_id=0&limit=100&out=ical"
-# LibCal API v1.1 — newer semi-public endpoint that may still work
+# LibCal API v1.1, newer semi-public endpoint that may still work
 _LIBCAL_API_V11 = "https://arlingtonva.libcal.com/api/1.1/events?limit=100&cal_id=0"
 _LIBCAL_API = "https://arlingtonva.libcal.com/api_events.php?limit=100&cal_id=0"
 _LIBCAL_CALENDAR_URL = "https://arlingtonva.libcal.com/calendar"
@@ -73,7 +73,7 @@ class ArlingtonLibraryScraper(BaseScraper):
         return AIEventExtractor(source_name=self.source_name).extract_from_url(_BASE_URL)
 
     def _scrape_ical(self) -> list[RawEvent]:
-        """Parse the LibCal iCal feed — plain text, bypasses JS rendering."""
+        """Parse the LibCal iCal feed, plain text, bypasses JS rendering."""
         ical_text = self._fetch(_ICAL_URL)
         if not ical_text or "BEGIN:VCALENDAR" not in ical_text:
             return []
@@ -144,7 +144,7 @@ class ArlingtonLibraryScraper(BaseScraper):
         )
 
     def _scrape_libcal_v11(self) -> list[RawEvent]:
-        """Try the LibCal API v1.1 endpoint — newer, may still work without auth."""
+        """Try the LibCal API v1.1 endpoint, newer, may still work without auth."""
         data = self._fetch_json(_LIBCAL_API_V11)
         events_list = data if isinstance(data, list) else data.get("events", [])
         events = []

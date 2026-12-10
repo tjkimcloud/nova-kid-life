@@ -1,6 +1,6 @@
 ---
 name: scraper-add-source
-description: How to add a new event source to the NovaKidLife scraper — Tier 2 config-driven (zero code), Tier 1 structured scraper, and Pokémon LGS entries. Also contains the RawEvent model reference and the full source registry counts.
+description: How to add a new event source to the NovaKidLife scraper, Tier 2 config-driven (zero code), Tier 1 structured scraper, and Pokémon LGS entries. Also contains the RawEvent model reference and the full source registry counts.
 triggers:
   - add source
   - new scraper
@@ -18,7 +18,7 @@ triggers:
 
 ---
 
-## Adding a New Tier 2 Source — Zero Code Required
+## Adding a New Tier 2 Source, Zero Code Required
 
 Tier 2 is config-driven. Add one entry to `services/events-scraper/config/sources.json`:
 
@@ -38,7 +38,7 @@ No code changes needed. Deploy with `python scripts/deploy-lambdas.py events-scr
 
 ---
 
-## Adding a New Tier 1 Source — Structured Scraper
+## Adding a New Tier 1 Source, Structured Scraper
 
 Use for high-value official sources with known APIs (libraries, parks depts, Eventbrite).
 
@@ -106,14 +106,14 @@ EventBridge (daily 6am EST)
     ▼
 events-scraper Lambda (handler.py)
     │
-    ├── Tier 1 — Structured scrapers (4 sources)
+    ├── Tier 1, Structured scrapers (4 sources)
     │     LibCal API → JSON-LD → AI fallback
     │
-    ├── Tier 2 — AI-extracted sources (12 sources, config-driven)
+    ├── Tier 2, AI-extracted sources (12 sources, config-driven)
     │     URL → clean HTML → gpt-4o-mini → RawEvent[]
-    │     ** Add new source: 1 JSON entry in config/sources.json — zero code **
+    │     ** Add new source: 1 JSON entry in config/sources.json, zero code **
     │
-    ├── Tier 3 — Deal monitors (5 sources)
+    ├── Tier 3, Deal monitors (5 sources)
     │     KrazyCouponLady, Hip2Save, Google News RSS
     │
     └── Pokémon TCG section (3 sources)
@@ -129,4 +129,4 @@ SQS Queue: novakidlife-events-queue
 
 Events are deduplicated in Supabase using a unique constraint on `source_url`.
 The publisher does `INSERT ... ON CONFLICT (source_url) DO UPDATE SET updated_at = now()`.
-Re-running the same scraper is safe — no duplicate rows are created.
+Re-running the same scraper is safe, no duplicate rows are created.

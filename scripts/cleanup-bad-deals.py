@@ -2,10 +2,10 @@
 One-shot cleanup script: remove stale / off-topic deals from Supabase cloud.
 
 Targets:
-  1. Events whose start_at is in the past (Easter, etc.) — Tier 2 AI sometimes
+  1. Events whose start_at is in the past (Easter, etc.), Tier 2 AI sometimes
      ignores the "upcoming only" instruction when source pages still list them.
   2. Deals from hip2save / krazy-coupon-lady whose titles contain explicit
-     non-NoVa city names — the old prompt had no geographic filter.
+     non-NoVa city names, the old prompt had no geographic filter.
 
 Usage (from repo root):
   python scripts/cleanup-bad-deals.py [--dry-run]

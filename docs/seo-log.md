@@ -1,4 +1,4 @@
-# SEO Implementation Log — NovaKidLife
+# SEO Implementation Log, NovaKidLife
 
 Target: Rank #1 for "family events Northern Virginia", "kids activities NoVa", and long-tail event queries.
 
@@ -116,10 +116,10 @@ Legend: ✅ Done | 🔄 In Progress | ⬜ Not Started
 - ⬜ Description written
 
 ### Backlink Strategy (ongoing)
-- ⬜ NoVa parenting Facebook groups — share individual events
+- ⬜ NoVa parenting Facebook groups, share individual events
 - ⬜ Reach out to Fairfax County Parks for listing partnership
 - ⬜ NOVA family blogs / influencers outreach
-- ⬜ Local news / Patch.com — submit press release for launch
+- ⬜ Local news / Patch.com, submit press release for launch
 
 ---
 

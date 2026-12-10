@@ -2,7 +2,7 @@
 AI-generated alt text for SEO and accessibility.
 
 Produces concise, keyword-rich alt text (< 125 chars) that describes the image
-in context of the event — better for screen readers and Google image search.
+in context of the event, better for screen readers and Google image search.
 """
 from __future__ import annotations
 

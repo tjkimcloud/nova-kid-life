@@ -80,7 +80,7 @@ def get_upcoming_week(ref: date) -> tuple[date, date]:
 
 # ── Seasonal theme detection ───────────────────────────────────────────────────
 
-# Easter dates (hardcoded for the next few years — update as needed)
+# Easter dates (hardcoded for the next few years, update as needed)
 _EASTER_DATES = {
     2026: date(2026, 4, 5),
     2027: date(2027, 3, 28),
@@ -131,7 +131,7 @@ def get_seasonal_context(ref: date) -> Optional[tuple[str, list[str], str]]:
             f"Spring Break Activities for Kids in Northern Virginia {year}",
         )
 
-    # ── Mother's Day (2 weeks before — second Sunday in May) ─────────────────
+    # ── Mother's Day (2 weeks before, second Sunday in May) ─────────────────
     # Find second Sunday in May
     may_first   = date(year, 5, 1)
     first_sunday = may_first + timedelta(days=(6 - may_first.weekday()) % 7)
@@ -229,7 +229,7 @@ def fetch_events(
 
 
 def post_exists(db: Client, post_type: str, area: str, start: date) -> bool:
-    """Idempotency check — skip if this post was already generated."""
+    """Idempotency check, skip if this post was already generated."""
     resp = (
         db.table("blog_posts")
         .select("id")
@@ -278,7 +278,7 @@ def generate_post_content(openai_client: OpenAI, prompt: str) -> dict:
                 "content": (
                     "You are a content writer for NovaKidLife, a family events site for Northern Virginia parents. "
                     "You write warm, local, parent-to-parent content. "
-                    "Always respond with valid JSON only — no markdown code fences."
+                    "Always respond with valid JSON only, no markdown code fences."
                 ),
             },
             {"role": "user", "content": prompt},
@@ -326,7 +326,7 @@ def build_posts_for_trigger(db: Client, openai_client: OpenAI, trigger: str) -> 
         if spec.location_names:
             location_ids = _get_location_ids(db, spec.location_names)
             if not location_ids:
-                logger.warning("No location IDs found for area %s — skipping", spec.area)
+                logger.warning("No location IDs found for area %s, skipping", spec.area)
                 continue
 
         # Fetch events
@@ -335,7 +335,7 @@ def build_posts_for_trigger(db: Client, openai_client: OpenAI, trigger: str) -> 
         events = fetch_events(db, start, end, location_ids, free_only, indoor_only)
 
         if len(events) < _MIN_EVENTS:
-            logger.info("Not enough events (%d) for %s/%s — skipping", len(events), spec.post_type, spec.area)
+            logger.info("Not enough events (%d) for %s/%s, skipping", len(events), spec.post_type, spec.area)
             continue
 
         # Build prompt
@@ -385,7 +385,7 @@ def _build_specs(trigger: str, start: date, end: date) -> list[PostSpec]:
         # 4. Indoor roundup (useful Oct–Mar and rainy weekends)
         specs.append(PostSpec("indoor", "nova", start, end, "Northern Virginia", "NoVa", None))
 
-        # 5. Seasonal post — only when a seasonal theme is active
+        # 5. Seasonal post, only when a seasonal theme is active
         from datetime import date as today_date
         seasonal = get_seasonal_context(today_date.today())
         if seasonal:

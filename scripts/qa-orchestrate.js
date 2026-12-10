@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * qa-orchestrate.js — QA Orchestrator for NovaKidLife
+ * qa-orchestrate.js, QA Orchestrator for NovaKidLife
  *
  * This is the daily brain. It runs every morning after the scraper and rebuild,
  * and handles site quality end-to-end without any human prompting:
@@ -26,11 +26,11 @@
  *  - scraper: no upcoming events (scraper may be down)
  *
  * Environment variables required:
- *  - GITHUB_TOKEN      — for opening/closing issues
- *  - GITHUB_REPO       — e.g. "tjkimcloud/nova-kid-life"
- *  - SUPABASE_URL      — for data fixes
- *  - SUPABASE_SERVICE_KEY — service role key
- *  - RUN_URL           — GitHub Actions run URL (optional, for issue links)
+ *  - GITHUB_TOKEN     , for opening/closing issues
+ *  - GITHUB_REPO      , e.g. "tjkimcloud/nova-kid-life"
+ *  - SUPABASE_URL     , for data fixes
+ *  - SUPABASE_SERVICE_KEY, service role key
+ *  - RUN_URL          , GitHub Actions run URL (optional, for issue links)
  */
 
 const { execSync, spawnSync } = require('child_process')
@@ -96,7 +96,7 @@ const CATEGORY_LABELS = {
   scraper:           '🤖 Scraper Freshness / Data Volume',
 }
 
-// ── Fix priority — these categories get auto-fixed before re-checking ─────────
+// ── Fix priority, these categories get auto-fixed before re-checking ─────────
 
 const AUTO_FIX_CATEGORIES = ['past_events']
 
@@ -109,7 +109,7 @@ async function getOpenQaIssue() {
 }
 
 async function openOrUpdateIssue(failuresByCategory, warnings, isRecheck = false) {
-  if (!TOKEN) { console.log('[orchestrator] No GITHUB_TOKEN — skipping issue management'); return }
+  if (!TOKEN) { console.log('[orchestrator] No GITHUB_TOKEN, skipping issue management'); return }
 
   const categoryList = Object.entries(failuresByCategory)
     .map(([cat, msgs]) => {
@@ -131,7 +131,7 @@ async function openOrUpdateIssue(failuresByCategory, warnings, isRecheck = false
   const existing = await getOpenQaIssue()
 
   if (existing) {
-    const commentBody = `## QA ${isRecheck ? 're-check' : 'run'} — still failing (${new Date().toISOString()})
+    const commentBody = `## QA ${isRecheck ? 're-check' : 'run'}, still failing (${new Date().toISOString()})
 
 ❌ **${totalFails} failures** across ${Object.keys(failuresByCategory).length} categories
 
@@ -142,7 +142,7 @@ ${warningList ? `### Warnings\n${warningList}` : ''}${runLink}`
     await ghApi('POST', `/issues/${existing.number}/comments`, { body: commentBody })
     console.log(`[orchestrator] Updated existing issue #${existing.number}`)
   } else {
-    const body = `## Automated QA detected ${totalFails} failure(s) — ${date}
+    const body = `## Automated QA detected ${totalFails} failure(s), ${date}
 
 The daily QA audit found issues that require attention. Auto-fixable data issues (past events) have already been addressed. The following require human review:
 
@@ -157,7 +157,7 @@ ${warningList ? `### Warnings (non-blocking)\n${warningList}` : ''}${runLink}
 - **filters**: Test the tab/category buttons on the live events page. May need API or tag mapping fix.
 - **images**: Check image-gen Lambda logs in CloudWatch. May need re-generation run.
 - **event_times**: Check scraper source configs for time parsing. All-midnight times mean times aren't being captured.
-- **scraper**: Check scraper Lambda CloudWatch logs — it may have failed its last run.
+- **scraper**: Check scraper Lambda CloudWatch logs, it may have failed its last run.
 
 ### Next steps
 - [ ] Review failures above
@@ -165,7 +165,7 @@ ${warningList ? `### Warnings (non-blocking)\n${warningList}` : ''}${runLink}
 - [ ] Close this issue once QA passes clean`
 
     const { data } = await ghApi('POST', '/issues', {
-      title:  `QA Failure — ${totalFails} checks failed (${date})`,
+      title:  `QA Failure, ${totalFails} checks failed (${date})`,
       labels: ['qa-failure'],
       body,
     })
@@ -179,16 +179,16 @@ async function closeQaIssue() {
   if (!existing) return
 
   await ghApi('POST', `/issues/${existing.number}/comments`, {
-    body: `✅ QA passed clean on ${new Date().toISOString()} — all checks passing. Closing.`,
+    body: `✅ QA passed clean on ${new Date().toISOString()}, all checks passing. Closing.`,
   })
   await ghApi('PATCH', `/issues/${existing.number}`, { state: 'closed' })
-  console.log(`[orchestrator] Closed issue #${existing.number} — all QA passing`)
+  console.log(`[orchestrator] Closed issue #${existing.number}, all QA passing`)
 }
 
 // ── Main orchestration flow ───────────────────────────────────────────────────
 
 async function main() {
-  console.log(`\n🎯 NovaKidLife QA Orchestrator — ${new Date().toISOString()}`)
+  console.log(`\n🎯 NovaKidLife QA Orchestrator, ${new Date().toISOString()}`)
 
   // ── Step 0: Always apply known-good data fixes upfront ───────────────────
   // patchKnownBadEvents() in qa-fix-data.js corrects specific scraped events
@@ -221,9 +221,9 @@ async function main() {
   }
 
   if (!qaResult) {
-    console.log('[orchestrator] Could not parse QA JSON output — treating as failure')
+    console.log('[orchestrator] Could not parse QA JSON output, treating as failure')
     await openOrUpdateIssue(
-      { general: ['QA script failed to produce parseable output — check script errors'] },
+      { general: ['QA script failed to produce parseable output, check script errors'] },
       {},
     )
     process.exit(1)
@@ -233,7 +233,7 @@ async function main() {
   console.log(`\n[orchestrator] QA result: ${qaResult.pass} pass / ${fail} fail / ${qaResult.warn} warn`)
 
   if (fail === 0) {
-    console.log('[orchestrator] ✅ All checks passing — closing any open issues')
+    console.log('[orchestrator] ✅ All checks passing, closing any open issues')
     await closeQaIssue()
     process.exit(0)
   }
@@ -263,7 +263,7 @@ async function main() {
       } catch { qa2Result = null }
 
       if (qa2Result && qa2Result.fail === 0) {
-        console.log('[orchestrator] ✅ All fixed — closing any open issues')
+        console.log('[orchestrator] ✅ All fixed, closing any open issues')
         await closeQaIssue()
         process.exit(0)
       }
@@ -273,7 +273,7 @@ async function main() {
         const remaining = qa2Result.failures
         const hasRemaining = Object.values(remaining).some(a => a.length > 0)
         if (hasRemaining) {
-          console.log(`\n[orchestrator] ${qa2Result.fail} failures remain after auto-fix — alerting`)
+          console.log(`\n[orchestrator] ${qa2Result.fail} failures remain after auto-fix, alerting`)
           await openOrUpdateIssue(remaining, qa2Result.warnings || {}, true)
         } else {
           await closeQaIssue()
@@ -281,17 +281,17 @@ async function main() {
         process.exit(qa2Result.fail > 0 ? 1 : 0)
       }
     } else {
-      console.log('[orchestrator] No Supabase credentials — skipping data auto-fix')
+      console.log('[orchestrator] No Supabase credentials, skipping data auto-fix')
     }
   }
 
-  // ── No auto-fixable issues, or no Supabase — just alert ──────────────────
+  // ── No auto-fixable issues, or no Supabase, just alert ──────────────────
   const hasHumanIssues = Object.keys(failsByCategory).some(
     cat => !AUTO_FIX_CATEGORIES.includes(cat) && failsByCategory[cat]?.length > 0
   )
 
   if (hasHumanIssues) {
-    console.log(`\n[orchestrator] ${fail} failures require human attention — opening/updating issue`)
+    console.log(`\n[orchestrator] ${fail} failures require human attention, opening/updating issue`)
     await openOrUpdateIssue(failsByCategory, warnings || {})
   }
 

@@ -1,5 +1,5 @@
 """
-GET /locations — all NoVa locations with event counts
+GET /locations, all NoVa locations with event counts
 """
 from __future__ import annotations
 

@@ -209,7 +209,7 @@ export function EventsClient() {
         isSearching={searching}
       />
 
-      {/* Filters — hide date presets on Deals tab since deals are ongoing */}
+      {/* Filters, hide date presets on Deals tab since deals are ongoing */}
       <FilterBar
         filters={filters}
         categories={categories}

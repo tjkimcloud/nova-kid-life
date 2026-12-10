@@ -1,18 +1,18 @@
 """
-Tier 1 — The Events Calendar (TEC / tribe) scrapers.
+Tier 1, The Events Calendar (TEC / tribe) scrapers.
 
 Many Northern Virginia community sites run The Events Calendar WordPress plugin.
 Two scraping strategies:
 
-1. TECApiScraper  — hits /wp-json/tribe/events/v1/events REST endpoint.
+1. TECApiScraper , hits /wp-json/tribe/events/v1/events REST endpoint.
    Fast and structured; blocked by some WAFs.
 
-2. TECHtmlScraper — parses Schema.org JSON-LD embedded in list calendar pages.
+2. TECHtmlScraper, parses Schema.org JSON-LD embedded in list calendar pages.
    Works even when REST API is blocked; follows next_url pagination.
    Config-driven: add "parser": "tec_html" to a tier2_events entry.
 
 Currently supported:
-  REST API:  DC Area Moms / DCMoms (dcmoms.com) — VA-filtered
+  REST API:  DC Area Moms / DCMoms (dcmoms.com), VA-filtered
   HTML:      DullesMoms (via dedicated DullesMomsScraper in dullesmoms.py)
              Fairfax Family Fun, The Loudoun Moms, Nova Moms Blog, ...
 """
@@ -32,7 +32,7 @@ logger = logging.getLogger(__name__)
 
 # TEC API parameters
 _PER_PAGE = 50
-_MAX_PAGES = 4  # 200 events max per site — plenty for upcoming events
+_MAX_PAGES = 4  # 200 events max per site, plenty for upcoming events
 
 
 class TECApiScraper(BaseScraper):
@@ -43,7 +43,7 @@ class TECApiScraper(BaseScraper):
     Subclasses set:
         source_name: str
         _api_url: str
-        _state_filter: str | None  — if set, only include events in this state
+        _state_filter: str | None , if set, only include events in this state
         _tags: list[str]
     """
 
@@ -98,7 +98,7 @@ class TECApiScraper(BaseScraper):
         if not title:
             return None
 
-        # Dates — TEC returns "YYYY-MM-DD HH:MM:SS" in local timezone
+        # Dates, TEC returns "YYYY-MM-DD HH:MM:SS" in local timezone
         start_str = item.get("start_date", "")
         end_str = item.get("end_date", "")
         if not start_str:
@@ -147,7 +147,7 @@ class TECApiScraper(BaseScraper):
             if tag and tag not in tags:
                 tags.append(tag)
 
-        # Description — TEC returns HTML; strip tags for plain text
+        # Description, TEC returns HTML; strip tags for plain text
         desc_html = item.get("description") or ""
         from bs4 import BeautifulSoup
         description = BeautifulSoup(desc_html, "html.parser").get_text(separator=" ").strip()[:2000]
@@ -172,7 +172,7 @@ class TECApiScraper(BaseScraper):
 
 
 class PWLivingScraper(TECApiScraper):
-    """Prince William Living — community events magazine for Prince William County, VA."""
+    """Prince William Living, community events magazine for Prince William County, VA."""
     source_name = "pw-living"
     _api_url = "https://princewilliamliving.com/wp-json/tribe/events/v1/events"
     _state_filter = "VA"
@@ -180,7 +180,7 @@ class PWLivingScraper(TECApiScraper):
 
 
 class DCMomsScraper(TECApiScraper):
-    """DC Area Moms — geo-filtered to Virginia events only."""
+    """DC Area Moms, geo-filtered to Virginia events only."""
     source_name = "dc-moms"
     _api_url = "https://dcmoms.com/wp-json/tribe/events/v1/events"
     _state_filter = "VA"
@@ -189,7 +189,7 @@ class DCMomsScraper(TECApiScraper):
 
 class FairfaxFamilyFunScraper(TECApiScraper):
     """
-    Fairfax Family Fun — community-submitted events for Fairfax County and NoVa.
+    Fairfax Family Fun, community-submitted events for Fairfax County and NoVa.
     HTML calendar page is WAF-blocked from Lambda IPs; REST API endpoint may bypass WAF.
     """
     source_name = "fairfax-family-fun-api"
@@ -205,7 +205,7 @@ class TECHtmlScraper(BaseScraper):
     Config-driven scraper for any site running The Events Calendar WordPress plugin.
 
     Instead of the REST API, this fetches the HTML list calendar page and parses
-    the Schema.org JSON-LD blocks embedded by TEC — same technique as DullesMomsScraper
+    the Schema.org JSON-LD blocks embedded by TEC, same technique as DullesMomsScraper
     but instantiated from sources.json config (no code changes to add new sites).
 
     Usage in sources.json tier2_events entry:
@@ -328,7 +328,7 @@ class TECHtmlScraper(BaseScraper):
             if venue_name else f"{city}, {state}".strip(", ")
         )
 
-        # Description — strip HTML
+        # Description, strip HTML
         desc_html = item.get("description") or ""
         description = BeautifulSoup(desc_html, "html.parser").get_text(separator=" ").strip()[:2000]
 

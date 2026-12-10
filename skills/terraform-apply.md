@@ -21,18 +21,18 @@ If tfplan is older than 30 minutes, re-run `terraform plan -out=tfplan`.
 cd infra/terraform
 terraform apply tfplan
 ```
-Always use the saved plan file — never `terraform apply` (without `-auto-approve` and the plan file) as it regenerates the plan and may include drift.
+Always use the saved plan file, never `terraform apply` (without `-auto-approve` and the plan file) as it regenerates the plan and may include drift.
 
 ### 3. Watch for errors
 Common errors and fixes:
 
 | Error | Fix |
 |-------|-----|
-| `BucketAlreadyExists` | Bucket name collision — change name in vars |
-| `EntityAlreadyExists` (IAM) | IAM name collision — import or rename |
+| `BucketAlreadyExists` | Bucket name collision, change name in vars |
+| `EntityAlreadyExists` (IAM) | IAM name collision, import or rename |
 | `InvalidParameterException` | Check SSM parameter paths |
 | `ThrottlingException` | Wait 30s, retry |
-| `LockfileUnavailable` | Another apply in progress — check DynamoDB |
+| `LockfileUnavailable` | Another apply in progress, check DynamoDB |
 
 ### 4. Verify key outputs
 ```bash

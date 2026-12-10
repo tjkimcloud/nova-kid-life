@@ -1,5 +1,5 @@
 """
-Tier 2 — AI-powered event extractor.
+Tier 2, AI-powered event extractor.
 Fetches any URL, cleans the HTML, and uses gpt-4o-mini to extract
 structured events. Works even when HTML structure changes or is irregular.
 """
@@ -38,7 +38,7 @@ are found, respond with an empty array [].
 Each event object must have these fields:
 {{
   "title": "event title (string)",
-  "start_at": "ISO 8601 datetime (YYYY-MM-DDTHH:MM:SS) — if year not shown, use {today[:4]}",
+  "start_at": "ISO 8601 datetime (YYYY-MM-DDTHH:MM:SS), if year not shown, use {today[:4]}",
   "end_at": "ISO 8601 datetime or null",
   "description": "event description (string)",
   "location_text": "city/venue, VA (string)",
@@ -48,7 +48,7 @@ Each event object must have these fields:
   "age_range": "e.g. '3-8 years' or 'All ages' (string)",
   "tags": ["array", "of", "relevant", "tags"],
   "source_url": "URL of THIS specific event's own detail page on the SOURCE SITE (the href pointing to this individual event), or null. Do NOT use the page URL you are currently scraping as source_url.",
-  "registration_url": "The ORGANIZER'S own website or registration page — must be the venue/organizer's actual website (e.g. eventbrite.com, the museum's site, the park's site). Do NOT use the aggregator/calendar site URL (patch.com, dullesmoms.com, macaronikid.com, mommypoppins.com, etc.) as registration_url. If no organizer URL is visible, return null.",
+  "registration_url": "The ORGANIZER'S own website or registration page, must be the venue/organizer's actual website (e.g. eventbrite.com, the museum's site, the park's site). Do NOT use the aggregator/calendar site URL (patch.com, dullesmoms.com, macaronikid.com, mommypoppins.com, etc.) as registration_url. If no organizer URL is visible, return null.",
   "image_url": "URL string or null"
 }}"""
 
@@ -146,7 +146,7 @@ class AIEventExtractor(BaseScraper):
         # still listed on a page scraped after Easter).
         today = datetime.now(timezone.utc).date()
         if start_at.date() < today:
-            raise ValueError(f"start_at {start_at.date()} is in the past — skipping")
+            raise ValueError(f"start_at {start_at.date()} is in the past, skipping")
 
         end_at = None
         end_str = item.get("end_at", "")
@@ -196,7 +196,7 @@ class AITier2Scraper(BaseScraper):
     """
     Config-driven Tier 2 scraper.
     Instantiated from sources.json entries with a 'url' field.
-    No custom code needed — just add a JSON entry.
+    No custom code needed, just add a JSON entry.
 
     Attach a SourceCache before calling scrape() to skip GPT when content
     hasn't changed since the last run:
@@ -226,7 +226,7 @@ class AITier2Scraper(BaseScraper):
         # Skip GPT extraction if page content hasn't changed
         cache = self._source_cache
         if cache and not cache.has_changed(self.source_name, cleaned):
-            logger.info("[%s] Content unchanged — skipping GPT extraction", self.source_name)
+            logger.info("[%s] Content unchanged, skipping GPT extraction", self.source_name)
             return []
 
         events = self._extractor.extract_from_html(html, source_url=self.url)

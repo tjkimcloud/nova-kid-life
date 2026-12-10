@@ -5,9 +5,9 @@ export const dynamic = 'force-static'
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
-      // All crawlers — allow everything
+      // All crawlers, allow everything
       { userAgent: '*', allow: '/' },
-      // AI crawlers — explicitly welcomed for GEO
+      // AI crawlers, explicitly welcomed for GEO
       { userAgent: 'GPTBot',        allow: '/' },
       { userAgent: 'PerplexityBot', allow: '/' },
       { userAgent: 'ClaudeBot',     allow: '/' },

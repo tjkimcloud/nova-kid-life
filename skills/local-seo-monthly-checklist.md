@@ -1,4 +1,4 @@
-# Local SEO Monthly Audit Checklist — NovaKidLife
+# Local SEO Monthly Audit Checklist, NovaKidLife
 
 Standalone reference file for `local-seo-tracking.md`. Run every month.
 
@@ -10,7 +10,7 @@ Standalone reference file for `local-seo-tracking.md`. Run every month.
 - [ ] 4+ GBP posts published this month (cross-reference `local-seo-gbp.md` for post format)
 - [ ] All reviews responded to within 24h
 - [ ] New photos added (2+/month)
-- [ ] Q&A checked for new questions — seed answers immediately
+- [ ] Q&A checked for new questions, seed answers immediately
 
 ### Citations
 - [ ] No new NAP inconsistencies (check BrightLocal)
@@ -22,7 +22,7 @@ Standalone reference file for `local-seo-tracking.md`. Run every month.
 
 ### Search Console
 - [ ] No new coverage errors
-- [ ] Review new queries appearing in GSC — any new keyword clusters to target?
+- [ ] Review new queries appearing in GSC, any new keyword clusters to target?
 - [ ] CTR below 2% on any page? → Rewrite title/meta (use `seo-title-optimizer.md`)
 
 ### Backlinks

@@ -1,11 +1,11 @@
-# Skill: Generate Event Images — SOP
+# Skill: Generate Event Images, SOP
 
 **Purpose:** Run the image generation pipeline for one or more events.
 Produces all WebP variants, LQIP placeholder, blurhash, SEO alt text, and uploads to S3.
 
 **Service:** `services/image-gen/`
 
-> For sourcing logic, prompt libraries, and venue Place IDs — see `generate-image-source.md`.
+> For sourcing logic, prompt libraries, and venue Place IDs, see `generate-image-source.md`.
 
 ---
 
@@ -30,7 +30,7 @@ Event dict (id, slug, title, tags, section, ...)
     │                      lqip        20×11    16:9   base64 data URL (blur-up)
     │                      blurhash   4×3 components   CSS placeholder
     │
-    ├── generator.py     Social image (always AI — never sourced)
+    ├── generator.py     Social image (always AI, never sourced)
     │                    1080×1080 flat editorial illustration
     │
     ├── alt_text.py      gpt-4o-mini → ≤125 char SEO alt text
@@ -113,10 +113,10 @@ pytest tests/test_processor.py -v
 
 | Provider | Cost | When used |
 |----------|------|-----------|
-| Imagen 3 | ~$0.04/image | Primary — all AI-generated images |
-| DALL-E 3 HD | ~$0.08/image | Fallback — only if Imagen 3 fails |
+| Imagen 3 | ~$0.04/image | Primary, all AI-generated images |
+| DALL-E 3 HD | ~$0.08/image | Fallback, only if Imagen 3 fails |
 | gpt-4o-mini | ~$0.001/call | Alt text generation |
 | Google Places Photos | ~$0.017/call | Venue photo lookup |
 
-Sourced images (scraped URL, Unsplash, Pexels): **$0** — skips all AI calls.
+Sourced images (scraped URL, Unsplash, Pexels): **$0**, skips all AI calls.
 Estimated blended cost with ~60% sourced: **~$0.02/event**

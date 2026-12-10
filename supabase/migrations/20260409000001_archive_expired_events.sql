@@ -10,7 +10,7 @@ WHERE status = 'published'
   AND end_at < NOW();
 
 -- Also archive deal/seasonal events with a start_at older than 45 days
--- and no end_at — these are stale promotions that were never given an
+-- and no end_at, these are stale promotions that were never given an
 -- expiry date (e.g. old Easter content, expired restaurant promotions).
 UPDATE events
 SET status = 'archived'

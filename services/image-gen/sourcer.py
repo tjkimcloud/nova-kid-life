@@ -1,11 +1,11 @@
 """
-Image sourcing — find the best existing image before falling back to AI generation.
+Image sourcing, find the best existing image before falling back to AI generation.
 
 Priority cascade:
   1. Scraped image_url already on the event (most events have one)
   2. Google Places Photos API for known venues / parks
-  3. Unsplash API — free stock photo matched to event category/tags
-  4. Pexels API  — free stock photo fallback
+  3. Unsplash API, free stock photo matched to event category/tags
+  4. Pexels API , free stock photo fallback
   5. Return None → caller triggers AI generation (last resort)
 """
 from __future__ import annotations
@@ -212,7 +212,7 @@ def _fetch_unsplash(query: str) -> str | None:
         if not results:
             return None
 
-        # Use the regular size URL (1080px wide) — good quality, reasonable file size
+        # Use the regular size URL (1080px wide), good quality, reasonable file size
         urls = results[0].get("urls", {})
         return urls.get("regular") or urls.get("full")
     except Exception:
@@ -286,7 +286,7 @@ def find_source_image(event: dict) -> str | None:
             if photo_url:
                 return photo_url
 
-    # 3–4. Free stock photos — skip for social-only types (deals/product drops)
+    # 3–4. Free stock photos, skip for social-only types (deals/product drops)
     # that will have better results from AI-generated branded imagery
     event_type = (event.get("event_type") or "").lower()
     if event_type not in ("deal", "product_drop"):
@@ -300,7 +300,7 @@ def find_source_image(event: dict) -> str | None:
         if photo:
             return photo
 
-    # 5. No image found — caller will generate via AI
+    # 5. No image found, caller will generate via AI
     return None
 
 

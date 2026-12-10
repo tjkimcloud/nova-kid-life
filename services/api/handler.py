@@ -1,5 +1,5 @@
 """
-API Lambda handler — all REST endpoints for novakidlife.com.
+API Lambda handler, all REST endpoints for novakidlife.com.
 
 Endpoints:
   GET  /health

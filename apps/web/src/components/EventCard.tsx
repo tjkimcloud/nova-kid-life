@@ -108,7 +108,7 @@ export function EventCard({ event, priority = false }: EventCardProps) {
         </div>
       </div>
 
-      {/* Card footer — price + CTA */}
+      {/* Card footer, price + CTA */}
       <div
         className="flex items-center justify-between px-4 py-[11px] border-t border-secondary-200"
         style={{ background: 'var(--bg)' }}

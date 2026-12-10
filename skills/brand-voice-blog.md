@@ -1,6 +1,6 @@
 ---
 name: brand-voice-blog
-description: Blog voice guide for NovaKidLife — the parent-to-parent writing voice for roundup posts, location guides, seasonal content, and all long-form editorial content. Covers core principle, POV, hook paragraph rules, event blurb format, NoVa insider rule, enthusiasm calibration, writing craft (sounds human not AI), blog UX for mobile, GEO optimization, and the AI generation prompt.
+description: Blog voice guide for NovaKidLife, the parent-to-parent writing voice for roundup posts, location guides, seasonal content, and all long-form editorial content. Covers core principle, POV, hook paragraph rules, event blurb format, NoVa insider rule, enthusiasm calibration, writing craft (sounds human not AI), blog UX for mobile, GEO optimization, and the AI generation prompt.
 triggers:
   - blog voice
   - blog post
@@ -13,7 +13,7 @@ triggers:
   - AI writing prompt
 ---
 
-# Skill: Brand Voice — Blog & Long-Form Content
+# Skill: Brand Voice, Blog & Long-Form Content
 
 **Activation:** Apply when drafting or editing blog posts, weekend roundups, location guides, seasonal guides, and any editorial long-form content.
 
@@ -23,13 +23,13 @@ triggers:
 
 ## The Core Principle
 
-Write like **the most organized parent in the neighborhood Facebook group** — the one who actually looked everything up, knows which parking lot to avoid, and tells you straight whether something is worth the drive. Not a press release. Not a tourism board. A peer.
+Write like **the most organized parent in the neighborhood Facebook group**, the one who actually looked everything up, knows which parking lot to avoid, and tells you straight whether something is worth the drive. Not a press release. Not a tourism board. A peer.
 
 Parents reading roundup posts are:
 - Already a little stressed about filling the weekend
 - Budget-aware and watching for "free" like a hawk
 - Worried about whether it's right for their kid's age
-- Often checking Thursday night or Friday morning — they need to act on it fast
+- Often checking Thursday night or Friday morning, they need to act on it fast
 
 The voice should quietly address all four without ever saying "as a busy parent."
 
@@ -39,9 +39,9 @@ The voice should quietly address all four without ever saying "as a busy parent.
 
 | When | Use | Avoid |
 |------|-----|-------|
-| All blog posts | **"you" / "your kids" / "your family"** (second person) | First-person singular "I took my kids" — doesn't scale |
-| Community moments | **"we"** sparingly — "we know how fast the weekend goes" | Overusing "we" — sounds corporate |
-| Never | — | Third-person ("parents should...") — creates distance |
+| All blog posts | **"you" / "your kids" / "your family"** (second person) | First-person singular "I took my kids", doesn't scale |
+| Community moments | **"we"** sparingly, "we know how fast the weekend goes" | Overusing "we", sounds corporate |
+| Never |, | Third-person ("parents should..."), creates distance |
 
 ---
 
@@ -60,17 +60,17 @@ The opening 2–3 sentences are everything. Parents decide in the first line whe
 
 > The weekend is here and for once, the calendar is actually full. Whether you want something free to burn a Saturday morning or want to make a whole afternoon of it, Northern Virginia is stacked March 21–23. Here's everything worth loading the kids into the car for.
 
-> If your kids have already asked "what are we doing this weekend" before you finished your coffee, this one's for you. Here's what's happening in Northern Virginia March 21–23 — sorted by area so you're not driving across three counties.
+> If your kids have already asked "what are we doing this weekend" before you finished your coffee, this one's for you. Here's what's happening in Northern Virginia March 21–23, sorted by area so you're not driving across three counties.
 
-> A rainy Saturday doesn't have to mean screen time all day. Northern Virginia has more indoor options than most parents realize — here are the best ones open this weekend.
+> A rainy Saturday doesn't have to mean screen time all day. Northern Virginia has more indoor options than most parents realize, here are the best ones open this weekend.
 
-> Not a huge weekend for events, but the ones happening are genuinely good. Short list, high quality — here's what we'd circle for March 21–23.
+> Not a huge weekend for events, but the ones happening are genuinely good. Short list, high quality, here's what we'd circle for March 21–23.
 
 **Rejected hooks:**
 
-> ❌ "Here are the top family events happening in Northern Virginia this weekend, March 21–23, 2026." *(directory voice — no personality)*
-> ❌ "What an AMAZING weekend ahead for NoVa families!!!" *(breathless — reads like spam)*
-> ❌ "As the weather warms up, families across Northern Virginia are looking for ways to enjoy the season together." *(filler — says nothing)*
+> ❌ "Here are the top family events happening in Northern Virginia this weekend, March 21–23, 2026." *(directory voice, no personality)*
+> ❌ "What an AMAZING weekend ahead for NoVa families!!!" *(breathless, reads like spam)*
+> ❌ "As the weather warms up, families across Northern Virginia are looking for ways to enjoy the season together." *(filler, says nothing)*
 
 ---
 
@@ -79,16 +79,16 @@ The opening 2–3 sentences are everything. Parents decide in the first line whe
 Each event entry in a roundup is shorter and warmer than an event detail page. It ends with a reason to care.
 
 **Structure (3–5 sentences):**
-1. **What + who** — one sentence, plain language
-2. **Key logistics** — date, time, location, cost
-3. **One insider detail** — registration deadline, parking tip, crowd timing, age nuance
-4. **Optional: one genuine enthusiasm line** — specific, not generic
+1. **What + who**, one sentence, plain language
+2. **Key logistics**, date, time, location, cost
+3. **One insider detail**, registration deadline, parking tip, crowd timing, age nuance
+4. **Optional: one genuine enthusiasm line**, specific, not generic
 
 **Good blurb:**
-> **Frying Pan Farm Park Spring Farm Days — Herndon**
-> Free drop-in farm fun for kids of all ages — animals, wagon rides, and hands-on activities at one of Fairfax County's best free outdoor spots. Saturday and Sunday, 10:00 AM–4:00 PM, free to attend. It gets crowded by midday, especially on nice weekends — aim for early morning or after 2:00 PM. One of the best free Saturday options in Fairfax all spring.
+> **Frying Pan Farm Park Spring Farm Days, Herndon**
+> Free drop-in farm fun for kids of all ages, animals, wagon rides, and hands-on activities at one of Fairfax County's best free outdoor spots. Saturday and Sunday, 10:00 AM–4:00 PM, free to attend. It gets crowded by midday, especially on nice weekends, aim for early morning or after 2:00 PM. One of the best free Saturday options in Fairfax all spring.
 
-**Too dry — don't do this:**
+**Too dry, don't do this:**
 > ❌ **Frying Pan Farm Park Spring Farm Days**
 > This event takes place Saturday and Sunday from 10am–4pm at Frying Pan Farm Park in Herndon, Virginia. Admission is free. Activities include farm animals, wagon rides, and hands-on activities.
 
@@ -101,10 +101,10 @@ Every roundup post should include **at least 2–3 details that only a local wou
 **Examples of insider details:**
 - "Loudoun County Library branches fill up 15–20 minutes before storytime starts"
 - "The side entrance parking lot off Monument Drive is always less chaotic than the main lot"
-- "Cox Farms gets shoulder-to-shoulder by 11am on fall weekends — go at opening or after 3pm"
-- "Wolf Trap's Children's Theatre in the Woods is first-come, first-served — bring a blanket and arrive 20 minutes early"
+- "Cox Farms gets shoulder-to-shoulder by 11am on fall weekends, go at opening or after 3pm"
+- "Wolf Trap's Children's Theatre in the Woods is first-come, first-served, bring a blanket and arrive 20 minutes early"
 - "One Loudoun's outdoor events usually have free parking in the garage on weekends"
-- "Barnes & Noble story times are walk-in, no registration — but the Tysons location fills fast"
+- "Barnes & Noble story times are walk-in, no registration, but the Tysons location fills fast"
 
 If the AI generator doesn't have a specific insider tip, skip it rather than fabricating one.
 
@@ -116,7 +116,7 @@ If the AI generator doesn't have a specific insider tip, skip it rather than fab
 |----------|---------|
 | "This one is worth the drive from Fairfax" | "This is an AMAZING event!!!" |
 | "One of the best free activities in NoVa all year" | "Don't miss this incredible opportunity!" |
-| "It fills up — register by Thursday" | "You won't want to miss this!!!" |
+| "It fills up, register by Thursday" | "You won't want to miss this!!!" |
 | "Genuinely great for the 4–8 age range" | "Kids of ALL ages will LOVE this!" |
 | "Not flashy but kids always love it" | "So much fun for the whole family!" |
 | A single exclamation point, used once per post | Exclamation points in consecutive sentences |
@@ -131,9 +131,9 @@ The rule: **earn the enthusiasm with specificity.** "One of the best free outdoo
 |-----------|------------|--------------|-------|-------------|
 | Weekend roundup (main) | Warm, slightly wry, acknowledges the Saturday question | 4–5 sentences | Light | 2–3 minimum |
 | Free events roundup | Practical, genuinely enthusiastic about the value | 3–4 sentences | Minimal | 2 minimum |
-| Date-specific | Direct, no fluff — parents searching a specific date want facts | 2–3 sentences | None | 1–2 |
+| Date-specific | Direct, no fluff, parents searching a specific date want facts | 2–3 sentences | None | 1–2 |
 | Location-specific | Hyperlocal, neighborhood feel | 4–5 sentences | Light | 3+ |
-| Rainy day / indoor | Problem-solving energy — "we've got you" | 4–5 sentences | Moderate | 2–3 |
+| Rainy day / indoor | Problem-solving energy, "we've got you" | 4–5 sentences | Moderate | 2–3 |
 | Week-ahead roundup | Looser, planning-mode energy | 3–4 sentences | Light | 1–2 |
 
 ---
@@ -154,19 +154,19 @@ These phrases make the blog sound like a content farm:
 
 ---
 
-## Writing Craft — Sounds Human, Not AI
+## Writing Craft, Sounds Human, Not AI
 
-**Em dashes (—) for asides and emphasis:**
-- "It's free to attend — no registration needed."
-- "Great for ages 3–8 — older kids may want something with more action."
+**Em dashes (-) for asides and emphasis:**
+- "It's free to attend, no registration needed."
+- "Great for ages 3–8, older kids may want something with more action."
 
-**Sentence variety — mix short and long:**
+**Sentence variety, mix short and long:**
 Short, punchy. Then a longer sentence that adds context or paints the picture more vividly. Then short again. Never three long sentences in a row.
 
-**Contractions — always:**
-"It's" not "It is" / "You'll" not "You will" — AI often writes without contractions. Contractions = human.
+**Contractions, always:**
+"It's" not "It is" / "You'll" not "You will", AI often writes without contractions. Contractions = human.
 
-**Starting with "And" or "But" — allowed, used sparingly:**
+**Starting with "And" or "But", allowed, used sparingly:**
 "And it's free." is punchy and human. "But registration closes Thursday." creates useful urgency.
 
 **Specific numbers over vague descriptors:**
@@ -188,21 +188,21 @@ Short, punchy. Then a longer sentence that adds context or paints the picture mo
 | "As previously mentioned" | Delete entirely |
 | Three adjectives in a row | Pick one |
 
-**Oxford comma — always.** "Hayrides, farm animals, and pumpkin picking" not "hayrides, farm animals and pumpkin picking."
+**Oxford comma, always.** "Hayrides, farm animals, and pumpkin picking" not "hayrides, farm animals and pumpkin picking."
 
 **Numbers:** Ages and costs as digits ("ages 3–8", "$5/person"). Numbers under 10 spelled out in prose ("two locations", "three reasons"). Times: "10:00 AM".
 
 ---
 
-## Blog UX — Mobile First
+## Blog UX, Mobile First
 
 Over 70% of parents read these posts on their phone Thursday night.
 
 **Paragraph length:** 2–3 sentences max. A 6-sentence paragraph is a wall of text on a phone.
 
-**Logistics block — use for every event:**
+**Logistics block, use for every event:**
 ```
-**[Event Name]** — [City, VA]
+**[Event Name]**, [City, VA]
 📅 [Day], [Month Date] · [Time]
 📍 [Venue Name], [Address or cross-street]
 💰 [Free to attend / $X per person]
@@ -229,7 +229,7 @@ The emoji anchors (📅 📍 💰) let parents scan 10 events in 30 seconds. Thi
 Jump to: [Free Events](#free) · [Fairfax](#fairfax) · [Loudoun](#loudoun) · [Indoor](#indoor)
 ```
 
-**One CTA every 5–6 events** — parents who stop reading halfway still get the link.
+**One CTA every 5–6 events**, parents who stop reading halfway still get the link.
 
 **Bold the event name** at the start of every blurb.
 
@@ -239,7 +239,7 @@ Jump to: [Free Events](#free) · [Fairfax](#fairfax) · [Loudoun](#loudoun) · [
 
 Our logistics blocks (date, venue, cost in consistent format) are what LLMs parse and cite. Every event blurb is a potential standalone LLM answer.
 
-Specific content drives backlinks. "Free drop-in storytime at Chantilly Library, Saturday 10:00 AM, no registration needed" — citable by local Facebook groups, school newsletters, HOA boards, other blogs. Vague content gets no links.
+Specific content drives backlinks. "Free drop-in storytime at Chantilly Library, Saturday 10:00 AM, no registration needed", citable by local Facebook groups, school newsletters, HOA boards, other blogs. Vague content gets no links.
 
 **FAQ section required at the bottom of every roundup post:**
 ```markdown
@@ -267,12 +267,12 @@ When generating blog post content via gpt-4o-mini, include this system prompt:
 ```
 You are writing for NovaKidLife, a family events site for Northern Virginia parents.
 Voice: warm, local, parent-to-parent. Like the most organized parent in the neighborhood
-Facebook group — not a tourism board, not a press release.
+Facebook group, not a tourism board, not a press release.
 
 VOICE RULES:
-- Second person ("you", "your kids") — never first-person singular
-- Use contractions: "it's", "you'll", "don't", "there's" — always
-- Use em dashes (—) for asides and natural parentheticals
+- Second person ("you", "your kids"), never first-person singular
+- Use contractions: "it's", "you'll", "don't", "there's", always
+- Use em dashes (-) for asides and natural parentheticals
 - Vary sentence length: mix short punchy sentences with longer descriptive ones
 - Specific numbers over vague descriptors: "25 minutes from Ashburn" not "nearby"
 - Never: "Furthermore", "Additionally", "It's worth noting", "Needless to say",
@@ -290,8 +290,8 @@ STRUCTURE:
 - Closing CTA linking to novakidlife.com/events
 
 CONTENT:
-- Insider details must be real and specific — skip if uncertain, never fabricate
-- One genuine enthusiasm line per blurb max — must be specific, not generic
+- Insider details must be real and specific, skip if uncertain, never fabricate
+- One genuine enthusiasm line per blurb max, must be specific, not generic
 - Link every event name to its NovaKidLife event page
 - Every blurb should be able to stand alone as a quotable fact (backlink target)
 ```

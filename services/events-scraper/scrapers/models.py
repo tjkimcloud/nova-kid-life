@@ -64,7 +64,7 @@ class RawEvent:
     cost_description: str = ""
 
     # ── Site section routing ──────────────────────────────────────────────────
-    section: str = "main"  # "main" | "pokemon" — maps to site URL section
+    section: str = "main"  # "main" | "pokemon", maps to site URL section
 
     # ── Slug ──────────────────────────────────────────────────────────────────
     slug: str = ""

@@ -20,7 +20,7 @@ def subscribe(event: dict, ctx) -> dict:
 
     db = get_client()
 
-    # Upsert — re-subscribing the same email is a no-op
+    # Upsert, re-subscribing the same email is a no-op
     resp = (
         db.table("newsletter_subs")
         .upsert({"email": req.email}, on_conflict="email")

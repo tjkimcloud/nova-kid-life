@@ -1,5 +1,5 @@
 """
-Meetup.com scraper — Northern Virginia family events + Pokémon TCG groups.
+Meetup.com scraper, Northern Virginia family events + Pokémon TCG groups.
 
 Uses the Meetup REST API v3 with OAuth2 client credentials.
 
@@ -62,7 +62,7 @@ def _get_token() -> str | None:
     client_secret = os.getenv("MEETUP_CLIENT_SECRET", "")
 
     if not client_id or not client_secret:
-        logger.warning("MEETUP_CLIENT_ID / MEETUP_CLIENT_SECRET not set — skipping Meetup")
+        logger.warning("MEETUP_CLIENT_ID / MEETUP_CLIENT_SECRET not set, skipping Meetup")
         return None
 
     try:
@@ -123,7 +123,7 @@ class MeetupScraper(BaseScraper):
 
     source_name = "meetup_nova"
 
-    # Search queries — each runs as a separate API call
+    # Search queries, each runs as a separate API call
     _QUERIES = [
         "kids family",
         "toddler playgroup",

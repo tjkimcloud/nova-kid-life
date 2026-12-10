@@ -1,8 +1,8 @@
 """
-Admin endpoints — protected by X-Api-Key header.
+Admin endpoints, protected by X-Api-Key header.
 
-  POST /admin/events/trigger-scrape   — invoke events-scraper Lambda
-  GET  /admin/health/detailed         — full system health with DB + queue stats
+  POST /admin/events/trigger-scrape  , invoke events-scraper Lambda
+  GET  /admin/health/detailed        , full system health with DB + queue stats
 """
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
--- Core events table — the heart of NovaKidLife
+-- Core events table, the heart of NovaKidLife
 
 create table events (
   -- Identity

@@ -87,7 +87,7 @@ function CityCard({ strip }: { strip: CityStrip }) {
           </li>
         )) : (
           <li className="px-5 py-4 text-xs text-secondary-400">
-            Events loading — check back soon.
+            Events loading, check back soon.
           </li>
         )}
       </ul>
@@ -143,7 +143,7 @@ export function CityStripsSection() {
 
         <div className="text-center mb-10">
           <h2 className="font-heading font-bold text-2xl text-secondary-900">
-            Family Events Near You — by City
+            Family Events Near You, by City
           </h2>
           <p className="mt-2 text-secondary-500 text-sm">
             Fairfax · Loudoun · Arlington · Prince William counties

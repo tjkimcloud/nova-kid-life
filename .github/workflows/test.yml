@@ -7,7 +7,7 @@ on:
 
 jobs:
   test-python:
-    name: Python Tests — ${{ matrix.service }}
+    name: Python Tests, ${{ matrix.service }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false

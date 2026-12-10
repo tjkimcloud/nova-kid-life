@@ -122,7 +122,7 @@ def _truncate(text: str, limit: int, suffix: str = "…") -> str:
 # ── Platform builders ──────────────────────────────────────────────────────────
 
 def _build_twitter(event: dict) -> str:
-    """Build Twitter/X copy — max 280 chars, link counts as 23."""
+    """Build Twitter/X copy, max 280 chars, link counts as 23."""
     is_pokemon   = event.get("section") == "pokemon"
     event_type   = event.get("event_type", "event")
     url          = _event_url(event)
@@ -166,7 +166,7 @@ def _build_twitter(event: dict) -> str:
 
 
 def _build_instagram(event: dict) -> str:
-    """Build Instagram caption — full details + heavy hashtag block."""
+    """Build Instagram caption, full details + heavy hashtag block."""
     is_pokemon = event.get("section") == "pokemon"
     date       = _fmt_date(event["start_at"])
     time       = _fmt_time(event["start_at"])
@@ -214,7 +214,7 @@ def _build_instagram(event: dict) -> str:
 
 
 def _build_facebook(event: dict) -> str:
-    """Build Facebook post — medium length, 1–2 hashtags, full logistics."""
+    """Build Facebook post, medium length, 1–2 hashtags, full logistics."""
     is_pokemon = event.get("section") == "pokemon"
     event_type = event.get("event_type", "event")
     date       = _fmt_date(event["start_at"])

@@ -1,6 +1,6 @@
 ---
 name: social-copy-templates
-description: Ready-to-use copy templates for every NovaKidLife social post type — Twitter/X formula, Instagram caption structure, Facebook post formula, and all four copy variation blocks by event type (standard event, deal/freebie, Pokémon TCG event, Pokémon product drop).
+description: Ready-to-use copy templates for every NovaKidLife social post type, Twitter/X formula, Instagram caption structure, Facebook post formula, and all four copy variation blocks by event type (standard event, deal/freebie, Pokémon TCG event, Pokémon product drop).
 triggers:
   - social copy
   - post template
@@ -23,7 +23,7 @@ triggers:
 ## Twitter/X Post Formula
 
 ```
-[Hook — what + when] → [Specifics — location, cost, age] → [CTA + link] → [2–3 hashtags]
+[Hook, what + when] → [Specifics, location, cost, age] → [CTA + link] → [2–3 hashtags]
 ```
 
 **Example:**
@@ -34,7 +34,7 @@ No registration needed → novakidlife.com/events/[slug]
 #NoVaKids #FairfaxVA #FreeKidsEvents
 ```
 
-**Negative signals — never do this:**
+**Negative signals, never do this:**
 - More than 4 hashtags
 - Only an image with no text context
 - Reposting the same event copy twice
@@ -45,12 +45,12 @@ No registration needed → novakidlife.com/events/[slug]
 ## Instagram Caption Structure
 
 ```
-[Headline — what + when]
+[Headline, what + when]
 [2–3 lines of key details: location, age, cost]
-[CTA — "Link in bio for full details and registration"]
+[CTA, "Link in bio for full details and registration"]
 .
 .
-[Hashtags — 10–15, mix of broad + local — see social-hashtags.md]
+[Hashtags, 10–15, mix of broad + local, see social-hashtags.md]
 ```
 
 ---

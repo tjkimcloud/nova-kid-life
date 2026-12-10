@@ -1,6 +1,6 @@
 """
 Unit tests for content-generator post_builder module.
-No external dependencies — all Supabase/OpenAI calls are mocked.
+No external dependencies, all Supabase/OpenAI calls are mocked.
 """
 from __future__ import annotations
 

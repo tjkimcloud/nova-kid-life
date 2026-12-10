@@ -1,4 +1,4 @@
-# Skill: Skill Creator — NovaKidLife
+# Skill: Skill Creator, NovaKidLife
 
 **Purpose:** Guide for creating new operational skills for this project. Use whenever a repeatable workflow, standard, or process needs to be codified so future Claude sessions can follow it consistently.
 
@@ -24,7 +24,7 @@ Do NOT create a skill for:
 All skill files live in `/skills/` and follow this structure:
 
 ```markdown
-# Skill: {Descriptive Name} — NovaKidLife
+# Skill: {Descriptive Name}, NovaKidLife
 
 **Purpose:** One sentence: what this skill does and when to apply it.
 
@@ -34,17 +34,17 @@ All skill files live in `/skills/` and follow this structure:
 What needs to be true before using this skill.
 
 ## {Section 2: The Process / Rules / Templates}
-The actual content — steps, code, decisions.
+The actual content, steps, code, decisions.
 
 ## {Section 3: Verification / Checklist}
 How to confirm the task was done correctly.
 ```
 
 **Rules:**
-- Imperative/verb-first instructions ("Run X", "Set Y to Z") — not "you should"
-- Concrete over abstract — include actual code, actual commands, actual examples
-- NovaKidLife-specific — tailor everything to this project's stack and conventions
-- Include gotchas — things that will go wrong without the warning
+- Imperative/verb-first instructions ("Run X", "Set Y to Z"), not "you should"
+- Concrete over abstract, include actual code, actual commands, actual examples
+- NovaKidLife-specific, tailor everything to this project's stack and conventions
+- Include gotchas, things that will go wrong without the warning
 
 ---
 
@@ -65,7 +65,7 @@ How to confirm the task was done correctly.
 
 ---
 
-## Creating a New Skill — Step by Step
+## Creating a New Skill, Step by Step
 
 ### 1. Identify the need
 Ask: "Would a future session (or fresh conversation) know how to do this without instructions?"
@@ -87,7 +87,7 @@ skills/{kebab-case-name}.md
 ### 4. Register in CLAUDE.md
 Add to the Skills Reference section:
 ```markdown
-- `skill-name.md` — One-line description of what it does
+- `skill-name.md`, One-line description of what it does
 ```
 
 ### 5. Test it
@@ -110,7 +110,7 @@ Read the skill as if you've never seen it. Can you execute the workflow from onl
 ## Example: Creating a "Add Event Type" Skill
 
 ```markdown
-# Skill: Add New Event Type — NovaKidLife
+# Skill: Add New Event Type, NovaKidLife
 
 **Purpose:** Add a new event_type value to the system. Apply when a new content category
 is identified that doesn't fit existing types.

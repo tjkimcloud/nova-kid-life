@@ -1,5 +1,5 @@
 """
-GitHub API trigger — dispatches workflow_dispatch on deploy-frontend.yml
+GitHub API trigger, dispatches workflow_dispatch on deploy-frontend.yml
 so the Next.js static build picks up newly generated blog posts.
 """
 from __future__ import annotations
@@ -20,13 +20,13 @@ _WORKFLOW = "deploy-frontend.yml"
 def trigger_frontend_rebuild() -> bool:
     """POST to GitHub Actions API to dispatch a frontend rebuild.
 
-    Returns True on success, False on failure (non-fatal — posts are saved,
+    Returns True on success, False on failure (non-fatal, posts are saved,
     the site will just pick them up on the next scheduled deploy).
     """
     try:
         token = get_ssm_parameter("/novakidlife/github/token")
     except RuntimeError as exc:
-        logger.warning("GitHub token not available — skipping rebuild trigger: %s", exc)
+        logger.warning("GitHub token not available, skipping rebuild trigger: %s", exc)
         return False
 
     url     = f"https://api.github.com/repos/{_REPO}/actions/workflows/{_WORKFLOW}/dispatches"

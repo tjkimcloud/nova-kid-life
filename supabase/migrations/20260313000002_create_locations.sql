@@ -1,5 +1,5 @@
 -- Northern Virginia locations reference table
--- Seeded with counties and key cities — used for filtering and SEO location pages
+-- Seeded with counties and key cities, used for filtering and SEO location pages
 
 create table locations (
   id         uuid primary key default gen_random_uuid(),

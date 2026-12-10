@@ -1,16 +1,16 @@
 # NovaKidLife
 
-> The most complete family events guide for Northern Virginia — Fairfax, Loudoun, Arlington, and Prince William counties.
+> The most complete family events guide for Northern Virginia, Fairfax, Loudoun, Arlington, and Prince William counties.
 
-NovaKidLife is a family-focused events discovery platform serving parents and caregivers in Northern Virginia (NoVa). We aggregate, curate, and publish upcoming kids activities, free family events, and things to do with children across the region. All events are sourced from libraries, parks, venues, community organizations, and local news — updated daily.
+NovaKidLife is a family-focused events discovery platform serving parents and caregivers in Northern Virginia (NoVa). We aggregate, curate, and publish upcoming kids activities, free family events, and things to do with children across the region. All events are sourced from libraries, parks, venues, community organizations, and local news, updated daily.
 
 ## What We Cover
 
-- **Family Events** — storytime, STEM workshops, outdoor festivals, holiday events, arts and crafts, sports
-- **Free Events** — curated free or low-cost activities for families across Northern Virginia
-- **Kids Activities** — drop-in programs, classes, and one-time events for ages 0–18
-- **Pokémon TCG** — local league nights, prereleases, regional tournaments, and card set releases in Northern Virginia
-- **Deals** — family-friendly restaurant deals, birthday freebies, and seasonal discounts
+- **Family Events**, storytime, STEM workshops, outdoor festivals, holiday events, arts and crafts, sports
+- **Free Events**, curated free or low-cost activities for families across Northern Virginia
+- **Kids Activities**, drop-in programs, classes, and one-time events for ages 0–18
+- **Pokémon TCG**, local league nights, prereleases, regional tournaments, and card set releases in Northern Virginia
+- **Deals**, family-friendly restaurant deals, birthday freebies, and seasonal discounts
 
 ## Geographic Coverage
 
@@ -24,12 +24,12 @@ Northern Virginia counties and cities:
 
 ## Site Sections
 
-- `/` — Homepage with featured events
-- `/events` — Full events listing with search and filtering (date, category, free/paid)
-- `/events/[slug]` — Individual event detail pages with full structured data
-- `/pokemon` — Pokémon TCG hub for Northern Virginia
-- `/pokemon/events/[slug]` — Individual Pokémon event detail pages
-- `/pokemon/drops` — New Pokémon TCG set releases and where to buy in NoVa
+- `/`, Homepage with featured events
+- `/events`, Full events listing with search and filtering (date, category, free/paid)
+- `/events/[slug]`, Individual event detail pages with full structured data
+- `/pokemon`, Pokémon TCG hub for Northern Virginia
+- `/pokemon/events/[slug]`, Individual Pokémon event detail pages
+- `/pokemon/drops`, New Pokémon TCG set releases and where to buy in NoVa
 
 ## Data Sources
 

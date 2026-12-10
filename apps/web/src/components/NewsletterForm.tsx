@@ -24,7 +24,7 @@ export function NewsletterForm() {
       window.gtag?.('event', 'newsletter_signup', { method: 'inline_form' })
     } catch {
       setStatus('error')
-      setMessage('Something went wrong — please try again.')
+      setMessage('Something went wrong, please try again.')
     }
   }
 

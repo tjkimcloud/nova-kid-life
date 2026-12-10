@@ -1,5 +1,5 @@
 """
-Supabase client utility — shared across all Lambda services.
+Supabase client utility, shared across all Lambda services.
 Reads credentials from environment variables (local .env) or SSM (production).
 """
 from __future__ import annotations

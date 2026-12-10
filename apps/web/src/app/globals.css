@@ -2,7 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ── Creamsicle Modern — Design Token Layer ────────────────────────────────
+/* ── Creamsicle Modern, Design Token Layer ────────────────────────────────
    CSS custom properties. Values mirror tailwind.config.ts.
    Per DESIGN_SYSTEM.md: every section must set background-color explicitly.
    ─────────────────────────────────────────────────────────────────────── */
@@ -14,7 +14,7 @@
   --bg3:          #EDE0CF;   /* deepest tint */
   --white:        #FFFFFF;
 
-  /* ── Orange — Primary Brand ───────────────────────────────────────────── */
+  /* ── Orange, Primary Brand ───────────────────────────────────────────── */
   --orange:       #E85D1A;
   --orange-soft:  #FF8C55;
   --orange-pale:  #FFF0E6;
@@ -60,7 +60,7 @@
   --color-border:        var(--border);
 }
 
-/* ── Dark Mode — DISABLED ─────────────────────────────────────────────────
+/* ── Dark Mode, DISABLED ─────────────────────────────────────────────────
    NovaKidLife is light-only. Prevent any system dark-mode bleed on
    iOS/Android/desktop. Per DESIGN_SYSTEM.md.
    ─────────────────────────────────────────────────────────────────────── */
@@ -127,12 +127,12 @@ body {
     text-wrap: balance;
   }
 
-  /* Heading font — Plus Jakarta Sans 800 */
+  /* Heading font, Plus Jakarta Sans 800 */
   .font-heading {
     font-family: var(--font-plus-jakarta), 'Plus Jakarta Sans', ui-sans-serif, sans-serif;
   }
 
-  /* Body font — DM Sans */
+  /* Body font, DM Sans */
   .font-body {
     font-family: var(--font-dm-sans), 'DM Sans', ui-sans-serif, system-ui, sans-serif;
   }

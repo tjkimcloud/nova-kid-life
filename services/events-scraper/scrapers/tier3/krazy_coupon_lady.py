@@ -1,6 +1,6 @@
 """
-Tier 3 — KrazyCouponLady restaurant and food deal scraper.
-Scrapes krazycouponlady.com/deals/restaurants/ — the website version of
+Tier 3, KrazyCouponLady restaurant and food deal scraper.
+Scrapes krazycouponlady.com/deals/restaurants/, the website version of
 the content KrazyCouponLady posts on Instagram/social media.
 """
 from __future__ import annotations

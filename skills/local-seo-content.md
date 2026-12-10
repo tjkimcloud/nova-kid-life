@@ -16,41 +16,41 @@ triggers:
   - landmark
 ---
 
-# Skill: Local SEO — Content & Link Building
+# Skill: Local SEO, Content & Link Building
 
 **Activation:** Any session writing content, planning blog posts, or building new location pages.
 
 ---
 
-## 1. Local Link Building — Authority That Compounds
+## 1. Local Link Building, Authority That Compounds
 
 Links from locally relevant sites carry more local SEO weight than generic DA links.
 
 ### Priority Link Targets (ranked by local authority)
 
 **Government and institutional (highest authority)**
-- Fairfax County Government (fairfaxcounty.gov) — community resources, events calendar
-- Loudoun County Government (loudoun.gov) — family resources
-- Arlington County (arlingtonva.us) — community links
-- Fairfax County Public Library (fairfaxcounty.gov/library) — link as a community resource
-- Loudoun County Public Library (library.loudoun.gov) — same
-- NOVA Parks (novaparks.com) — link as an events discovery resource
-- Virginia Tourism Corporation (virginia.org) — family events section
+- Fairfax County Government (fairfaxcounty.gov), community resources, events calendar
+- Loudoun County Government (loudoun.gov), family resources
+- Arlington County (arlingtonva.us), community links
+- Fairfax County Public Library (fairfaxcounty.gov/library), link as a community resource
+- Loudoun County Public Library (library.loudoun.gov), same
+- NOVA Parks (novaparks.com), link as an events discovery resource
+- Virginia Tourism Corporation (virginia.org), family events section
 
 **Local education and school networks**
-- FCPS (Fairfax County Public Schools) — parent resources page
-- LCPS (Loudoun County Public Schools) — same
-- Homeschool networks — high-value NoVa parent community
-- Local PTAs/PTOs — their websites often link out to community resources
+- FCPS (Fairfax County Public Schools), parent resources page
+- LCPS (Loudoun County Public Schools), same
+- Homeschool networks, high-value NoVa parent community
+- Local PTAs/PTOs, their websites often link out to community resources
 
 **Local organizations and nonprofits**
-- Reston Community Center (restoncommunitycenter.com) — already a scrape source, become a partner
+- Reston Community Center (restoncommunitycenter.com), already a scrape source, become a partner
 - YMCA Northern Virginia branches
-- Wolf Trap Foundation (wolftrap.org) — cultural authority
+- Wolf Trap Foundation (wolftrap.org), cultural authority
 - Meadowlark Botanical Gardens
 - Claude Moore Colonial Farm
-- Cox Farms — very popular with NoVa families
-- George Mason University — arts/events partner
+- Cox Farms, very popular with NoVa families
+- George Mason University, arts/events partner
 
 **Local business associations**
 - Fairfax County Chamber of Commerce
@@ -59,22 +59,22 @@ Links from locally relevant sites carry more local SEO weight than generic DA li
 - Northern Virginia Technology Council (NVTC)
 
 **Local parenting communities (high relevance)**
-- dullesmoms.com — pitch as a resource, offer to contribute content
-- DCUrbanMom.com — DC metro parent forum, very active
-- NoVa Moms Group (Facebook) — link in profile or as a resource
-- Dulles South Moms (Facebook) — same
+- dullesmoms.com, pitch as a resource, offer to contribute content
+- DCUrbanMom.com, DC metro parent forum, very active
+- NoVa Moms Group (Facebook), link in profile or as a resource
+- Dulles South Moms (Facebook), same
 
 ### Outreach Templates
 
-**Template 1 — Resource page outreach (for county/library sites)**
+**Template 1, Resource page outreach (for county/library sites)**
 ```
 Subject: Community Resource Suggestion for [Site Name]
 
 Hi [Name],
 
 I'm the founder of NovaKidLife (novakidlife.com), a free family events
-calendar covering [county]. We aggregate 59+ sources daily — including
-[their organization] — to help NoVa parents discover what's happening near them.
+calendar covering [county]. We aggregate 59+ sources daily, including
+[their organization], to help NoVa parents discover what's happening near them.
 
 I noticed your community resources page and thought NovaKidLife might be
 a valuable addition for Fairfax families looking for events. We're completely
@@ -86,9 +86,9 @@ Thanks,
 [Name]
 ```
 
-**Template 2 — Content collaboration (for local blogs/news)**
+**Template 2, Content collaboration (for local blogs/news)**
 ```
-Subject: Local Events Data Collaboration — NovaKidLife
+Subject: Local Events Data Collaboration, NovaKidLife
 
 Hi [Name/Editor],
 
@@ -101,7 +101,7 @@ Would you be interested in:
 - A one-time "Best Free Family Events This Month" roundup we could co-author?
 - A backlink exchange where we feature [publication] as a community partner?
 
-No cost — we'd just love to help [publication] serve NoVa families better.
+No cost, we'd just love to help [publication] serve NoVa families better.
 ```
 
 ### Link Building Cadence
@@ -119,7 +119,7 @@ The blog captures long-tail local searches that event pages can't target.
 
 ### Blog Content Pillars
 
-**Pillar A — Location Guides (city-level authority)**
+**Pillar A, Location Guides (city-level authority)**
 
 Format: "X Best [Activity] for Kids in [City], VA"
 
@@ -132,12 +132,12 @@ Examples:
 
 SEO structure:
 - H1: `{Number} Best {Activity} for Kids in {City}, VA`
-- H2 per item: `{Venue Name} — {City}` (exact name for entity matching)
+- H2 per item: `{Venue Name}, {City}` (exact name for entity matching)
 - Include: full address, hours, age range, cost, parking, tips from a parent POV
 - Link to: relevant events on NovaKidLife, venue's official site
 - Schema: `ItemList` + `LocalBusiness` per venue
 
-**Pillar B — Seasonal Guides (time-sensitive, high search volume)**
+**Pillar B, Seasonal Guides (time-sensitive, high search volume)**
 
 Format: "Best [Season] Activities for Kids in Northern Virginia [Year]"
 
@@ -150,11 +150,11 @@ Examples:
 
 Key tactics:
 - Publish 6–8 weeks before the season starts
-- **Update the same URL each year** — do NOT create new URLs (accumulates link equity)
+- **Update the same URL each year**, do NOT create new URLs (accumulates link equity)
 - Include "Last Updated: [date]" for freshness
 - Include the year in the title (parents search "2026 summer camps")
 
-**Pillar C — "Best of" Lists (evergreen, highly linkable)**
+**Pillar C, "Best of" Lists (evergreen, highly linkable)**
 
 These get shared in Facebook groups, Nextdoor, and linked from other sites.
 
@@ -168,17 +168,17 @@ Examples:
 Key tactics:
 - Make these the most comprehensive version on the internet
 - Update monthly (or auto-update from scraper data)
-- Target "NoVa mom" Facebook group share potential — write for the shareable headline
+- Target "NoVa mom" Facebook group share potential, write for the shareable headline
 - Schema: `ItemList`, `FAQPage`
 
-**Pillar D — How-To and Informational (top-of-funnel)**
+**Pillar D, How-To and Informational (top-of-funnel)**
 
 Examples:
 - "How to Find Free Kids Events in Northern Virginia"
 - "How Pokémon TCG League Nights Work (For NoVa Parents)"
 - "How to Get into Events at the Fairfax County Library"
 
-**Pillar E — News/Trending (Perplexity and Google News signals)**
+**Pillar E, News/Trending (Perplexity and Google News signals)**
 
 - "New Pokémon TCG Set Releases: Where to Buy in Northern Virginia"
 - "[Event] Coming to Northern Virginia in [Month]"
@@ -188,7 +188,7 @@ Examples:
 
 ```
 URL:     /blog/{primary-keyword}-{city}-va       e.g. /blog/free-kids-events-fairfax-va
-Title:   {Primary keyword} ({Year}) — NovaKidLife
+Title:   {Primary keyword} ({Year}), NovaKidLife
 H1:      Same as title without brand
 H2s:     Secondary keywords, category names, venue names
 Length:  1,500–3,000 words for pillar; 800–1,200 for supporting posts
@@ -252,7 +252,7 @@ Create `/locations/[city-slug]` pages for the top 15 NoVa cities. Each page:
 
 Every event page description should mention the neighborhood by name:
 - Not: "Join us for storytime"
-- Yes: "Join us for Saturday Storytime at Fairfax County Library's Chantilly branch — conveniently located near Westfield Chantilly"
+- Yes: "Join us for Saturday Storytime at Fairfax County Library's Chantilly branch, conveniently located near Westfield Chantilly"
 
 ### Landmark References (entity signals for local search)
 
@@ -270,7 +270,7 @@ Every event page description should mention the neighborhood by name:
 
 ### "Near Me" Search Optimization
 
-- Google resolves "near me" based on GBP location + device GPS — GBP setup is the fix
+- Google resolves "near me" based on GBP location + device GPS, GBP setup is the fix
 - In content, use "near [landmark]" phrases: "near Reston Town Center", "near Tysons Corner"
 - Add GeoCoordinates schema to location pages (see `local-seo-schema.md`)
 
@@ -279,8 +279,8 @@ Every event page description should mention the neighborhood by name:
 Voice queries are longer and more conversational. Optimize by:
 - Writing FAQ sections that directly answer these questions
 - Using conversational language in descriptions
-- Targeting featured snippets (position 0) — voice assistants read these aloud
-- Keeping FAQ answers 40–50 words — the ideal featured snippet length
+- Targeting featured snippets (position 0), voice assistants read these aloud
+- Keeping FAQ answers 40–50 words, the ideal featured snippet length
 
 Example voice queries to target:
 - "What are some free things to do with kids this weekend in Fairfax?"
@@ -296,7 +296,7 @@ Parents search with time intent: "this weekend", "today", "tomorrow", "this Satu
 
 ### Zero-Click Optimization
 
-Many local searches end without a click — optimize for zero-click brand impression:
+Many local searches end without a click, optimize for zero-click brand impression:
 - Event schema appears in search results with date/location/price
 - FAQ schema triggers accordion in search results
 - GBP shows event info directly in map pack

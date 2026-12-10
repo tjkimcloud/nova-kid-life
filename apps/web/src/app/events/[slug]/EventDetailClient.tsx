@@ -290,7 +290,7 @@ export function EventDetailClient({ slug }: { slug: string }) {
                     How to Register
                   </h2>
                   <p className="text-secondary-600 mb-4 text-sm">
-                    Spots may be limited — register early to secure your place.
+                    Spots may be limited, register early to secure your place.
                   </p>
                   <a
                     href={regUrl}
@@ -392,7 +392,7 @@ export function EventDetailClient({ slug }: { slug: string }) {
                 <dd className="mt-1 text-secondary-600 text-sm">
                   {event.registration_url
                     ? `Register online in advance at the link above. Spots may be limited.`
-                    : `No registration required — just show up at ${event.location_name} on the day of the event.`}
+                    : `No registration required, just show up at ${event.location_name} on the day of the event.`}
                 </dd>
               </div>
             </dl>

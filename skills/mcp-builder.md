@@ -1,4 +1,4 @@
-# Skill: MCP Builder — NovaKidLife
+# Skill: MCP Builder, NovaKidLife
 
 **Purpose:** Guide for designing and building Model Context Protocol (MCP) servers that extend Claude's capabilities with NovaKidLife-specific tools. Use when building future MCP integrations for the platform.
 
@@ -8,7 +8,7 @@ Reference: MCP protocol spec at `https://modelcontextprotocol.io/llms-full.txt`
 
 ## What is an MCP (in this context)
 
-An MCP server lets Claude directly interact with NovaKidLife systems — querying events, triggering scrapes, managing posts — without going through the web UI. It turns Claude into an operations agent for the platform.
+An MCP server lets Claude directly interact with NovaKidLife systems, querying events, triggering scrapes, managing posts, without going through the web UI. It turns Claude into an operations agent for the platform.
 
 Think of it as: **Claude Code + MCP = Claude can operate NovaKidLife directly.**
 
@@ -22,7 +22,7 @@ Enables Claude to answer live event queries and manage the events database.
 **Tools to build:**
 ```python
 search_events(query: str, section: str, limit: int) → Event[]
-# Semantic search via pgvector — "free events this weekend in Reston"
+# Semantic search via pgvector, "free events this weekend in Reston"
 
 get_upcoming_events(days: int, section: str, is_free: bool) → Event[]
 # Filter upcoming events for planning/reporting
@@ -102,7 +102,7 @@ raise ValueError(f"Event '{slug}' not found. Try search_events('{slug[:10]}') to
 ### Tool annotations
 ```python
 @mcp.tool(
-    read_only_hint=True,      # search_events — safe to call freely
+    read_only_hint=True,      # search_events, safe to call freely
     destructive_hint=False,
     idempotent_hint=True,
 )

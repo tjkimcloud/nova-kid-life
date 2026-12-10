@@ -19,7 +19,7 @@ def make_event(**overrides) -> dict:
         "description":      "Free drop-in storytime for children ages 2–6.",
         "start_at":         "2026-03-21T10:00:00-04:00",
         "end_at":           "2026-03-21T11:00:00-04:00",
-        "location_name":    "Fairfax County Library — Chantilly",
+        "location_name":    "Fairfax County Library, Chantilly",
         "location_address": "4100 Stringfellow Rd, Chantilly, VA 20151",
         "event_type":       "event",
         "section":          "main",

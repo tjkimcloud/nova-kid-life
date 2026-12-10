@@ -1,4 +1,4 @@
-# Architecture — NovaKidLife
+# Architecture, NovaKidLife
 
 ## System Overview
 
@@ -143,7 +143,7 @@ AWS Account: novakidlife
     │     ├── SSM Parameter Store
     │     └── CloudWatch (logs, metrics, dashboard)
     │
-    └── us-central1 (GCP — Vertex AI for Imagen 3)
+    └── us-central1 (GCP, Vertex AI for Imagen 3)
           └── Vertex AI  novakidlife project
                 └── Imagen 3  imagen-3.0-generate-001
 

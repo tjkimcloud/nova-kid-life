@@ -49,7 +49,7 @@ class SourceCache:
     def load(self) -> None:
         """Fetch all cached hashes from Supabase (one query at scraper start)."""
         if not self._url or not self._key:
-            logger.warning("Supabase not configured — content cache disabled")
+            logger.warning("Supabase not configured, content cache disabled")
             return
         try:
             resp = httpx.get(
@@ -66,7 +66,7 @@ class SourceCache:
             logger.warning("Failed to load source cache (continuing without): %s", exc)
 
     def has_changed(self, source_name: str, cleaned_content: str) -> bool:
-        """Return True if content differs from cached hash — or no cached entry yet."""
+        """Return True if content differs from cached hash, or no cached entry yet."""
         new_hash = _sha256(cleaned_content)
         return self._hashes.get(source_name) != new_hash
 

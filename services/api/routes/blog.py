@@ -1,7 +1,7 @@
 """
 Blog endpoints:
-  GET /blog          — paginated list of blog posts
-  GET /blog/{slug}   — single blog post with joined event previews
+  GET /blog         , paginated list of blog posts
+  GET /blog/{slug}  , single blog post with joined event previews
 """
 from __future__ import annotations
 

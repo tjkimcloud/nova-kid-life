@@ -16,7 +16,7 @@ export function EmptyState({ hasFilters, datePreset, onClear, onWeekView }: Empt
           Nothing posted for this weekend yet
         </h2>
         <p className="max-w-sm text-sm leading-relaxed" style={{ color: 'var(--text2)' }}>
-          NoVa venues typically post weekend events Thursday–Friday. Check back then — or
+          NoVa venues typically post weekend events Thursday–Friday. Check back then, or
           browse what's coming up this week and beyond.
         </p>
         <div className="flex gap-3 mt-2 flex-wrap justify-center">
@@ -52,7 +52,7 @@ export function EmptyState({ hasFilters, datePreset, onClear, onWeekView }: Empt
       <p className="max-w-sm text-sm leading-relaxed" style={{ color: 'var(--text2)' }}>
         {hasFilters
           ? 'Try broadening your search or adjusting the date range.'
-          : 'Check back soon — we add new events every day from 50+ Northern Virginia sources.'}
+          : 'Check back soon, we add new events every day from 50+ Northern Virginia sources.'}
       </p>
       {hasFilters && (
         <button

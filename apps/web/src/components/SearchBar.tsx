@@ -12,7 +12,7 @@ interface SearchBarProps {
 export function SearchBar({
   value,
   onChange,
-  placeholder = 'Search events — "science for 5 year olds", "free outdoor activities"…',
+  placeholder = 'Search events, "science for 5 year olds", "free outdoor activities"…',
   isSearching = false,
 }: SearchBarProps) {
   const [local, setLocal] = useState(value)

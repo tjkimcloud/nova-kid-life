@@ -1,12 +1,12 @@
-# Skill: Content Generation — NovaKidLife
+# Skill: Content Generation, NovaKidLife
 
-**Purpose:** Generate all types of content for NovaKidLife — event descriptions, social captions, email newsletters, weekly roundups, and GEO-optimized copy. Apply brand voice guidelines from `skills/brand-voice.md`. Apply SEO+GEO standards from `skills/seo-geo.md`.
+**Purpose:** Generate all types of content for NovaKidLife, event descriptions, social captions, email newsletters, weekly roundups, and GEO-optimized copy. Apply brand voice guidelines from `skills/brand-voice.md`. Apply SEO+GEO standards from `skills/seo-geo.md`.
 
 ---
 
 ## Content Types & Templates
 
-### 1. Event Description (website — `full_description` field)
+### 1. Event Description (website, `full_description` field)
 
 **Structure (answer-first per GEO spec):**
 1. What is this event? (1 sentence, includes event type + audience)
@@ -23,7 +23,7 @@
 
 Join us on {day}, {month} {date} from {start time} to {end time} for {brief description of what happens}.
 
-{2–3 sentences of engaging descriptive detail — what kids/families will experience, see, do}
+{2–3 sentences of engaging descriptive detail, what kids/families will experience, see, do}
 
 {Any requirements: registration, tickets, age restrictions, what to bring}
 
@@ -36,7 +36,7 @@ Fairfax County Library's Saturday Storytime is a free drop-in program for childr
 
 Join us Saturday, March 21 at 10:00 AM for an interactive storytime session featuring picture books, songs, and movement activities designed to build early literacy skills.
 
-Each session runs approximately 45 minutes and is led by a children's librarian. No tickets or advance registration required — families can simply arrive and enjoy. Seating is first-come, first-served and space may be limited.
+Each session runs approximately 45 minutes and is led by a children's librarian. No tickets or advance registration required, families can simply arrive and enjoy. Seating is first-come, first-served and space may be limited.
 
 Free to attend. Open to all Fairfax County residents and visitors.
 
@@ -45,18 +45,18 @@ Sourced from Fairfax County Public Library.
 
 ---
 
-### 2. Short Description (API / card copy — `short_description` field, ≤120 chars)
+### 2. Short Description (API / card copy, `short_description` field, ≤120 chars)
 
 **Formula:** `{What} for {who} at {location}. {Free/cost}.`
 
 **Examples:**
 - `Free drop-in storytime for ages 2–6 at Chantilly Library. No registration needed.`
 - `Pokémon TCG league night at Nerd Rage Gaming, Manassas. $5 entry.`
-- `Cox Farms fall festival — hayrides, pumpkins, animals. $20/person.`
+- `Cox Farms fall festival, hayrides, pumpkins, animals. $20/person.`
 
 ---
 
-### 3. SEO Meta Description (140–155 chars — see `skills/seo-geo.md`)
+### 3. SEO Meta Description (140–155 chars, see `skills/seo-geo.md`)
 
 **Formula:** `{Day}, {Month Date} · {Time} at {Location}. {60-char snippet}. {Free/cost}.`
 
@@ -109,7 +109,7 @@ def generate_faq(event):
         {
             "q": f"How do I register for {event['title']}?",
             "a": f"Register online at {event['registration_url']}." if event['registration_url']
-                 else "No registration required — just show up."
+                 else "No registration required, just show up."
         }
     ]
 ```
@@ -173,7 +173,7 @@ Link in bio for full details.
 [Intro: 1–2 sentences, date range, number of events]
 
 [Event 1]
-{Title} — {Venue, City}
+{Title}, {Venue, City}
 {Date + Time} · {Free/Cost}
 {1-line description}
 [Details →]

@@ -1,10 +1,10 @@
-# Skill: Social Media Strategy — NovaKidLife
+# Skill: Social Media Strategy, NovaKidLife
 
-**Purpose:** Platform decision guide — which platform for which content type, and when.
+**Purpose:** Platform decision guide, which platform for which content type, and when.
 
-> For copy templates by event type — see `social-copy-templates.md`.
-> For hashtag lists — see `social-hashtags.md`.
-> For Twitter algorithm optimization — included in this file below.
+> For copy templates by event type, see `social-copy-templates.md`.
+> For hashtag lists, see `social-hashtags.md`.
+> For Twitter algorithm optimization, included in this file below.
 
 ---
 
@@ -19,20 +19,20 @@
 
 ---
 
-## Twitter/X Algorithm — How to Stay in the Feed
+## Twitter/X Algorithm, How to Stay in the Feed
 
-**Real-graph** — Twitter predicts which followers will engage. Build this by:
+**Real-graph**, Twitter predicts which followers will engage. Build this by:
 - Posting consistently (3–5x/week minimum)
 - Replying to parents who comment on posts
 - Retweeting/quoting local NoVa news (ARLnow, Reston Now, FFXnow, Patch)
 - Following and engaging with @FairfaxCounty, @LoudounGov, @ArlingtonVA
 
-**SimClusters** — Topic communities to target:
+**SimClusters**, Topic communities to target:
 - Northern Virginia family/parenting
 - Pokémon TCG / card game community
 - NoVa local news and events
 
-**Tweepcred** — Credibility signals:
+**Tweepcred**, Credibility signals:
 - Never delete tweets (lowers score)
 - Don't post identical copy across events
 - Always include the event link
@@ -46,7 +46,7 @@
 
 | Day | Platform | Content Type |
 |-----|----------|-------------|
-| Monday | Twitter/X | "This week's top picks" — 5 events |
+| Monday | Twitter/X | "This week's top picks", 5 events |
 | Tuesday | Instagram | Single event announcement |
 | Wednesday | Facebook | Deal alert or free event highlight |
 | Thursday | Twitter/X | Pokémon TCG event/drop alert |
@@ -65,18 +65,18 @@
 
 ## Instagram Content Pillars (rotate through these)
 
-1. **Event announcements** — event image + date/time/location in caption, link in bio
-2. **Weekend roundup** — carousel of 3–5 upcoming events
-3. **Pokémon TCG** — card set drops, league night alerts, store spotlights
-4. **Deal alerts** — restaurant/activity deals with the offer clearly stated
-5. **Seasonal highlights** — pumpkin patches, holiday events, summer camps
+1. **Event announcements**, event image + date/time/location in caption, link in bio
+2. **Weekend roundup**, carousel of 3–5 upcoming events
+3. **Pokémon TCG**, card set drops, league night alerts, store spotlights
+4. **Deal alerts**, restaurant/activity deals with the offer clearly stated
+5. **Seasonal highlights**, pumpkin patches, holiday events, summer camps
 
 ### Instagram Reels (high-reach format)
 
 - Use for seasonal events (Cox Farms, Meadowlark, Wolf Trap summer)
 - 15–30 seconds, vertical
 - Text overlays: event name, date, cost, location
-- No filming required — use event's own promotional images with Ken Burns effect
+- No filming required, use event's own promotional images with Ken Burns effect
 
 ### Instagram Stories (time-sensitive)
 
@@ -100,7 +100,7 @@ Highest-value Facebook activity is participation in local groups, not our own pa
 - Northern Virginia Pokémon TCG players
 
 **Group posting rules:**
-- Always add genuine value — don't just drop a link
+- Always add genuine value, don't just drop a link
 - Include the key details in the post (don't force a click)
 - Respond to comments within 24 hours
 - Never post the same content to multiple groups on the same day

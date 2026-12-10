@@ -30,7 +30,7 @@ type ApiEvent = {
 type DayTab = {
   dateStr:   string   // YYYY-MM-DD
   label:     string   // "Today", "Tomorrow", "Fri", etc.
-  dateNum:   string   // "27", "28" — shown under label so Mon 30 ≠ past Mon
+  dateNum:   string   // "27", "28", shown under label so Mon 30 ≠ past Mon
   fullLabel: string   // "Friday, Mar 28"
 }
 
@@ -197,7 +197,7 @@ export function WeekendEventsSection() {
     const lastStr  = days[days.length - 1].dateStr
     const endStr   = `${lastStr}T23:59:59`
     const base = process.env.NEXT_PUBLIC_API_URL || 'https://api.novakidlife.com'
-    // Only fetch real timed events — exclude deals/birthday_freebies/product_drops
+    // Only fetch real timed events, exclude deals/birthday_freebies/product_drops
     // so the calendar doesn't fill with restaurant promos and holiday coupons.
     const url = `${base}/events?start_date=${todayStr}&end_date=${endStr}&limit=50&section=main&event_type=event,amusement,seasonal`
 
@@ -242,7 +242,7 @@ export function WeekendEventsSection() {
           </h2>
         </div>
 
-        {/* Day tabs — horizontally scrollable on mobile */}
+        {/* Day tabs, horizontally scrollable on mobile */}
         <div className="flex gap-1 overflow-x-auto pb-2 mb-6 scrollbar-none">
           {days.map((day) => {
             const count = eventsByDay[day.dateStr]?.length ?? 0
@@ -287,7 +287,7 @@ export function WeekendEventsSection() {
             ))
           ) : (
             <p className="col-span-3 text-center text-secondary-400 py-8 text-sm">
-              No events found for this day — check another day or browse all events.
+              No events found for this day, check another day or browse all events.
             </p>
           )}
         </div>

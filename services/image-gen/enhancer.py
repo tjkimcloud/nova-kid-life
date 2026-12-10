@@ -4,10 +4,10 @@ Warm color grade applied to every image (both sourced photos and AI-generated).
 Goal: amber-leaning warmth, no cold blues, consistent brand feel across all content.
 
 Operations (in order):
-  1. Slight warmth shift — boost red/green channels, pull blue down
-  2. Soft contrast lift — S-curve via Brightness/Contrast
-  3. Saturation bump — makes colors pop without looking processed
-  4. Optional vignette — subtle edge darkening for editorial look
+  1. Slight warmth shift, boost red/green channels, pull blue down
+  2. Soft contrast lift, S-curve via Brightness/Contrast
+  3. Saturation bump, makes colors pop without looking processed
+  4. Optional vignette, subtle edge darkening for editorial look
 """
 from __future__ import annotations
 
@@ -27,7 +27,7 @@ _CONTRAST_FACTOR = 1.12
 # Color saturation enhancer factor
 _SATURATION_FACTOR = 1.10
 
-# Brightness nudge (very subtle lift — editorial look)
+# Brightness nudge (very subtle lift, editorial look)
 _BRIGHTNESS_FACTOR = 1.03
 
 # Vignette strength: 0.0 = off, 1.0 = full black edges

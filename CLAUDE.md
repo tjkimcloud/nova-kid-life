@@ -1,12 +1,12 @@
-# NovaKidLife — Claude Code Project Guide
+# NovaKidLife, Claude Code Project Guide
 
-## Autonomous Operation — CRITICAL
+## Autonomous Operation, CRITICAL
 
 **Never ask for permission to proceed.** Execute tasks fully and continuously until done.
 
 - Do NOT ask "should I proceed?", "do you want me to X?", "shall I also Y?", "is that OK?"
-- Do NOT present options and wait for a choice — pick the best option and do it
-- Do NOT stop after each step to summarize and ask what's next — keep going
+- Do NOT present options and wait for a choice, pick the best option and do it
+- Do NOT stop after each step to summarize and ask what's next, keep going
 - Do NOT ask "yes or no" confirmation questions before taking action
 - If a task has multiple sub-steps, complete all of them without pausing
 - Only stop and ask if you are **completely blocked** (missing credentials, ambiguous requirement with no reasonable default, destructive irreversible action like deleting prod data)
@@ -14,8 +14,8 @@
 
 The user may be away (sleeping, working). Assume full authorization for all work within this project.
 
-### Hard stops — the only 3 things that require explicit approval before proceeding:
-1. `terraform apply` — always run `terraform plan` first and show the plan summary. Never apply blindly.
+### Hard stops, the only 3 things that require explicit approval before proceeding:
+1. `terraform apply`, always run `terraform plan` first and show the plan summary. Never apply blindly.
 2. Dropping or truncating a database table in production Supabase
 3. Deleting an S3 bucket or CloudFront distribution
 
@@ -26,7 +26,7 @@ The user may be away (sleeping, working). Assume full authorization for all work
 **NovaKidLife** (novakidlife.com) is a family events discovery platform for Northern Virginia.
 Live monetized business + AWS portfolio project.
 
-**Site is LIVE** at https://novakidlife.com — CloudFront + ACM wildcard cert + Route 53 DNS.
+**Site is LIVE** at https://novakidlife.com, CloudFront + ACM wildcard cert + Route 53 DNS.
 Supabase cloud project: `ovdnkgpdgkceulkpwedj`
 
 ---
@@ -51,16 +51,16 @@ Supabase cloud project: `ovdnkgpdgkceulkpwedj`
 ## Design System
 
 Read `DESIGN_SYSTEM.md` before any UI, component, or styling work.
-This is the source of truth for all visual decisions — colors, fonts, dark mode, mobile-first rules.
+This is the source of truth for all visual decisions, colors, fonts, dark mode, mobile-first rules.
 Do not use the old amber/sage palette. Apply Creamsicle Modern tokens only.
 
 ---
 
-## Architecture — Critical Context
+## Architecture, Critical Context
 
 ### Scraper (3-tier + Pokémon)
 - **Tier 1:** Structured APIs (libraries, Eventbrite, Meetup)
-- **Tier 2:** AI-extracted — add new sources via `config/sources.json` only, zero code
+- **Tier 2:** AI-extracted, add new sources via `config/sources.json` only, zero code
 - **Tier 3:** Deal monitors (KrazyCouponLady, Hip2Save, Google News RSS)
 - **Pokémon:** Play! Pokémon locator + 5 NoVa LGS + drops calendar
 - Output → SQS → image-gen Lambda
@@ -108,7 +108,7 @@ Always use DB column names in SQL; API names in frontend.
 
 # Frontend
 cd apps/web ; npm run dev          # localhost:3000
-cd apps/web ; npm run build        # static export — may need TWO passes (see skills/qa-build.md)
+cd apps/web ; npm run build        # static export, may need TWO passes (see skills/qa-build.md)
 cd apps/web ; npm run type-check
 
 # Supabase
@@ -120,12 +120,12 @@ supabase gen types typescript --local | Out-File -FilePath apps/web/src/types/su
 # Lambda deploy (from repo root)
 python scripts/deploy-lambdas.py api
 python scripts/deploy-lambdas.py events-scraper
-python scripts/deploy-lambdas.py image-gen        # large package — uses S3
+python scripts/deploy-lambdas.py image-gen        # large package, uses S3
 python scripts/deploy-lambdas.py content-generator
 
-# Terraform — ⚠️ MUST use default profile
+# Terraform, ⚠️ MUST use default profile
 cd infra/terraform
-$env:AWS_PROFILE="default"        # required — novakidlife profile lacks state permissions
+$env:AWS_PROFILE="default"        # required, novakidlife profile lacks state permissions
 terraform plan -out=tfplan
 terraform apply tfplan             # always review plan first
 ```
@@ -138,8 +138,8 @@ terraform apply tfplan             # always review plan first
 - Named exports only (except `page.tsx` / `layout.tsx`)
 - `'use client'` only when genuinely needed
 - All API fetches use `AbortSignal.timeout(8000)`
-- `generateStaticParams` fallback: `[{ slug: '_placeholder' }]` — NOT `[]` (Next.js 15 rejects empty arrays)
-- Build may need TWO passes — see `skills/qa-build.md` before every build
+- `generateStaticParams` fallback: `[{ slug: '_placeholder' }]`, NOT `[]` (Next.js 15 rejects empty arrays)
+- Build may need TWO passes, see `skills/qa-build.md` before every build
 
 ### Python / Lambda
 - Entry point always `handler.py`
@@ -175,14 +175,14 @@ Never commit to `main` from a feature worktree. Merge explicitly with `--no-ff`.
 All operational runbooks in `/skills/`. Read the relevant skill before starting any major task.
 
 **Key skills:**
-- `qa-build.md` — ⭐ run before every `npm run build`
-- `deploy-frontend.md` — S3 deploy + CloudFront invalidation
-- `deploy-api.md` — Lambda package + publish
-- `scraper-add-source.md` — adding new Tier 2 sources
-- `generate-image.md` — full image pipeline SOP
-- `geo-llm-optimizer.md` — LLM/AI citation optimization (highest priority SEO)
-- `next-15-patterns.md` — Next.js 15 static export gotchas
-- `autonomous-agents.md` — autonomous operation architecture
+- `qa-build.md`, ⭐ run before every `npm run build`
+- `deploy-frontend.md`, S3 deploy + CloudFront invalidation
+- `deploy-api.md`, Lambda package + publish
+- `scraper-add-source.md`, adding new Tier 2 sources
+- `generate-image.md`, full image pipeline SOP
+- `geo-llm-optimizer.md`, LLM/AI citation optimization (highest priority SEO)
+- `next-15-patterns.md`, Next.js 15 static export gotchas
+- `autonomous-agents.md`, autonomous operation architecture
 
 Full skill index in `skills/` directory.
 
@@ -190,7 +190,7 @@ Full skill index in `skills/` directory.
 
 ## Reference Docs
 
-- `docs/system-map.md` — complete bird's-eye system view
-- `DESIGN_SYSTEM.md` — all visual/UI design tokens and rules
-- `config/sources.json` — all Tier 2 scrape sources
-- `services/image-gen/prompts.py` — all image prompt libraries
+- `docs/system-map.md`, complete bird's-eye system view
+- `DESIGN_SYSTEM.md`, all visual/UI design tokens and rules
+- `config/sources.json`, all Tier 2 scrape sources
+- `services/image-gen/prompts.py`, all image prompt libraries

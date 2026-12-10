@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 /**
- * qa-fix-data.js — Autonomous data cleanup for NovaKidLife
+ * qa-fix-data.js, Autonomous data cleanup for NovaKidLife
  *
  * Runs automatically from the orchestrator when QA detects stale/expired data.
  * Connects directly to Supabase to archive events that should not be visible.
  *
- * Actions taken (all reversible — only sets status='archived', never deletes):
+ * Actions taken (all reversible, only sets status='archived', never deletes):
  *  1. Archive events whose end_at has passed
  *  2. Archive deal/seasonal/product_drop events with start_at > 45 days ago and no end_at
  *  3. Archive events with start_at > 7 days in the past and no end_at (truly past events)
@@ -22,7 +22,7 @@ const DRY_RUN   = !process.argv.includes('--apply')
 const JSON_OUT  = process.argv.includes('--json')
 
 const SUPABASE_URL     = (process.env.SUPABASE_URL     || '').trim()
-const SUPABASE_SERVICE_KEY = (process.env.SUPABASE_SERVICE_KEY || '').trim()  // service role — needed for writes
+const SUPABASE_SERVICE_KEY = (process.env.SUPABASE_SERVICE_KEY || '').trim()  // service role, needed for writes
 
 if (!SUPABASE_URL || !SUPABASE_SERVICE_KEY) {
   console.error('Missing SUPABASE_URL or SUPABASE_SERVICE_KEY environment variables')
@@ -205,7 +205,7 @@ async function patchKnownBadEvents() {
   // Each entry: { slug, patch } where patch is the corrected fields.
   const PATCHES = [
     {
-      // Celebrate Reston! — scraped with 1pm EDT time; correct is 12pm EDT.
+      // Celebrate Reston!, scraped with 1pm EDT time; correct is 12pm EDT.
       // Correct data from restonmuseum.org: Apr 18 12pm-4pm EDT, Lake Anne Plaza.
       slug: 'celebrate-reston-lake-anne-plaza-edacfc',
       patch: {
@@ -224,7 +224,7 @@ async function patchKnownBadEvents() {
       },
     },
     {
-      // Wrong-date duplicate — scraped with April 25 date; archive it.
+      // Wrong-date duplicate, scraped with April 25 date; archive it.
       slug: 'celebrate-reston-125743',
       archive: true,
     },
@@ -232,11 +232,11 @@ async function patchKnownBadEvents() {
 
   for (const entry of PATCHES) {
     const { slug, patch, archive } = entry
-    // Check if this event exists (no status filter — may be draft or have other status)
+    // Check if this event exists (no status filter, may be draft or have other status)
     const check = await supabase(`/events?slug=eq.${slug}&select=slug,title,start_at,registration_url,status&limit=1`)
     const existing = check.data?.[0]
     if (!existing || existing.status === 'archived') {
-      log(`  Skipping ${slug} — not found or already archived`)
+      log(`  Skipping ${slug}, not found or already archived`)
       continue
     }
     log(`  Found: "${existing.title}" | current start_at: ${existing.start_at?.slice(0,16)} | reg_url: ${existing.registration_url || 'none'}`)
@@ -316,8 +316,8 @@ async function archiveGhostEvents() {
 // ── Main ──────────────────────────────────────────────────────────────────────
 
 async function main() {
-  log(`\n🔧 NovaKidLife Data Fix — ${new Date().toISOString()}`)
-  log(`   Mode: ${DRY_RUN ? 'DRY RUN (pass --apply to actually archive)' : 'LIVE — archiving events'}`)
+  log(`\n🔧 NovaKidLife Data Fix, ${new Date().toISOString()}`)
+  log(`   Mode: ${DRY_RUN ? 'DRY RUN (pass --apply to actually archive)' : 'LIVE, archiving events'}`)
 
   await patchKnownBadEvents()
   await archiveExpiredEndAt()

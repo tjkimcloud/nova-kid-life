@@ -1,5 +1,5 @@
 """
-Nova Orchestrator — weekly autoresearch loop for NovaKidLife.
+Nova Orchestrator, weekly autoresearch loop for NovaKidLife.
 
 Triggered by: EventBridge (Monday 8:00 AM EST)
               or manual: {"mode": "full"} | {"mode": "metrics_only"} | {"mode": "source_health"}
@@ -149,7 +149,7 @@ def collect_supabase_metrics() -> dict:
 
 
 def collect_source_health() -> list[dict]:
-    """Read scraper_metrics table — one row per source."""
+    """Read scraper_metrics table, one row per source."""
     try:
         rows = _sb("GET", "scraper_metrics?select=source_name,status,nova_relevance_score,"
                           "avg_events_per_run,consecutive_failures&order=nova_relevance_score.asc")
@@ -224,7 +224,7 @@ def collect_ga4_metrics(days: int = 7) -> list[dict]:
 def run_source_health_loop(source_rows: list[dict]) -> dict:
     """
     Identify dead/failing sources.
-    Returns a report — does NOT auto-modify sources.json (done via GitHub PR in orchestrator).
+    Returns a report, does NOT auto-modify sources.json (done via GitHub PR in orchestrator).
     """
     dead      = []   # consecutive_failures >= 5 OR avg_events_per_run < 1
     declining = []   # nova_relevance_score < 0.3
@@ -258,12 +258,12 @@ def run_source_health_loop(source_rows: list[dict]) -> dict:
 def run_content_loop(gsc_rows: list[dict]) -> dict:
     """
     Identify blog posts with low CTR or low impressions vs. peers.
-    Returns recommendations — no automated changes yet (loop matures after 4 weeks of data).
+    Returns recommendations, no automated changes yet (loop matures after 4 weeks of data).
     """
     blog_rows = [r for r in gsc_rows if "/blog/" in r.get("keys", [""])[0]]
 
     if not blog_rows:
-        return {"status": "no_data", "message": "GSC has no blog post data yet — check back in 2 weeks"}
+        return {"status": "no_data", "message": "GSC has no blog post data yet, check back in 2 weeks"}
 
     recommendations = []
     for row in blog_rows:
@@ -278,14 +278,14 @@ def run_content_loop(gsc_rows: list[dict]) -> dict:
             recommendations.append({
                 "page": page, "issue": "high_impressions_low_ctr",
                 "clicks": clicks, "impressions": impressions, "ctr": round(ctr, 4),
-                "action": "Rewrite title and meta description — ranking well but not being clicked",
+                "action": "Rewrite title and meta description, ranking well but not being clicked",
             })
         # Low impressions but ranking = content depth problem
         elif impressions < 20 and position < 30:
             recommendations.append({
                 "page": page, "issue": "low_impressions_ranking",
                 "position": round(position, 1),
-                "action": "Expand content depth — ranking but Google not showing it widely",
+                "action": "Expand content depth, ranking but Google not showing it widely",
             })
 
     return {
@@ -327,7 +327,7 @@ def load_last_snapshot() -> dict:
 def publish_digest(report: dict) -> str | None:
     """Open a GitHub issue with the weekly orchestrator report."""
     if not _GITHUB_TOKEN:
-        logger.warning("No GitHub token — skipping digest")
+        logger.warning("No GitHub token, skipping digest")
         return None
 
     sb  = report.get("supabase", {})
@@ -346,14 +346,14 @@ def publish_digest(report: dict) -> str | None:
     content = report.get("content_loop", {})
 
     dead_list = "\n".join(
-        f"  - `{s['source']}` — {s['failures']} consecutive failures, {s['avg_events']:.1f} avg events/run"
+        f"  - `{s['source']}`, {s['failures']} consecutive failures, {s['avg_events']:.1f} avg events/run"
         for s in source.get("dead_sources", [])
     ) or "  None"
 
     rec_list = "\n".join(
-        f"  - `{r['page']}` — {r['issue']}: {r['action']}"
+        f"  - `{r['page']}`, {r['issue']}: {r['action']}"
         for r in content.get("recommendations", [])
-    ) or "  None yet — GSC data still accumulating"
+    ) or "  None yet, GSC data still accumulating"
 
     body = f"""## NovaKidLife Weekly Orchestrator Report
 *Generated {datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')}*
@@ -414,7 +414,7 @@ def publish_digest(report: dict) -> str | None:
     ).json()
 
     week_label = datetime.now(timezone.utc).strftime("Week of %b %d, %Y")
-    title = f"Weekly Orchestrator Report — {week_label}"
+    title = f"Weekly Orchestrator Report, {week_label}"
 
     if existing and isinstance(existing, list) and existing:
         # Update existing
@@ -437,7 +437,7 @@ def publish_digest(report: dict) -> str | None:
 
 def handler(event: dict, context) -> dict:
     mode = event.get("mode", "full")
-    logger.info("Orchestrator starting — mode=%s", mode)
+    logger.info("Orchestrator starting, mode=%s", mode)
 
     report: dict = {
         "timestamp": datetime.now(timezone.utc).isoformat(),

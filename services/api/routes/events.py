@@ -1,10 +1,10 @@
 """
 Events endpoints:
-  GET  /events              — paginated list with filters
-  GET  /events/featured     — curated featured events
-  GET  /events/upcoming     — next 7 days
-  GET  /events/{slug}       — single event detail
-  POST /events/search       — pgvector semantic search
+  GET  /events             , paginated list with filters
+  GET  /events/featured    , curated featured events
+  GET  /events/upcoming    , next 7 days
+  GET  /events/{slug}      , single event detail
+  POST /events/search      , pgvector semantic search
 """
 from __future__ import annotations
 

@@ -1,6 +1,6 @@
 ---
 name: seo-technical
-description: Technical SEO enforcement for NovaKidLife — title tags, meta descriptions, heading hierarchy, canonical URLs, Open Graph, Twitter cards, image SEO, Core Web Vitals, sitemap rules, robots.txt, and the full pre-ship checklist. Activate any time a frontend page is touched or a new page type is added.
+description: Technical SEO enforcement for NovaKidLife, title tags, meta descriptions, heading hierarchy, canonical URLs, Open Graph, Twitter cards, image SEO, Core Web Vitals, sitemap rules, robots.txt, and the full pre-ship checklist. Activate any time a frontend page is touched or a new page type is added.
 triggers:
   - title tag
   - meta description
@@ -14,7 +14,7 @@ triggers:
   - robots.txt
 ---
 
-# Skill: SEO Technical — Enforcement Reference
+# Skill: SEO Technical, Enforcement Reference
 
 **Activation:** Apply on every session that touches a frontend page or adds a new page type.
 
@@ -24,16 +24,16 @@ triggers:
 
 | Page | Format | Example |
 |------|--------|---------|
-| Event detail | `{Event Title} — {City}, VA \| NovaKidLife` | `Storytime at Fairfax Library — Fairfax, VA \| NovaKidLife` |
-| Events listing | `Family Events in Northern Virginia \| NovaKidLife` | — |
-| Pokémon hub | `Pokémon TCG Events in Northern Virginia \| NovaKidLife` | — |
-| Pokémon event | `{Event} — {City}, VA Pokémon TCG \| NovaKidLife` | — |
-| Product drop | `{Set Name} Pokémon TCG — Where to Buy in NoVa \| NovaKidLife` | — |
-| Homepage | `NovaKidLife — Family Events in Northern Virginia` | — |
+| Event detail | `{Event Title}, {City}, VA \| NovaKidLife` | `Storytime at Fairfax Library, Fairfax, VA \| NovaKidLife` |
+| Events listing | `Family Events in Northern Virginia \| NovaKidLife` |, |
+| Pokémon hub | `Pokémon TCG Events in Northern Virginia \| NovaKidLife` |, |
+| Pokémon event | `{Event}, {City}, VA Pokémon TCG \| NovaKidLife` |, |
+| Product drop | `{Set Name} Pokémon TCG, Where to Buy in NoVa \| NovaKidLife` |, |
+| Homepage | `NovaKidLife, Family Events in Northern Virginia` |, |
 
 Rules:
-- Always include a Virginia/NoVa geographic signal — local SEO ranking factor
-- Never truncate mid-word — use `…` if needed
+- Always include a Virginia/NoVa geographic signal, local SEO ranking factor
+- Never truncate mid-word, use `…` if needed
 - Count pipes `|` and dashes as characters
 
 ---
@@ -47,19 +47,19 @@ Format for event pages:
 
 Example (152 chars):
 ```
-Sat, Mar 21 · 10:00 AM at Fairfax County Library. Free storytime for kids ages 2–6 in Fairfax, VA. Register now — spots fill quickly.
+Sat, Mar 21 · 10:00 AM at Fairfax County Library. Free storytime for kids ages 2–6 in Fairfax, VA. Register now, spots fill quickly.
 ```
 
 Rules:
-- Include the date — parents search "events this Saturday"
-- Include the location — local SEO signal
-- Include free/cost — high-intent filter for parents
+- Include the date, parents search "events this Saturday"
+- Include the location, local SEO signal
+- Include free/cost, high-intent filter for parents
 - End with mild CTA or key benefit
-- No keyword stuffing — write for the parent, not the algorithm
+- No keyword stuffing, write for the parent, not the algorithm
 
 ---
 
-## 3. Heading Hierarchy — ONE H1 per page, strictly
+## 3. Heading Hierarchy, ONE H1 per page, strictly
 
 **Event detail page:**
 ```
@@ -102,7 +102,7 @@ Every page must have a canonical tag pointing to the clean URL (no query params)
 alternates: { canonical: 'https://novakidlife.com/events/slug' }
 ```
 
-Filter URLs (`/events?date=weekend`) are NOT canonical — canonical always points to clean URL.
+Filter URLs (`/events?date=weekend`) are NOT canonical, canonical always points to clean URL.
 
 ---
 
@@ -176,7 +176,7 @@ Additional checks before any new deploy:
 - Include: all published event pages (`/events/[slug]`, `/pokemon/events/[slug]`)
 - Include: all listing pages (`/events`, `/pokemon`, `/pokemon/drops`)
 - Include: homepage
-- Exclude: filter URLs (`/events?date=weekend`) — canonical points to clean URL
+- Exclude: filter URLs (`/events?date=weekend`), canonical points to clean URL
 - `changefreq`: events = `weekly`, listings = `daily`, homepage = `daily`
 - `priority`: homepage = 1.0, listings = 0.8, event detail = 0.6
 - Submit to Google Search Console and Bing Webmaster Tools at launch
@@ -190,11 +190,11 @@ Additional checks before any new deploy:
 - Allow all paths
 - Point to sitemap
 - Explicitly allow known AI crawlers: GPTBot, PerplexityBot, ClaudeBot, Bingbot, Googlebot, OAI-SearchBot, cohere-ai
-- Never block any of the above — doing so kills GEO visibility (cross-reference `geo-llm-optimizer.md`)
+- Never block any of the above, doing so kills GEO visibility (cross-reference `geo-llm-optimizer.md`)
 
 ---
 
-## 11. Pre-Ship Checklist — Every new page type
+## 11. Pre-Ship Checklist, Every new page type
 
 Run through before every `npm run build` and deploy:
 

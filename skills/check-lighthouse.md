@@ -92,4 +92,4 @@ curl "https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url=https://nov
 ```
 
 ## GitHub Actions
-See `.github/workflows/lighthouse.yml` — runs on every PR against `main`.
+See `.github/workflows/lighthouse.yml`, runs on every PR against `main`.

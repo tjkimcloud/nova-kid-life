@@ -18,12 +18,12 @@ type BlogPost = {
 }
 
 export const metadata: Metadata = {
-  title: 'NovaKidLife — Family Events in Northern Virginia',
+  title: 'NovaKidLife, Family Events in Northern Virginia',
   description:
-    'The most complete family events calendar for Northern Virginia. Free storytime, STEM workshops, outdoor adventures, birthday freebies, and Pokémon TCG events — updated weekly.',
+    'The most complete family events calendar for Northern Virginia. Free storytime, STEM workshops, outdoor adventures, birthday freebies, and Pokémon TCG events, updated weekly.',
   alternates: { canonical: 'https://novakidlife.com' },
   openGraph: {
-    title:       'NovaKidLife — Family Events in Northern Virginia',
+    title:       'NovaKidLife, Family Events in Northern Virginia',
     description: 'The most complete family events calendar for Northern Virginia. Updated weekly from 100+ local sources.',
     type:        'website',
     url:         'https://novakidlife.com',
@@ -180,7 +180,7 @@ export default async function HomePage() {
               className="font-body text-base sm:text-lg max-w-md mb-8 leading-relaxed"
               style={{ color: 'rgba(255,248,242,0.75)', textShadow: '0 1px 3px rgba(0,0,0,0.4)' }}
             >
-              Storytime, STEM, outdoor adventures, birthday freebies, and Pokémon TCG —
+              Storytime, STEM, outdoor adventures, birthday freebies, and Pokémon TCG -
               handpicked every week across Northern Virginia.
             </p>
 
@@ -240,7 +240,7 @@ export default async function HomePage() {
                 style={{ borderRadius: 'var(--radius-lg)', boxShadow: 'var(--shadow-sm)', background: 'var(--white)' }}
               >
                 <div className="grid md:grid-cols-5 items-stretch min-h-[240px]">
-                  {/* Image — 3 of 5 cols */}
+                  {/* Image, 3 of 5 cols */}
                   <div className="md:col-span-3 relative overflow-hidden min-h-[200px] md:min-h-0 bg-secondary-100">
                     {featuredPost.hero_image_url ? (
                       <img
@@ -263,7 +263,7 @@ export default async function HomePage() {
                       </div>
                     )}
                   </div>
-                  {/* Content — 2 of 5 cols */}
+                  {/* Content, 2 of 5 cols */}
                   <div className="md:col-span-2 p-7 md:p-9 flex flex-col justify-center">
                     <span
                       className="font-body text-[10px] font-bold uppercase tracking-widest mb-3"
@@ -420,7 +420,7 @@ export default async function HomePage() {
               Covering All of Northern Virginia
             </h2>
             <p className="font-body text-sm mb-6 max-w-md mx-auto" style={{ color: 'var(--text2)' }}>
-              From Leesburg to Woodbridge, Reston to Manassas — Fairfax, Loudoun, Arlington, and Prince William counties.
+              From Leesburg to Woodbridge, Reston to Manassas, Fairfax, Loudoun, Arlington, and Prince William counties.
             </p>
             <div className="flex flex-wrap justify-center gap-2">
               {[

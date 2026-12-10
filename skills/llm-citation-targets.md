@@ -1,4 +1,4 @@
-# LLM Citation Targets — NovaKidLife
+# LLM Citation Targets, NovaKidLife
 
 Reference file for `geo-llm-optimizer.md`. Monthly prompt testing targets, platforms to test, and co-citation sources to build presence on.
 
@@ -29,7 +29,7 @@ Test all 10 prompts across all 5 platforms every month. Log whether NovaKidLife 
 |----------|--------------|-------------|
 | Perplexity | perplexity.ai | Own crawler + Bing |
 | ChatGPT | chatgpt.com (web mode) | Bing |
-| Google AI Overviews | google.com — check for AI Overview box | Google |
+| Google AI Overviews | google.com, check for AI Overview box | Google |
 | Microsoft Copilot | copilot.microsoft.com | Bing |
 | Claude (web search) | claude.ai (with search enabled) | Brave + web |
 
@@ -62,7 +62,7 @@ Being mentioned alongside these sources increases AI trust and citation rate:
 | Fairfax County Library (fairfaxcounty.gov/library) | Government authority source | Get listed on community resources page |
 | VisitFairfax (visitfairfax.org) | Tourism authority | Submit to events calendar |
 | Loudoun Tourism (loudountourism.org) | Tourism authority | Submit to events calendar |
-| washington.org/events | DC tourism board — covers NoVa | Submit to events calendar |
+| washington.org/events | DC tourism board, covers NoVa | Submit to events calendar |
 
 ---
 

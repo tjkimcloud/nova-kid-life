@@ -135,12 +135,12 @@ export function FreeEventsSection() {
           </ul>
         ) : (
           <p className="text-center text-secondary-400 py-8 text-sm">
-            Free events are being added — check back soon.
+            Free events are being added, check back soon.
           </p>
         )}
 
         <p className="mt-6 text-center text-sm text-secondary-400">
-          All events above are 100% free — no registration required unless noted.
+          All events above are 100% free, no registration required unless noted.
         </p>
 
       </div>

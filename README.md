@@ -1,6 +1,6 @@
 # NovaKidLife
 
-> **Northern Virginia's family events discovery platform** — live at [novakidlife.com](https://novakidlife.com)
+> **Northern Virginia's family events discovery platform**, live at [novakidlife.com](https://novakidlife.com)
 
 A production, monetized web application that aggregates family-friendly events, deals, and Pokémon TCG activities across Northern Virginia. Built end-to-end as a solo full-stack + cloud engineering project.
 
@@ -8,7 +8,7 @@ A production, monetized web application that aggregates family-friendly events, 
 
 ## What It Does
 
-Parents in Northern Virginia search for things to do with their kids every week. NovaKidLife automatically scrapes **111 sources daily** — library APIs, local news sites, government parks pages, event platforms, and deal blogs — enriches each event with AI-generated images, and serves everything through a fast static site with semantic search.
+Parents in Northern Virginia search for things to do with their kids every week. NovaKidLife automatically scrapes **111 sources daily**, library APIs, local news sites, government parks pages, event platforms, and deal blogs, enriches each event with AI-generated images, and serves everything through a fast static site with semantic search.
 
 **Key features:**
 - Browse and filter 15 event categories across 15 NoVa locations
@@ -27,8 +27,8 @@ flowchart TD
 
     subgraph AWS ["☁️ AWS"]
         CF["CloudFront\nCDN + ACM wildcard SSL"]
-        S3Web["S3 — Static Web\nNext.js SSG output"]
-        S3Media["S3 — Media\nWebP images"]
+        S3Web["S3, Static Web\nNext.js SSG output"]
+        S3Media["S3, Media\nWebP images"]
         APIGW["API Gateway\napi.novakidlife.com"]
         APILambda["API Lambda\nPython 3.12 · 15 routes"]
         EB["EventBridge\nCron scheduler"]
@@ -76,9 +76,9 @@ flowchart TD
 | Database | Supabase (PostgreSQL + pgvector) |
 | Queue | AWS SQS + DLQ |
 | Scheduler | AWS EventBridge (cron rules) |
-| AI — Images | Google Imagen 3 (primary) · DALL-E 3 (fallback) |
-| AI — Content | OpenAI gpt-4o-mini (blog generation, alt text, scraping) |
-| AI — Search | OpenAI text-embedding-3-small → pgvector cosine similarity |
+| AI, Images | Google Imagen 3 (primary) · DALL-E 3 (fallback) |
+| AI, Content | OpenAI gpt-4o-mini (blog generation, alt text, scraping) |
+| AI, Search | OpenAI text-embedding-3-small → pgvector cosine similarity |
 | Image Stock | Google Places → Unsplash → Pexels cascade (AI fallback) |
 | IaC | Terraform (S3 backend · DynamoDB state lock) |
 | CI/CD | GitHub Actions (5 workflows) |
@@ -181,10 +181,10 @@ Supabase (PostgreSQL) with pgvector extension:
 
 | Table | Purpose |
 |---|---|
-| `events` | All events, deals, Pokémon — 34 columns, RLS, 10 indexes, ivfflat vector index |
+| `events` | All events, deals, Pokémon, 34 columns, RLS, 10 indexes, ivfflat vector index |
 | `categories` | 15 categories |
 | `locations` | 15 NoVa locations (seeded) |
-| `newsletter_subs` | Email subscribers — RLS enforced |
+| `newsletter_subs` | Email subscribers, RLS enforced |
 | `blog_posts` | AI-generated content, Markdown, linked event IDs |
 
 **Event types:** `event` · `deal` · `birthday_freebie` · `amusement` · `seasonal` · `pokemon_tcg` · `product_drop`
@@ -218,33 +218,33 @@ State stored in S3 with DynamoDB locking for safe remote operations.
 | `test.yml` | PR to main | pytest + TypeScript type-check |
 | `deploy-frontend.yml` | Push to main | `npm run build` → S3 sync → CloudFront invalidation |
 | `deploy-api.yml` | Push to main | pip install → zip → Lambda update ×4 |
-| `lighthouse.yml` | PR to main | Lighthouse CI — enforce 90+ scores |
+| `lighthouse.yml` | PR to main | Lighthouse CI, enforce 90+ scores |
 | `terraform.yml` | Push to main | fmt + validate + plan (no auto-apply) |
 
-The content-generator Lambda also triggers `deploy-frontend.yml` via the GitHub API after saving new blog posts — so the static site rebuilds automatically with fresh content.
+The content-generator Lambda also triggers `deploy-frontend.yml` via the GitHub API after saving new blog posts, so the static site rebuilds automatically with fresh content.
 
 ---
 
 ## Frontend
 
-Built with **Next.js 15 static export** — zero server cost, served globally from CloudFront.
+Built with **Next.js 15 static export**, zero server cost, served globally from CloudFront.
 
 **Pages:**
-- `/` — Homepage: hero search, weekend events, featured events, free events, city strips, blog, newsletter
-- `/events` — Full event listing: URL-synced filters, category/date/location/free toggles, pagination
-- `/events/[slug]` — Event detail: full SEO layout, JSON-LD (Event + BreadcrumbList + FAQPage), related events, share buttons
-- `/blog` — Blog post grid (AI-generated)
-- `/blog/[slug]` — Blog detail: Markdown renderer, linked event cards, Article JSON-LD
-- `/pokemon` — Pokémon TCG hub: local events, product drops, retailer guide
-- `/about` — E-E-A-T authority page
+- `/`, Homepage: hero search, weekend events, featured events, free events, city strips, blog, newsletter
+- `/events`, Full event listing: URL-synced filters, category/date/location/free toggles, pagination
+- `/events/[slug]`, Event detail: full SEO layout, JSON-LD (Event + BreadcrumbList + FAQPage), related events, share buttons
+- `/blog`, Blog post grid (AI-generated)
+- `/blog/[slug]`, Blog detail: Markdown renderer, linked event cards, Article JSON-LD
+- `/pokemon`, Pokémon TCG hub: local events, product drops, retailer guide
+- `/about`, E-E-A-T authority page
 
 **Key components:**
-- `HeroSearch` — Airbnb-style search bar + live day-count calendar strip
-- `WeekendEventsSection` — Sat/Sun tab toggle, save buttons, Editor's Pick badge
-- `FilterBar` — Date presets, category dropdown, free-only toggle, result count
-- `SearchBar` — 500ms debounce, spinner, clear button
-- `BlurImage` — LQIP blur-up progressive image loading (CLS prevention)
-- `EventJsonLd` — Structured data scripts for SEO
+- `HeroSearch`, Airbnb-style search bar + live day-count calendar strip
+- `WeekendEventsSection`, Sat/Sun tab toggle, save buttons, Editor's Pick badge
+- `FilterBar`, Date presets, category dropdown, free-only toggle, result count
+- `SearchBar`, 500ms debounce, spinner, clear button
+- `BlurImage`, LQIP blur-up progressive image loading (CLS prevention)
+- `EventJsonLd`, Structured data scripts for SEO
 
 **SEO / GEO:**
 - Dynamic `sitemap.xml` (all slugs via API)
@@ -289,11 +289,11 @@ nova-kid-life/
 
 | Decision | Choice | Rationale |
 |---|---|---|
-| Static export | Next.js `output: 'export'` | Zero server cost — CloudFront serves globally at CDN speed |
+| Static export | Next.js `output: 'export'` | Zero server cost, CloudFront serves globally at CDN speed |
 | Vector search | pgvector in Supabase | No separate vector database; cosine similarity in existing Postgres |
 | Image AI | Imagen 3 → DALL-E 3 fallback | Imagen 3 quality with DALL-E as safety net |
 | Image format | WebP + LQIP + blurhash | Maximum load performance, no layout shift |
-| Secrets | AWS SSM Parameter Store | All Lambdas load secrets at init — no hardcoded keys anywhere |
+| Secrets | AWS SSM Parameter Store | All Lambdas load secrets at init, no hardcoded keys anywhere |
 | IaC | Terraform | Reproducible infra; state in S3 with DynamoDB lock |
 | Scraper config | `config/sources.json` | Add new Tier 2 sources with zero code changes |
 
@@ -301,6 +301,6 @@ nova-kid-life/
 
 ## Live Site
 
-**[novakidlife.com](https://novakidlife.com)** — CloudFront + ACM wildcard cert + Route 53 DNS
+**[novakidlife.com](https://novakidlife.com)**, CloudFront + ACM wildcard cert + Route 53 DNS
 
 Built and deployed solo across 15 development sessions covering: database design, scraper architecture, AI image pipelines, API development, frontend build, Terraform IaC, CI/CD, SEO optimization, and production launch.

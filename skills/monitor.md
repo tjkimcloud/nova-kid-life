@@ -2,8 +2,8 @@
 
 **Purpose:** Quick full-system health check. Runs all components in one pass.
 
-> For detailed API/Lambda/Supabase diagnostics — see `monitor-api.md`.
-> For SQS, CloudFront, DLQ, and cost monitoring — see `monitor-infra.md`.
+> For detailed API/Lambda/Supabase diagnostics, see `monitor-api.md`.
+> For SQS, CloudFront, DLQ, and cost monitoring, see `monitor-infra.md`.
 
 ---
 
@@ -27,5 +27,5 @@ echo "=== SQS Queue Depths ===" && bash -c '
 Expected healthy state:
 - API: `{"status": "ok"}`
 - Frontend: `HTTP/2 200` + `x-cache: Hit from cloudfront`
-- `events-queue` and `social-queue`: 0 (or low — normal during active scrape)
-- `events-dlq`: **must be 0** — any messages here require investigation
+- `events-queue` and `social-queue`: 0 (or low, normal during active scrape)
+- `events-dlq`: **must be 0**, any messages here require investigation

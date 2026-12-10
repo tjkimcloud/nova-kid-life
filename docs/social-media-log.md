@@ -1,4 +1,4 @@
-# Social Media Log — NovaKidLife
+# Social Media Log, NovaKidLife
 
 Running log of social media setup, strategy, and performance.
 
@@ -41,7 +41,7 @@ Legend: ✅ Done | 🔄 In Progress | ⬜ Not Started
 
 ## Content Strategy
 
-### Posting Schedule (automated via Ayrshare + social-poster Lambda — pending deployment)
+### Posting Schedule (automated via Ayrshare + social-poster Lambda, pending deployment)
 
 | Platform | Frequency | Times (EST) |
 |----------|-----------|-------------|
@@ -51,20 +51,20 @@ Legend: ✅ Done | 🔄 In Progress | ⬜ Not Started
 
 ### Post Types
 
-1. **Event announcement** (primary) — automated via `social-poster` Lambda (pending Ayrshare deployment)
+1. **Event announcement** (primary), automated via `social-poster` Lambda (pending Ayrshare deployment)
    - Event title, date, location, image, link
 
-2. **Weekend roundup** (manual, weekly) — "Top 5 things to do this weekend in NoVa"
+2. **Weekend roundup** (manual, weekly), "Top 5 things to do this weekend in NoVa"
 
-3. **Featured event** (manual, 2×/week) — deeper spotlight on one event
+3. **Featured event** (manual, 2×/week), deeper spotlight on one event
 
-4. **Engagement posts** (manual, 1×/week) — "What's your favorite NoVa family spot?"
+4. **Engagement posts** (manual, 1×/week), "What's your favorite NoVa family spot?"
 
 ### Caption Template
 ```
 🎉 [Event Title]
 
-[Short description — 1 sentence]
+[Short description, 1 sentence]
 
 📅 [Day, Month Date, Time]
 📍 [City, VA]
@@ -146,7 +146,7 @@ https://novakidlife.com/events/[slug]?utm_source=[fb|ig|twitter]&utm_medium=soci
 
 ## Notes & Observations
 
-### 2026-03-11 — Buffer deprecated, migrated to Ayrshare
+### 2026-03-11, Buffer deprecated, migrated to Ayrshare
 Buffer removed public API access for new users. All social automation code in `services/social-poster/` was updated to reference Ayrshare. The Lambda is not deployed until Ayrshare is set up (account + API key + profiles connected). SSM param `/novakidlife/ayrshare/api-key` needs to be populated before deployment.
 
 <!-- Add session notes here as social strategy evolves -->

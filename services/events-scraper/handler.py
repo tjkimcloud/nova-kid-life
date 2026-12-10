@@ -54,7 +54,7 @@ _SOURCES_PATH = Path(__file__).parent / "config" / "sources.json"
 with open(_SOURCES_PATH) as f:
     _SOURCES = json.load(f)
 
-# SQS queue no longer used — scraper upserts directly to Supabase
+# SQS queue no longer used, scraper upserts directly to Supabase
 # _QUEUE_URL kept here in case image enrichment is re-enabled later
 _QUEUE_URL = os.environ.get("EVENTS_QUEUE_URL", "")
 
@@ -67,13 +67,13 @@ def handler(event: dict, context) -> dict:
 
     stats = {"scraped": 0, "published": 0, "errors": 0, "sources": {}}
 
-    # Load content hash cache once — used by all Tier 2 scrapers to skip
+    # Load content hash cache once, used by all Tier 2 scrapers to skip
     # unchanged pages and avoid redundant GPT extraction calls
     source_cache = SourceCache()
     source_cache.load()
 
     def _publish(events, name, extra=None):
-        """Upsert directly to Supabase — no image pipeline, events visible immediately."""
+        """Upsert directly to Supabase, no image pipeline, events visible immediately."""
         direct = publish_direct(events)
         stats["scraped"]   += len(events)
         stats["published"] += direct
@@ -112,7 +112,7 @@ def handler(event: dict, context) -> dict:
 
         try:
             if parser == "tec_html":
-                # Direct Schema.org JSON-LD parsing — no GPT, no filtering
+                # Direct Schema.org JSON-LD parsing, no GPT, no filtering
                 scraper = TECHtmlScraper(
                     source_name=name,
                     url=source_config["url"],

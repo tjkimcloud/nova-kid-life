@@ -54,7 +54,7 @@ export function Footer() {
             </p>
             <p className="text-sm font-body text-secondary-500 leading-relaxed mb-4">
               Northern Virginia&rsquo;s most complete family events calendar.
-              Updated weekly from 100+ local sources — completely free.
+              Updated weekly from 100+ local sources, completely free.
             </p>
             <div className="flex gap-3">
               {SOCIAL_LINKS.map(({ href, label, icon }) => (

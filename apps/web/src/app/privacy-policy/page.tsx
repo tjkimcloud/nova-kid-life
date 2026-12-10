@@ -2,8 +2,8 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy — NovaKidLife',
-  description: 'NovaKidLife privacy policy — how we handle your data.',
+  title: 'Privacy Policy, NovaKidLife',
+  description: 'NovaKidLife privacy policy, how we handle your data.',
   alternates: { canonical: 'https://novakidlife.com/privacy-policy' },
   robots: { index: false, follow: false },
 }
@@ -42,7 +42,7 @@ export default function PrivacyPolicyPage() {
           </p>
           <p>
             <strong>Usage analytics:</strong> We may use privacy-friendly analytics (such as
-            Plausible Analytics) to understand aggregate traffic patterns — pages visited, referral
+            Plausible Analytics) to understand aggregate traffic patterns, pages visited, referral
             sources, and general geographic region. No personally identifiable information is
             collected. No cookies are set for analytics.
           </p>

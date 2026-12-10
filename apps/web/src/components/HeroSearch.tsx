@@ -34,7 +34,7 @@ function toISO(d: Date) {
   return `${y}-${m}-${day}`
 }
 
-// Rolling 7 days starting from today — no past days ever shown
+// Rolling 7 days starting from today, no past days ever shown
 function getWeekDays(): Date[] {
   const now = new Date()
   return Array.from({ length: 7 }, (_, i) => {
@@ -80,7 +80,7 @@ export function HeroSearch() {
     const ageOpt = AGE_OPTIONS.find(a => a.value === ageVal)
     if (ageOpt?.ageMin) p.set('age_min', ageOpt.ageMin)
     if (ageOpt?.ageMax) p.set('age_max', ageOpt.ageMax)
-    // Pass location as a dedicated param — NOT q, which triggers semantic search
+    // Pass location as a dedicated param, NOT q, which triggers semantic search
     if (loc && loc !== 'Northern Virginia') p.set('location', loc)
     router.push(`/events${p.size ? `?${p}` : ''}`)
   }

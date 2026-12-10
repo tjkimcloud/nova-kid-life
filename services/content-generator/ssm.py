@@ -1,5 +1,5 @@
 """
-SSM Parameter Store helper — identical pattern to social-poster/ssm.py.
+SSM Parameter Store helper, identical pattern to social-poster/ssm.py.
 Caches parameters in memory for the Lambda container lifetime.
 """
 import os

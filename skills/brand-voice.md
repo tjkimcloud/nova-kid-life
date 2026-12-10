@@ -1,4 +1,4 @@
-# Skill: Brand Voice & Guidelines — NovaKidLife
+# Skill: Brand Voice & Guidelines, NovaKidLife
 
 **Purpose:** Core brand identity, voice attributes, language rules, visual identity, and personas.
 Apply when writing any user-facing content, reviewing copy, or onboarding content generators.
@@ -28,8 +28,8 @@ You'll never miss a great event in your backyard again.
 
 | Attribute | What it means | Example ✅ | Example ❌ |
 |-----------|--------------|-----------|-----------|
-| **Warm** | Friendly, approachable — like a neighbor who knows everything locally | "Don't miss this one — it fills up fast!" | "This event has limited capacity." |
-| **Helpful** | Lead with value. Give parents what they need to decide quickly | "Free, no registration required — just show up." | "Please see event details." |
+| **Warm** | Friendly, approachable, like a neighbor who knows everything locally | "Don't miss this one, it fills up fast!" | "This event has limited capacity." |
+| **Helpful** | Lead with value. Give parents what they need to decide quickly | "Free, no registration required, just show up." | "Please see event details." |
 | **Local** | Know the place. Use real neighborhood names, not just county names | "At the Chantilly branch on Stringfellow Rd" | "At a Fairfax County Library location" |
 | **Concise** | Parents are busy. No fluff. Get to the point fast | "Storytime for ages 2–6. Free. Saturday 10am." | "We are excited to present an amazing opportunity for young readers..." |
 | **Excited but not breathless** | Enthusiasm without exclamation points on every sentence | "This is one of the best fall events in NoVa." | "Amazing!!! Don't miss this incredible opportunity!!!" |
@@ -39,10 +39,10 @@ You'll never miss a great event in your backyard again.
 ## Language Rules
 
 **Always say:**
-- "Northern Virginia" or "NoVa" (not "the DMV" — we're VA-focused)
+- "Northern Virginia" or "NoVa" (not "the DMV", we're VA-focused)
 - Specific city names ("Reston", "Ashburn", "Centreville")
 - "free to attend" not just "free" (clarifies it's not just free registration)
-- "kids" or "children" (not "little ones" — avoid cutesy)
+- "kids" or "children" (not "little ones", avoid cutesy)
 - "parents and caregivers" when addressing the audience directly
 
 **Never say:**
@@ -75,15 +75,15 @@ You'll never miss a great event in your backyard again.
 
 ### Photography Style
 
-- **Website images:** Warm editorial photography — golden hour light, amber tones. No cold blues.
-- **Social images:** Flat editorial illustration — amber + sage palette, clean vector art
+- **Website images:** Warm editorial photography, golden hour light, amber tones. No cold blues.
+- **Social images:** Flat editorial illustration, amber + sage palette, clean vector art
 - **Never use:** Dark images, clinical white backgrounds, generic stock photos
 - **Image alt text pattern:** "[What's happening] at [location] in [city], Virginia"
 
 ### Typography
 
-- Headings: **Nunito** (800 weight for H1, 700 for H2, 600 for H3) — friendly, rounded
-- Body: **Plus Jakarta Sans** (400 normal, 500 medium) — clean, readable
+- Headings: **Nunito** (800 weight for H1, 700 for H2, 600 for H3), friendly, rounded
+- Body: **Plus Jakarta Sans** (400 normal, 500 medium), clean, readable
 - Never mix in other fonts
 
 ---

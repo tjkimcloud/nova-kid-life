@@ -16,7 +16,7 @@ EASTERN = ZoneInfo("America/New_York")
 
 # Optimal posting slots (Eastern time), ordered by priority within day
 WEEKDAY_SLOTS: list[tuple[int, int]] = [
-    (9,  0),   # Morning — school drop-off window
+    (9,  0),   # Morning, school drop-off window
     (12, 0),   # Lunch
     (17, 0),   # After school / commute home
 ]
@@ -26,7 +26,7 @@ WEEKEND_SLOTS: list[tuple[int, int]] = [
     (14, 0),   # Weekend afternoon
 ]
 
-# Quiet hours — never schedule posts in this window (Eastern)
+# Quiet hours, never schedule posts in this window (Eastern)
 QUIET_START = 22   # 10pm
 QUIET_END   = 7    # 7am
 

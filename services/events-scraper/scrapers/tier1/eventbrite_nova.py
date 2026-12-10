@@ -1,5 +1,5 @@
 """
-Tier 1 scraper — Eventbrite family/kids events in Northern Virginia.
+Tier 1 scraper, Eventbrite family/kids events in Northern Virginia.
 Uses Eventbrite's public search page with JSON-LD extraction.
 """
 from __future__ import annotations

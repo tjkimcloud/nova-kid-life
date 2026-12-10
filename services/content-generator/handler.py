@@ -2,7 +2,7 @@
 content-generator Lambda handler.
 
 Triggers:
-  EventBridge schedule — "weekend" (Thursday 8pm EST) and "week_ahead" (Monday 6am EST)
+  EventBridge schedule, "weekend" (Thursday 8pm EST) and "week_ahead" (Monday 6am EST)
   Also accepts manual invocation: { "trigger": "weekend" | "week_ahead" }
 """
 from __future__ import annotations
@@ -49,10 +49,10 @@ def lambda_handler(event: dict, context) -> dict:
     )
 
     if trigger not in ("weekend", "week_ahead"):
-        logger.error("Unknown trigger: %s — must be 'weekend' or 'week_ahead'", trigger)
+        logger.error("Unknown trigger: %s, must be 'weekend' or 'week_ahead'", trigger)
         return {"statusCode": 400, "body": f"Unknown trigger: {trigger}"}
 
-    logger.info("Starting content generation — trigger: %s", trigger)
+    logger.info("Starting content generation, trigger: %s", trigger)
 
     # Init clients
     supabase_url = os.environ["SUPABASE_URL"]
@@ -73,7 +73,7 @@ def lambda_handler(event: dict, context) -> dict:
         if rebuild_triggered:
             logger.info("Frontend rebuild triggered")
         else:
-            logger.warning("Frontend rebuild NOT triggered — deploy manually or wait for next scheduled build")
+            logger.warning("Frontend rebuild NOT triggered, deploy manually or wait for next scheduled build")
 
     return {
         "statusCode":       200,

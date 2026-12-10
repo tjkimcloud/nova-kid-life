@@ -1,6 +1,6 @@
 ---
 name: seo-schema
-description: JSON-LD structured data reference for NovaKidLife — all required schemas per page type, exact blocks, and field conventions. Activates any time a new page type is added or metadata generation is touched.
+description: JSON-LD structured data reference for NovaKidLife, all required schemas per page type, exact blocks, and field conventions. Activates any time a new page type is added or metadata generation is touched.
 triggers:
   - JSON-LD
   - structured data
@@ -12,15 +12,15 @@ triggers:
   - LocalBusiness
 ---
 
-# Skill: SEO Schema — Structured Data Reference
+# Skill: SEO Schema, Structured Data Reference
 
 **Activation:** Apply any time a new page type is added or metadata/JSON-LD generation is touched.
 
-> **Note:** FAQPage schema is also a GEO boost — AI systems (Perplexity, ChatGPT, Google AI Overviews) extract FAQ question/answer pairs directly. Keep questions phrased as natural parent queries, not marketing copy.
+> **Note:** FAQPage schema is also a GEO boost, AI systems (Perplexity, ChatGPT, Google AI Overviews) extract FAQ question/answer pairs directly. Keep questions phrased as natural parent queries, not marketing copy.
 
 ---
 
-## 1. Event Detail Page — 3 Required Schemas
+## 1. Event Detail Page, 3 Required Schemas
 
 ### Schema 1: Event (enables Google rich results)
 
@@ -77,7 +77,7 @@ triggers:
 }
 ```
 
-### Schema 3: FAQPage (GEO boost — phrase questions as real parent queries)
+### Schema 3: FAQPage (GEO boost, phrase questions as real parent queries)
 
 ```json
 {
@@ -110,7 +110,7 @@ triggers:
 
 ---
 
-## 2. Homepage — 2 Required Schemas
+## 2. Homepage, 2 Required Schemas
 
 ### Schema 1: WebSite (enables Google sitelinks searchbox)
 
@@ -150,7 +150,7 @@ triggers:
 
 ---
 
-## 3. Events Listing Page — ItemList Schema
+## 3. Events Listing Page, ItemList Schema
 
 ```json
 {
@@ -168,7 +168,7 @@ triggers:
 
 ## 4. Implementation Notes
 
-- All three event detail schemas should be rendered as separate `<script type="application/ld+json">` tags — do not combine into one block (Google processes them independently)
-- `EventJsonLd.tsx` component already handles all three schemas for event detail pages — check it before adding schema elsewhere
+- All three event detail schemas should be rendered as separate `<script type="application/ld+json">` tags, do not combine into one block (Google processes them independently)
+- `EventJsonLd.tsx` component already handles all three schemas for event detail pages, check it before adding schema elsewhere
 - `extractCity()` in `EventJsonLd.tsx` parses city from address, falls back to "Northern Virginia"
-- For local signal extensions (GeoCoordinates, Service Area, zip codes on events), cross-reference `local-seo-schema.md` — that file contains local-specific overlays on top of these base blocks
+- For local signal extensions (GeoCoordinates, Service Area, zip codes on events), cross-reference `local-seo-schema.md`, that file contains local-specific overlays on top of these base blocks

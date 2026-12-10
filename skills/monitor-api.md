@@ -1,6 +1,6 @@
 ---
 name: monitor-api
-description: API, Lambda, and database health monitoring for NovaKidLife — Lambda error rates (24h), API Gateway health endpoint, Supabase row counts and recent events check. Run during monitoring sessions or when debugging a suspected API issue.
+description: API, Lambda, and database health monitoring for NovaKidLife, Lambda error rates (24h), API Gateway health endpoint, Supabase row counts and recent events check. Run during monitoring sessions or when debugging a suspected API issue.
 triggers:
   - API health
   - Lambda errors
@@ -9,7 +9,7 @@ triggers:
   - Lambda error rate
 ---
 
-# Skill: Monitor — API & Lambda Health
+# Skill: Monitor, API & Lambda Health
 
 **Run this when:** API is slow, events aren't appearing, or Lambda errors are suspected.
 
@@ -71,7 +71,7 @@ curl -s "$SUPABASE_URL/rest/v1/events?select=count" \
   -H "Prefer: count=exact" \
   -I | grep "content-range"
 
-# Recent events (last 24h) — verify scraper is running
+# Recent events (last 24h), verify scraper is running
 curl -s "$SUPABASE_URL/rest/v1/events?created_at=gte.$(date -u -d '24 hours ago' +%Y-%m-%dT%H:%M:%S)&select=id,title,created_at&order=created_at.desc&limit=5" \
   -H "apikey: $SUPABASE_ANON_KEY" | jq '.[] | {title, created_at}'
 ```

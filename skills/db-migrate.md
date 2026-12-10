@@ -49,7 +49,7 @@ supabase db push
 
 ### Production
 ```bash
-# Dry run first — review the SQL that will execute
+# Dry run first, review the SQL that will execute
 supabase db push --dry-run
 
 # Apply

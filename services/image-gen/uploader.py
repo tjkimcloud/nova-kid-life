@@ -1,5 +1,5 @@
 """
-S3 uploader — stores all image variants with proper cache headers and CDN paths.
+S3 uploader, stores all image variants with proper cache headers and CDN paths.
 
 Path convention:
   events/{event_slug}/hero.webp
@@ -46,7 +46,7 @@ def _upload(key: str, data: bytes, content_type: str = "image/webp") -> str:
         Body=data,
         ContentType=content_type,
         CacheControl="public, max-age=31536000, immutable",
-        # ACL is NOT set — bucket policy handles public read via CloudFront OAI
+        # ACL is NOT set, bucket policy handles public read via CloudFront OAI
     )
     return f"{_CDN_URL}/{key}"
 

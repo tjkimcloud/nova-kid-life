@@ -18,7 +18,7 @@ const ITEM_LIST_SCHEMA = {
 export const metadata: Metadata = {
   title: 'Family Events in Northern Virginia',
   description:
-    'Family events and kids activities in Northern Virginia — Fairfax, Loudoun, Arlington, Prince William. Updated daily from 50+ local sources.',
+    'Family events and kids activities in Northern Virginia, Fairfax, Loudoun, Arlington, Prince William. Updated daily from 50+ local sources.',
   openGraph: {
     title:       'Family Events in Northern Virginia | NovaKidLife',
     description: 'Find the best family events, kids activities, and things to do in Northern Virginia this week.',
@@ -47,16 +47,16 @@ export default function EventsPage() {
       <div className="bg-white border-b border-secondary-100">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 py-8">
           <h1 className="font-heading font-extrabold text-2xl sm:text-3xl" style={{ color: 'var(--text)' }}>
-            Family Events &amp; Deals —{' '}
+            Family Events &amp; Deals -{' '}
             <span style={{ color: 'var(--orange)' }}>Northern Virginia</span>
           </h1>
           <p className="mt-1.5 text-sm max-w-xl" style={{ color: 'var(--text2)' }}>
-            Local events for kids and families across Fairfax, Loudoun, Arlington, and Prince William — plus birthday freebies and family deals.
+            Local events for kids and families across Fairfax, Loudoun, Arlington, and Prince William, plus birthday freebies and family deals.
           </p>
         </div>
       </div>
 
-      {/* Main content — narrower max-width for list readability */}
+      {/* Main content, narrower max-width for list readability */}
       <div className="max-w-3xl mx-auto px-4 sm:px-6 py-6">
         <Suspense fallback={<EventGridSkeleton count={12} />}>
           <EventsClient />

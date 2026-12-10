@@ -11,4 +11,4 @@ CREATE TABLE IF NOT EXISTS scraper_source_cache (
     events_found    INTEGER     NOT NULL DEFAULT 0
 );
 
--- No RLS — only accessed via service role key from Lambda
+-- No RLS, only accessed via service role key from Lambda

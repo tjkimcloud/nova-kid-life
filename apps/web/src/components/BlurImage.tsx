@@ -37,7 +37,7 @@ export function BlurImage({
       className={`relative overflow-hidden ${className}`}
       style={{ paddingBottom: aspectPadding }}
     >
-      {/* LQIP placeholder — visible until full image loads */}
+      {/* LQIP placeholder, visible until full image loads */}
       <div
         aria-hidden="true"
         className="absolute inset-0 bg-cover bg-center scale-110"

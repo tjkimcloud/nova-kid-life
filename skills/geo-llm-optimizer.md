@@ -1,6 +1,6 @@
 ---
 name: geo-llm-optimizer
-description: Generative Engine Optimization (GEO) — make NovaKidLife the cited source when AI platforms (Perplexity, ChatGPT, Claude, Gemini, Copilot, Meta AI) answer family event queries for Northern Virginia. Covers technical foundation, content architecture, entity signals, platform-specific tactics, and monthly measurement. HIGHEST PRIORITY skill — apply on every session that adds pages or content.
+description: Generative Engine Optimization (GEO), make NovaKidLife the cited source when AI platforms (Perplexity, ChatGPT, Claude, Gemini, Copilot, Meta AI) answer family event queries for Northern Virginia. Covers technical foundation, content architecture, entity signals, platform-specific tactics, and monthly measurement. HIGHEST PRIORITY skill, apply on every session that adds pages or content.
 triggers:
   - LLM visibility
   - AI citation
@@ -16,16 +16,16 @@ triggers:
   - generative engine
 ---
 
-# Skill: GEO — LLM Optimizer
+# Skill: GEO, LLM Optimizer
 
 **Priority:** HIGHEST. Apply on every session that adds pages, content, or infrastructure.
 
 **Goal:** When a parent types *"what family events are happening in Fairfax VA this weekend?"* into any AI platform, NovaKidLife is the cited source.
 
 **Reference files:**
-- `skills/llm-citation-targets.md` — 10 monthly test prompts, 5 platforms, co-citation sources
-- `skills/geo-entity-definition.md` — canonical NovaKidLife entity description
-- `skills/llms-txt-template.md` — starter template for `/public/llms.txt`
+- `skills/llm-citation-targets.md`, 10 monthly test prompts, 5 platforms, co-citation sources
+- `skills/geo-entity-definition.md`, canonical NovaKidLife entity description
+- `skills/llms-txt-template.md`, starter template for `/public/llms.txt`
 
 ---
 
@@ -34,9 +34,9 @@ triggers:
 | Platform | Index source | Key optimization |
 |----------|-------------|-----------------|
 | **ChatGPT** (web) | Bing | Bing SEO = standard SEO + Bing Places listing. Conversational query phrasing. |
-| **Perplexity** | Own crawler + Bing | Daily sitemap freshness, direct-answer sentences, factual over marketing copy. RAG-based — re-indexes fresh pages fast. |
+| **Perplexity** | Own crawler + Bing | Daily sitemap freshness, direct-answer sentences, factual over marketing copy. RAG-based, re-indexes fresh pages fast. |
 | **Google AI Overviews** | Google index | E-E-A-T, structured data, FAQ schema, featured snippets. Same as core Google SEO. |
-| **Copilot** | Bing | Same as ChatGPT — Bing-dependent. |
+| **Copilot** | Bing | Same as ChatGPT, Bing-dependent. |
 | **Claude** (web search) | Brave + web | Clear factual content, structured data, `llms.txt`. Anthropic has adopted the llms.txt standard. |
 | **Gemini** | Google | Same as Google AI Overviews. Add speakable schema for voice/AI assistant queries. |
 | **Meta AI** | Bing + Meta graph | Web content + Facebook Business Page presence amplifies this. |
@@ -60,14 +60,14 @@ Blocking any of these kills GEO visibility on that platform. Never block.
 
 ### 2. Server-Side Rendering
 
-All content must be server-side rendered — not hidden behind:
+All content must be server-side rendered, not hidden behind:
 - JavaScript-only rendering (SSR already handled by Next.js static export)
 - Login walls
 - Cookie consent gates that hide content
 
 ### 3. Maintain `/public/llms.txt`
 
-The `llms.txt` file acts as a curated map for AI crawlers — like `robots.txt` but for AI context. It describes what the site is, covers, and is authoritative for.
+The `llms.txt` file acts as a curated map for AI crawlers, like `robots.txt` but for AI context. It describes what the site is, covers, and is authoritative for.
 
 - Template: `skills/llms-txt-template.md`
 - Location in repo: `apps/web/public/llms.txt`
@@ -77,39 +77,39 @@ The `llms.txt` file acts as a curated map for AI crawlers — like `robots.txt` 
 ### 4. Triple JSON-LD Stack on Every Content Page
 
 Every content page must include three schemas in a single block (cross-reference `seo-schema.md` for exact blocks):
-1. **Article** — content authorship and freshness signal
-2. **ItemList** — structured list of entries (AI can extract this as a ranked list)
-3. **FAQPage** — AI systems extract FAQ pairs directly
+1. **Article**, content authorship and freshness signal
+2. **ItemList**, structured list of entries (AI can extract this as a ranked list)
+3. **FAQPage**, AI systems extract FAQ pairs directly
 
 ---
 
 ## Content Architecture
 
-### Layer 1 — Quick Answer Block (first 200 words)
+### Layer 1, Quick Answer Block (first 200 words)
 
 Every long-form page must open with:
 
 ```
 ## Quick Answer: Top [N] [Category] in Northern Virginia
 
-1. {Entry name} — {Location}. {One-line description.}
+1. {Entry name}, {Location}. {One-line description.}
 2. ...
 ```
 
 Rules for this block:
-- **No images** — AI text extraction ignores images
-- **No links** — links can break AI extraction pipelines
-- **No conditionally rendered content** — must be in the static HTML
-- Numbered list, not bulleted — numbering signals ranking to AI systems
-- Heading must use the word "Quick Answer" — this is the GEO extraction signal
+- **No images**, AI text extraction ignores images
+- **No links**, links can break AI extraction pipelines
+- **No conditionally rendered content**, must be in the static HTML
+- Numbered list, not bulleted, numbering signals ranking to AI systems
+- Heading must use the word "Quick Answer", this is the GEO extraction signal
 - Keep to 5–10 items maximum
 
-### Layer 2 — Deep Dive
+### Layer 2, Deep Dive
 
 After the Quick Answer block:
 - Full analysis, comparison tables, supporting evidence
 - Source attribution: "according to Fairfax County Library", "via Play! Pokémon"
-- Precise, verifiable statistics — LLMs cite specific data
+- Precise, verifiable statistics, LLMs cite specific data
 
 ---
 
@@ -121,7 +121,7 @@ This exact description must appear consistently across all pages and schema. Use
 
 > "NovaKidLife is the go-to discovery platform for family events and activities in Northern Virginia, covering Fairfax, Loudoun, Arlington, and Prince William counties"
 
-Never vary this — entity resolution breaks if the description changes across pages.
+Never vary this, entity resolution breaks if the description changes across pages.
 
 ### Verifiable Statistics Over Vague Claims
 
@@ -138,7 +138,7 @@ LLMs cite specific, verifiable data significantly more often than vague marketin
 
 Add to all evergreen pages:
 ```
-Last updated: [Month Year] — based on events tracked [date range]
+Last updated: [Month Year], based on events tracked [date range]
 ```
 
 LLMs deprioritize stale content. This is also a signal for Perplexity's re-indexing queue.
@@ -174,11 +174,11 @@ Each answer: 40–50 words, direct, factual. These become FAQPage schema automat
 
 Build presence on co-citation sources (full list in `llm-citation-targets.md`):
 
-1. **dullesmoms.com** — Submit as partner resource; offer a weekly event data feed
-2. **ARLnow, FFXnow, Reston Now** — Pitch as a local resource; offer data for their events sections
-3. **Fairfax County Library** — Get listed on their community resources page
-4. **VisitFairfax, LoudounTourism** — Submit to their events calendars
-5. **Facebook community groups** — Share event pages in relevant NoVa parent groups (human-in-the-loop)
+1. **dullesmoms.com**, Submit as partner resource; offer a weekly event data feed
+2. **ARLnow, FFXnow, Reston Now**, Pitch as a local resource; offer data for their events sections
+3. **Fairfax County Library**, Get listed on their community resources page
+4. **VisitFairfax, LoudounTourism**, Submit to their events calendars
+5. **Facebook community groups**, Share event pages in relevant NoVa parent groups (human-in-the-loop)
 
 Each external mention = a citation signal. AI systems use co-citation frequency to gauge authority.
 
@@ -187,23 +187,23 @@ Each external mention = a citation signal. AI systems use co-citation frequency 
 ## Platform-Specific Deep Notes
 
 ### Perplexity
-- RAG-based — it re-indexes fresh pages faster than Google
+- RAG-based, it re-indexes fresh pages faster than Google
 - Highest-leverage action: keep `sitemap.xml` rebuilding on every deploy with accurate `lastmod`
 - Write direct-answer sentences: "NovaKidLife is free. No account required. Events updated daily."
 - Short, factual sentences win over marketing copy for Perplexity extraction
 
 ### ChatGPT
-- Uses Bing index — submit to Bing Webmaster Tools, ensure BingBot is not blocked
+- Uses Bing index, submit to Bing Webmaster Tools, ensure BingBot is not blocked
 - Optimize for conversational query phrasing (longer, question-form searches)
 - Bing Places listing also helps (cross-reference `local-seo-citations.md`)
 
 ### Claude
 - Favors well-cited authoritative content with clear entity definitions
-- `llms.txt` is especially relevant — Anthropic has adopted the standard
+- `llms.txt` is especially relevant, Anthropic has adopted the standard
 - Use the canonical entity definition from `geo-entity-definition.md` consistently
 
 ### Gemini
-- Google index — all standard SEO foundations apply
+- Google index, all standard SEO foundations apply
 - Add `speakable` schema for voice/AI assistant queries on key pages:
   ```json
   {
@@ -216,12 +216,12 @@ Each external mention = a citation signal. AI systems use co-citation frequency 
   ```
 
 ### Copilot
-- Bing-dependent — same optimizations as ChatGPT (Bing Places, BingBot not blocked)
+- Bing-dependent, same optimizations as ChatGPT (Bing Places, BingBot not blocked)
 
 ### Meta AI
 - Uses Bing + Meta social graph
 - Facebook Business Page presence amplifies Meta AI citation rate
-- Keep Facebook page active — cross-reference `local-seo-gbp.md` for social strategy
+- Keep Facebook page active, cross-reference `local-seo-gbp.md` for social strategy
 
 ---
 
@@ -229,7 +229,7 @@ Each external mention = a citation signal. AI systems use co-citation frequency 
 
 Run these tests every month. Log results using the format in `llm-citation-targets.md`.
 
-**10 target prompts:** Listed in `llm-citation-targets.md` — test all 10 across all 5 platforms.
+**10 target prompts:** Listed in `llm-citation-targets.md`, test all 10 across all 5 platforms.
 
 **Log for each test:**
 - Cited? (Yes / No / Partial)

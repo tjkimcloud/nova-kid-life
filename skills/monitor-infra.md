@@ -1,6 +1,6 @@
 ---
 name: monitor-infra
-description: Infrastructure health monitoring for NovaKidLife — SQS queue depths, DLQ alert, CloudFront cache hit rate, AWS cost monitor, and CloudWatch dashboard. Run during infra sessions or when events are getting lost in the pipeline.
+description: Infrastructure health monitoring for NovaKidLife, SQS queue depths, DLQ alert, CloudFront cache hit rate, AWS cost monitor, and CloudWatch dashboard. Run during infra sessions or when events are getting lost in the pipeline.
 triggers:
   - SQS
   - queue depth
@@ -12,7 +12,7 @@ triggers:
   - monitor infra
 ---
 
-# Skill: Monitor — Infrastructure Health
+# Skill: Monitor, Infrastructure Health
 
 **Run this when:** Events are disappearing mid-pipeline, CloudFront is slow, or checking monthly costs.
 

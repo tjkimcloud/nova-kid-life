@@ -40,14 +40,14 @@ class TestNextOptimalSlot:
         assert slot > future
 
     def test_weekday_uses_weekday_slots(self):
-        # Monday at 6am — should get 9am same day
+        # Monday at 6am, should get 9am same day
         monday_6am = datetime(2026, 3, 23, 6, 0, 0, tzinfo=EASTERN)  # Monday
         slot       = next_optimal_slot(after=monday_6am)
         assert slot.weekday() == 0   # Monday
         assert slot.hour == 9
 
     def test_weekend_uses_weekend_slots(self):
-        # Saturday at 6am — should get 10am same day
+        # Saturday at 6am, should get 10am same day
         saturday_6am = datetime(2026, 3, 21, 6, 0, 0, tzinfo=EASTERN)  # Saturday
         slot         = next_optimal_slot(after=saturday_6am)
         assert slot.weekday() == 5   # Saturday

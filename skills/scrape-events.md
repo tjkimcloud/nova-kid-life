@@ -1,10 +1,10 @@
-# Skill: Scrape Events — Trigger & Monitor
+# Skill: Scrape Events, Trigger & Monitor
 
 **Purpose:** Trigger and monitor the events scraper Lambda. Covers manual invocation and run monitoring.
 
 **Service:** `services/events-scraper/`
 
-> To add a new source or review architecture — see `scraper-add-source.md`.
+> To add a new source or review architecture, see `scraper-add-source.md`.
 
 ---
 
@@ -49,7 +49,7 @@ aws sqs get-queue-attributes \
   --queue-url https://sqs.us-east-1.amazonaws.com/<account>/novakidlife-events-queue \
   --attribute-names ApproximateNumberOfMessages,ApproximateNumberOfMessagesNotVisible
 
-# Check DLQ (failed events — investigate if > 0)
+# Check DLQ (failed events, investigate if > 0)
 aws sqs get-queue-attributes \
   --queue-url https://sqs.us-east-1.amazonaws.com/<account>/novakidlife-events-dlq \
   --attribute-names ApproximateNumberOfMessages
@@ -59,4 +59,4 @@ aws sqs get-queue-attributes \
 
 ## Deduplication
 
-Events are deduplicated on `source_url` in Supabase. Re-running the same scraper is safe — no duplicate rows are created. The publisher does `INSERT ... ON CONFLICT (source_url) DO UPDATE SET updated_at = now()`.
+Events are deduplicated on `source_url` in Supabase. Re-running the same scraper is safe, no duplicate rows are created. The publisher does `INSERT ... ON CONFLICT (source_url) DO UPDATE SET updated_at = now()`.

@@ -18,16 +18,16 @@ export function Header() {
     >
       <div className="max-w-5xl mx-auto px-5 lg:px-8 flex items-center justify-between h-14 lg:h-[60px]">
 
-        {/* Logo — Nova (dark) · Kid (orange) · Life (dark) */}
+        {/* Logo, Nova (dark) · Kid (orange) · Life (dark) */}
         <Link
           href="/"
           className="shrink-0 font-heading font-extrabold text-[19px] lg:text-[21px] leading-none tracking-[-0.5px] text-secondary-900"
-          aria-label="NovaKidLife — Home"
+          aria-label="NovaKidLife, Home"
         >
           Nova<span className="text-primary-500">Kid</span>Life
         </Link>
 
-        {/* Desktop nav links — hidden on mobile */}
+        {/* Desktop nav links, hidden on mobile */}
         <nav aria-label="Main navigation" className="hidden md:flex items-center gap-1">
           {NAV_LINKS.map(({ href, label }) => (
             <Link
@@ -40,7 +40,7 @@ export function Header() {
           ))}
         </nav>
 
-        {/* CTA pill — always visible */}
+        {/* CTA pill, always visible */}
         <Link
           href="/events"
           className="inline-flex items-center gap-1.5 text-[13px] font-body font-semibold text-white px-4 py-2 rounded-full shadow-orange hover:bg-primary-600 transition-colors"

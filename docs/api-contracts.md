@@ -1,8 +1,8 @@
-# API Contracts — NovaKidLife
+# API Contracts, NovaKidLife
 
 **Base URL:** `https://api.novakidlife.com`
 **Format:** JSON (`Content-Type: application/json`)
-**Auth:** Public routes — none. Admin routes — `x-api-key: <key>` header.
+**Auth:** Public routes, none. Admin routes, `x-api-key: <key>` header.
 
 ---
 
@@ -82,7 +82,7 @@ List published events with optional filters. Results sorted by `start_at` ascend
 Single event by slug.
 
 **Path Parameters:**
-- `slug` — URL-safe event identifier
+- `slug`, URL-safe event identifier
 
 **Response `200`:**
 ```json

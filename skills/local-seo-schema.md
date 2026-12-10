@@ -1,6 +1,6 @@
 ---
 name: local-seo-schema
-description: Local-signal schema extensions for NovaKidLife — GeoCoordinates, Service Area Business with GeoCircle, Event with Place including zip codes, ItemList for location pages with areaServed, and Pokémon TCG local SEO schema. Contains only the local-signal overlays on top of the base schemas in seo-schema.md. Activates any session adding location pages, event pages, or anything in the Pokémon section.
+description: Local-signal schema extensions for NovaKidLife, GeoCoordinates, Service Area Business with GeoCircle, Event with Place including zip codes, ItemList for location pages with areaServed, and Pokémon TCG local SEO schema. Contains only the local-signal overlays on top of the base schemas in seo-schema.md. Activates any session adding location pages, event pages, or anything in the Pokémon section.
 triggers:
   - GeoCoordinates
   - service area schema
@@ -12,7 +12,7 @@ triggers:
   - ItemList location
 ---
 
-# Skill: Local SEO — Schema Extensions
+# Skill: Local SEO, Schema Extensions
 
 **Activation:** Any session adding location pages, event pages, or anything in the Pokémon section.
 
@@ -73,20 +73,20 @@ Use the geographic center of the NoVa service area (approximate center between F
 }
 ```
 
-Note: `geoRadius` is in meters. 80000m ≈ 50 miles — covers all of NoVa service area.
+Note: `geoRadius` is in meters. 80000m ≈ 50 miles, covers all of NoVa service area.
 
 ---
 
-## 3. Event with Place — Full Local Signal
+## 3. Event with Place, Full Local Signal
 
-Use this overlay on every event page instead of the basic location block. The zip code (`postalCode`) is a local ranking signal — include it whenever available.
+Use this overlay on every event page instead of the basic location block. The zip code (`postalCode`) is a local ranking signal, include it whenever available.
 
 ```json
 {
   "@type": "Event",
   "location": {
     "@type": "Place",
-    "name": "Fairfax County Library — Chantilly Branch",
+    "name": "Fairfax County Library, Chantilly Branch",
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "4100 Stringfellow Rd",
@@ -105,8 +105,8 @@ Use this overlay on every event page instead of the basic location block. The zi
 ```
 
 Rules:
-- Include `geo` + full `PostalAddress` on every event — zip code is a local ranking signal
-- `postalCode` comes from the event's `address` field in the DB — parse it or store separately
+- Include `geo` + full `PostalAddress` on every event, zip code is a local ranking signal
+- `postalCode` comes from the event's `address` field in the DB, parse it or store separately
 - If no `postalCode` available, omit the field rather than leaving it blank
 
 ---
@@ -138,7 +138,7 @@ Use on `/locations/[city-slug]` pages to signal regional authority:
 
 ### Target Queries
 
-- `pokemon tcg league [city] va` — near-zero competition
+- `pokemon tcg league [city] va`, near-zero competition
 - `pokemon prerelease northern virginia`
 - `where to buy pokemon cards [city] va`
 - `nerd rage gaming pokemon`
@@ -152,7 +152,7 @@ Each Local Game Store event page should use the Event schema from `seo-schema.md
 ```json
 {
   "@type": "Event",
-  "name": "Pokemon TCG League Night — Nerd Rage Gaming",
+  "name": "Pokemon TCG League Night, Nerd Rage Gaming",
   "location": {
     "@type": "GameStore",
     "name": "Nerd Rage Gaming",
@@ -168,7 +168,7 @@ Each Local Game Store event page should use the Event schema from `seo-schema.md
 }
 ```
 
-Use `"@type": "GameStore"` (a subtype of `LocalBusiness`) for LGS venues — more specific type = stronger local signal.
+Use `"@type": "GameStore"` (a subtype of `LocalBusiness`) for LGS venues, more specific type = stronger local signal.
 
 ### Retailer Matrix SEO
 
@@ -180,6 +180,6 @@ The `/pokemon` retailer matrix page is a featured snippet opportunity for "where
 
 ### Pokémon Community Link Targets
 
-- Limitless TCG (limitlessTCG.com) — tournament results, NoVa player community
+- Limitless TCG (limitlessTCG.com), tournament results, NoVa player community
 - Local NoVa Facebook groups: "NoVa Pokémon TCG", "DC/MD/VA Pokémon"
-- Play! Pokémon official locator page — get stores to list NovaKidLife as a resource
+- Play! Pokémon official locator page, get stores to list NovaKidLife as a resource

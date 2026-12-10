@@ -95,7 +95,7 @@ def deploy(svc, src_files):
     size_bytes = zip_path.stat().st_size
 
     if size_bytes > 50 * 1024 * 1024:
-        print("    Large package — uploading via S3...")
+        print("    Large package, uploading via S3...")
         s3 = session.client("s3", region_name=REGION)
         s3_key = f"lambda-deploys/{svc}/deploy.zip"
         s3.upload_file(str(zip_path), "novakidlife-tfstate", s3_key)

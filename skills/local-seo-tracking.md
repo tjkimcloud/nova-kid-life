@@ -12,11 +12,11 @@ triggers:
   - monthly checklist
 ---
 
-# Skill: Local SEO — Tracking & Timeline
+# Skill: Local SEO, Tracking & Timeline
 
-**Activation:** Apply during monitoring sessions, launch sessions, and quarterly audit sessions. Not a content skill — use `local-seo-content.md` for content work.
+**Activation:** Apply during monitoring sessions, launch sessions, and quarterly audit sessions. Not a content skill, use `local-seo-content.md` for content work.
 
-**Reference file:** `skills/local-seo-monthly-checklist.md` — standalone monthly audit checklist.
+**Reference file:** `skills/local-seo-monthly-checklist.md`, standalone monthly audit checklist.
 
 ---
 
@@ -32,30 +32,30 @@ triggers:
 
 ---
 
-## 2. Local Rank Tracking — 20 Core Queries
+## 2. Local Rank Tracking, 20 Core Queries
 
 Track these in BrightLocal or manually. Run monthly.
 
-**Group 1 — General:**
+**Group 1, General:**
 - "family events northern virginia"
 - "kids activities nova this weekend"
 - "free family events fairfax va"
 - "things to do with kids northern virginia"
 
-**Group 2 — City-specific (top 5 cities):**
+**Group 2, City-specific (top 5 cities):**
 - "things to do with kids reston va"
 - "family events fairfax va"
 - "kids events leesburg va"
 - "family activities chantilly va"
 - "kids events manassas va"
 
-**Group 3 — Event-type specific:**
+**Group 3, Event-type specific:**
 - "free storytime northern virginia"
 - "kids birthday freebies nova"
 - "kids eat free northern virginia"
 - "stem activities kids nova"
 
-**Group 4 — Pokémon:**
+**Group 4, Pokémon:**
 - "pokemon tcg league northern virginia"
 - "where to buy pokemon cards fairfax va"
 - "pokemon prerelease nova"
@@ -67,7 +67,7 @@ Track these in BrightLocal or manually. Run monthly.
 ### Pre-launch (complete before going live)
 - [ ] Write GBP description and Q&A seeds (see `local-seo-gbp.md`)
 - [ ] Prepare 20 GBP photos
-- [ ] Submit to 4 data aggregators (Tier 1 citations — see `local-seo-citations.md`)
+- [ ] Submit to 4 data aggregators (Tier 1 citations, see `local-seo-citations.md`)
 - [ ] Write 5 launch blog posts (one per major NoVa sub-region)
 - [ ] Set up location pages for top 10 cities
 - [ ] Verify all AI crawlers are allowed in robots.txt (see `geo-llm-optimizer.md`)
@@ -93,8 +93,8 @@ Track these in BrightLocal or manually. Run monthly.
 - [ ] Nextdoor Business page live
 - [ ] 10 location landing pages live
 - [ ] First seasonal guide published
-- [ ] First citation audit — fix any NAP inconsistencies
-- [ ] Second LLM citation test — log results
+- [ ] First citation audit, fix any NAP inconsistencies
+- [ ] Second LLM citation test, log results
 
 ### Month 4–6 milestones
 - [ ] GBP appearing in map pack for branded queries

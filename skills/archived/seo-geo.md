@@ -1,4 +1,4 @@
-# Skill: SEO + GEO — Complete Standards
+# Skill: SEO + GEO, Complete Standards
 
 **Purpose:** Authoritative SEO + GEO reference for NovaKidLife. Covers technical SEO,
 on-page strategy, local SEO, E-E-A-T, content architecture, GEO, analytics, and competitive
@@ -6,22 +6,22 @@ positioning. Apply every session that touches frontend pages, content, or infras
 
 ---
 
-## 1. Technical SEO — Per-Page Requirements
+## 1. Technical SEO, Per-Page Requirements
 
 ### Title Tag (50–60 characters MAX)
 
 | Page | Format | Example |
 |------|--------|---------|
-| Event detail | `{Event Title} — {City}, VA \| NovaKidLife` | `Storytime at Fairfax Library — Fairfax, VA \| NovaKidLife` |
-| Events listing | `Family Events in Northern Virginia \| NovaKidLife` | — |
-| Pokémon hub | `Pokémon TCG Events in Northern Virginia \| NovaKidLife` | — |
-| Pokémon event | `{Event} — {City}, VA Pokémon TCG \| NovaKidLife` | — |
-| Product drop | `{Set Name} Pokémon TCG — Where to Buy in NoVa \| NovaKidLife` | — |
-| Homepage | `NovaKidLife — Family Events in Northern Virginia` | — |
+| Event detail | `{Event Title}, {City}, VA \| NovaKidLife` | `Storytime at Fairfax Library, Fairfax, VA \| NovaKidLife` |
+| Events listing | `Family Events in Northern Virginia \| NovaKidLife` |, |
+| Pokémon hub | `Pokémon TCG Events in Northern Virginia \| NovaKidLife` |, |
+| Pokémon event | `{Event}, {City}, VA Pokémon TCG \| NovaKidLife` |, |
+| Product drop | `{Set Name} Pokémon TCG, Where to Buy in NoVa \| NovaKidLife` |, |
+| Homepage | `NovaKidLife, Family Events in Northern Virginia` |, |
 
 Rules:
-- Always include a Virginia/NoVa geographic signal — local SEO ranking factor
-- Never truncate mid-word — use `…` if needed
+- Always include a Virginia/NoVa geographic signal, local SEO ranking factor
+- Never truncate mid-word, use `…` if needed
 - Count pipes `|` and dashes as characters
 
 ### Meta Description (140–155 characters MAX)
@@ -31,17 +31,17 @@ Format for event pages:
 ```
 Example (152 chars):
 ```
-Sat, Mar 21 · 10:00 AM at Fairfax County Library. Free storytime for kids ages 2–6 in Fairfax, VA. Register now — spots fill quickly.
+Sat, Mar 21 · 10:00 AM at Fairfax County Library. Free storytime for kids ages 2–6 in Fairfax, VA. Register now, spots fill quickly.
 ```
 
 Rules:
-- Include the date — parents search "events this Saturday"
-- Include the location — local SEO signal
-- Include free/cost — high-intent filter for parents
+- Include the date, parents search "events this Saturday"
+- Include the location, local SEO signal
+- Include free/cost, high-intent filter for parents
 - End with mild CTA or key benefit
-- No keyword stuffing — write for the parent, not the algorithm
+- No keyword stuffing, write for the parent, not the algorithm
 
-### Heading Hierarchy — ONE H1 per page, strictly
+### Heading Hierarchy, ONE H1 per page, strictly
 
 **Event detail page:**
 ```
@@ -115,9 +115,9 @@ twitter: {
 
 ---
 
-## 2. JSON-LD Structured Data — Required per page type
+## 2. JSON-LD Structured Data, Required per page type
 
-### Event detail page — 3 schemas
+### Event detail page, 3 schemas
 
 **1. Event schema (rich results in Google)**
 ```json
@@ -172,7 +172,7 @@ twitter: {
 }
 ```
 
-**3. FAQPage schema (GEO boost — AI systems pull these directly)**
+**3. FAQPage schema (GEO boost, AI systems pull these directly)**
 ```json
 {
   "@context": "https://schema.org",
@@ -202,7 +202,7 @@ twitter: {
 }
 ```
 
-### Homepage — 2 schemas
+### Homepage, 2 schemas
 
 **WebSite schema (enables Google sitelinks searchbox)**
 ```json
@@ -238,7 +238,7 @@ twitter: {
 }
 ```
 
-### Events listing page — ItemList schema
+### Events listing page, ItemList schema
 ```json
 {
   "@context": "https://schema.org",
@@ -263,37 +263,37 @@ Every page must be mapped to one primary intent:
 | **Navigational** | User knows the brand | Homepage |
 | **Informational** | "What events are near me?" | Listing pages, category pages |
 | **Transactional** | "Register for storytime" | Event detail pages |
-| **Local** | "Free kids events Fairfax VA this weekend" | All pages — primary intent |
+| **Local** | "Free kids events Fairfax VA this weekend" | All pages, primary intent |
 
 ### Primary Keyword Clusters
 
-**Cluster 1 — General family events (highest volume)**
+**Cluster 1, General family events (highest volume)**
 - `family events northern virginia`
 - `kids activities northern virginia this weekend`
 - `things to do with kids in fairfax va`
 - `free kids events nova`
 - `family friendly events dc suburbs`
 
-**Cluster 2 — City-specific (high local intent)**
+**Cluster 2, City-specific (high local intent)**
 - `things to do with kids in [city]` (Fairfax, Reston, Chantilly, Herndon, McLean, Leesburg, Manassas, Sterling, Alexandria, Woodbridge)
 - `free kids events [city] this weekend`
 - `family events [city] VA`
 
-**Cluster 3 — Event type (medium volume, high conversion)**
+**Cluster 3, Event type (medium volume, high conversion)**
 - `storytime fairfax county library`
 - `kids cooking classes northern virginia`
 - `stem activities kids nova`
 - `outdoor family activities nova`
 - `birthday freebies northern virginia`
 
-**Cluster 4 — Pokémon TCG (niche, zero competition)**
+**Cluster 4, Pokémon TCG (niche, zero competition)**
 - `pokemon tcg league northern virginia`
 - `pokemon prerelease nova`
 - `where to buy pokemon cards northern virginia`
 - `nerd rage gaming pokemon`
 - `pokemon tournament fairfax va`
 
-**Cluster 5 — Deal/freebie (high parent intent)**
+**Cluster 5, Deal/freebie (high parent intent)**
 - `kids eat free northern virginia`
 - `free family events nova this week`
 - `restaurant deals kids nova`
@@ -301,7 +301,7 @@ Every page must be mapped to one primary intent:
 ### Keyword Placement Rules
 - Primary keyword in: H1, first 100 words, title tag, meta description, image alt, URL slug
 - Secondary keywords in: H2s, body copy (naturally), image file names (already slugified)
-- Never force keywords — if it reads awkwardly, remove it
+- Never force keywords, if it reads awkwardly, remove it
 - Geographic modifiers on every page (VA, Virginia, Northern Virginia, NoVa, county names)
 
 ### URL Structure
@@ -316,12 +316,12 @@ Slug format: `{event-type}-{location}-{month}-{day}` e.g. `storytime-fairfax-lib
 
 ## 4. Local SEO
 
-> **Full local SEO reference is in `skills/local-seo.md`** — covers GBP setup, citation tiers,
+> **Full local SEO reference is in `skills/local-seo.md`**, covers GBP setup, citation tiers,
 > hyperlocal content, blog strategy, neighborhood targeting, local link building, schema for
 > local, Pokémon TCG local SEO, and a complete launch timeline. That file is the authoritative
 > source. The summary below is a quick reference only.
 
-### Google Business Profile (GBP) — Set up at launch
+### Google Business Profile (GBP), Set up at launch
 - Business name: `NovaKidLife`
 - Category: `Event planning service` + `Children's party service`
 - Service area: Fairfax County, Loudoun County, Arlington County, Prince William County
@@ -333,24 +333,24 @@ Slug format: `{event-type}-{location}-{month}-{day}` e.g. `storytime-fairfax-lib
 For a web-only business:
 - Use consistent name `NovaKidLife` everywhere (no variations)
 - List city as `Northern Virginia, VA` or `Fairfax, VA` consistently
-- No phone required — use contact form/email
+- No phone required, use contact form/email
 
-### Local Citations — Build in order of priority
+### Local Citations, Build in order of priority
 1. **Google Business Profile** (most important)
 2. **Bing Places** (ChatGPT + Copilot use Bing)
 3. **Apple Maps** (iOS users)
 4. **Yelp** (service business listing)
 5. **Facebook Business Page** (already have)
-6. **Nextdoor** (neighborhood-level visibility — high NoVa parent usage)
-7. **Patch.com** (local news, already scraped as source — become a source too)
+6. **Nextdoor** (neighborhood-level visibility, high NoVa parent usage)
+7. **Patch.com** (local news, already scraped as source, become a source too)
 8. **dullesmoms.com** (submit as a resource)
 9. **ARLnow, FFXnow, Reston Now** (pitch as a local resource)
 
 ### Local Link Building
-- Partner with Fairfax County Library system — request a link from their community resources page
+- Partner with Fairfax County Library system, request a link from their community resources page
 - Get listed on `visitfairfax.org` and `loudountourism.org` events calendars
 - Submit to `washington.org/events` (DC tourism board covers NoVa)
-- Connect with NoVa mom bloggers / parenting influencers — offer to feature their event picks
+- Connect with NoVa mom bloggers / parenting influencers, offer to feature their event picks
 
 ---
 
@@ -379,7 +379,7 @@ Google's quality rater framework. Critical for local/family content.
 - Clear privacy policy and terms of service pages (add at launch)
 - Contact page / email address visible
 - No broken links (CI/CD Lighthouse check catches these)
-- No misleading event info — verify scraper accuracy before launch
+- No misleading event info, verify scraper accuracy before launch
 
 ---
 
@@ -394,7 +394,7 @@ Structure content around pillar pages with supporting spokes:
 - Internal links: every event links back to `/events` and to related events
 
 **Pillar 2: Free Kids Events NoVa** (high-intent pillar)
-- Hub: `/events?free=true` (or a dedicated `/free-events` page — consider adding)
+- Hub: `/events?free=true` (or a dedicated `/free-events` page, consider adding)
 - Spokes: free event detail pages, birthday freebies section
 - Content angle: "You shouldn't have to pay to find free events"
 
@@ -403,10 +403,10 @@ Structure content around pillar pages with supporting spokes:
 - Spokes: league events, prereleases, product drops, retailer matrix
 - Internal links: retailer pages link to each other, events link to drops calendar
 
-**Pillar 4: Things to Do in [City]** (local pillar — future)
+**Pillar 4: Things to Do in [City]** (local pillar, future)
 - Hub: `/locations/fairfax-va`, `/locations/reston-va` etc.
 - Spokes: events in that city
-- Currently handled by filter URLs — consider dedicated location landing pages
+- Currently handled by filter URLs, consider dedicated location landing pages
 
 ### Internal Linking Strategy
 - Every event detail page → links to 3 related events (already built: RelatedEvents component)
@@ -417,19 +417,19 @@ Structure content around pillar pages with supporting spokes:
 - **Rule:** Every new event page gets at least 1 inbound internal link automatically (via RelatedEvents)
 
 ### Content Freshness
-- Events expire naturally — keep sitemap `lastmod` accurate
+- Events expire naturally, keep sitemap `lastmod` accurate
 - Add a `lastmod` = `updated_at` column to sitemap entries (already done)
 - Consider a "This Week's Events" or "Weekend Picks" editorial section at launch (human-curated, high E-E-A-T)
-- Stale events (past `end_at`) should return 410 Gone or redirect to `/events` — do NOT leave up dead pages
+- Stale events (past `end_at`) should return 410 Gone or redirect to `/events`, do NOT leave up dead pages
 
 ---
 
-## 7. GEO — Generative Engine Optimization
+## 7. GEO, Generative Engine Optimization
 
 ### What GEO means for NovaKidLife
 AI search platforms (ChatGPT, Perplexity, Claude, Google AI Overviews, Copilot, Gemini, Meta AI)
 increasingly answer queries like *"what family events are happening in Fairfax VA this weekend?"*
-directly — citing sources. We want NovaKidLife to be that cited source.
+directly, citing sources. We want NovaKidLife to be that cited source.
 
 ### Platform-by-platform targeting
 
@@ -443,7 +443,7 @@ directly — citing sources. We want NovaKidLife to be that cited source.
 | **Gemini** | Google | Same as Google AI Overviews |
 | **Meta AI** | Bing + Meta graph | Web content + Facebook page presence |
 
-### llms.txt — `/public/llms.txt`
+### llms.txt, `/public/llms.txt`
 Emerging standard that LLM crawlers read (like `robots.txt` but for AI):
 - Describes what the site is, covers, and is authoritative for
 - Lists all sections and their URLs
@@ -465,12 +465,12 @@ AI systems extract these directly from content. Never bury the key facts.
 Every page must clearly associate NovaKidLife with:
 - **Geographic entity:** "Northern Virginia", "Fairfax County", "Loudoun County", "Arlington", "Prince William"
 - **Topic entity:** "family events", "kids activities", "things to do with kids"
-- **Authority entity:** Cite sources — "Sourced from Fairfax County Library", "Via Meetup"
+- **Authority entity:** Cite sources, "Sourced from Fairfax County Library", "Via Meetup"
 
 ### Perplexity-specific optimization
 Perplexity cites sources heavily and re-indexes fresh pages fast:
 - Keep `sitemap.xml` rebuilding on every deploy with accurate `lastmod`
-- Write event descriptions that directly answer questions ("Is storytime free at Fairfax Library? Yes — free drop-in, no registration required.")
+- Write event descriptions that directly answer questions ("Is storytime free at Fairfax Library? Yes, free drop-in, no registration required.")
 - Short, factual sentences win over marketing copy for AI extraction
 
 ### Citation building (compounding authority)
@@ -509,7 +509,7 @@ Additional checks for Session 11:
 - Include: all published event pages (`/events/[slug]`, `/pokemon/events/[slug]`)
 - Include: all listing pages (`/events`, `/pokemon`, `/pokemon/drops`)
 - Include: homepage
-- Exclude: filter URLs (`/events?date=weekend`) — canonical points to clean URL
+- Exclude: filter URLs (`/events?date=weekend`), canonical points to clean URL
 - `changefreq`: events = `weekly`, listings = `daily`, homepage = `daily`
 - `priority`: homepage = 1.0, listings = 0.8, event detail = 0.6
 - Submit to Google Search Console and Bing Webmaster Tools at launch
@@ -528,20 +528,20 @@ Additional checks for Session 11:
 
 ### What to track from day 1
 **Google Search Console (free, essential)**
-- Index coverage — are event pages being indexed?
-- Search queries — what are people actually searching to find us?
-- Click-through rates by page — which titles/descriptions underperform?
-- Core Web Vitals report — field data from real users
-- Rich results — are Event schema rich results appearing?
+- Index coverage, are event pages being indexed?
+- Search queries, what are people actually searching to find us?
+- Click-through rates by page, which titles/descriptions underperform?
+- Core Web Vitals report, field data from real users
+- Rich results, are Event schema rich results appearing?
 
 **Google Analytics 4 (or Plausible for privacy-first)**
 Key events to track:
-- `event_page_view` — with event slug, section, event_type
-- `filter_applied` — which filters parents use most
-- `search_performed` — semantic search queries
-- `register_click` — clicks on registration links (revenue signal)
-- `share_click` — social sharing (virality signal)
-- `newsletter_subscribe` — email list growth
+- `event_page_view`, with event slug, section, event_type
+- `filter_applied`, which filters parents use most
+- `search_performed`, semantic search queries
+- `register_click`, clicks on registration links (revenue signal)
+- `share_click`, social sharing (virality signal)
+- `newsletter_subscribe`, email list growth
 
 **Key KPIs at launch**
 | KPI | Target (month 3) | Target (month 6) |
@@ -564,27 +564,27 @@ Key events to track:
 ## 12. Competitive Positioning
 
 ### Direct competitors in NoVa family events space
-- **Eventbrite** — massive but unfocused, no local curation
-- **Meetup** — adult-skewing, poor family UX
-- **dullesmoms.com** — human-curated blog, no structured data, no search
-- **Patch.com** — local news, events section is thin
-- **NoVa Parks website** — official but poor UX, no aggregation
+- **Eventbrite**, massive but unfocused, no local curation
+- **Meetup**, adult-skewing, poor family UX
+- **dullesmoms.com**, human-curated blog, no structured data, no search
+- **Patch.com**, local news, events section is thin
+- **NoVa Parks website**, official but poor UX, no aggregation
 
 ### NovaKidLife advantages to amplify in content
-1. **Aggregation breadth** — 59 sources vs. anyone else's 1–2
-2. **Pokémon TCG niche** — zero competition for NoVa TCG content
-3. **Free events focus** — explicit free filter, #FreeKidsEvents positioning
-4. **AI-powered search** — semantic search ("outdoor activities for toddlers") vs. keyword search
-5. **Mobile-first UX** — parents search on phones at the last minute
+1. **Aggregation breadth**, 59 sources vs. anyone else's 1–2
+2. **Pokémon TCG niche**, zero competition for NoVa TCG content
+3. **Free events focus**, explicit free filter, #FreeKidsEvents positioning
+4. **AI-powered search**, semantic search ("outdoor activities for toddlers") vs. keyword search
+5. **Mobile-first UX**, parents search on phones at the last minute
 
 ### Content differentiation
 - Write as if you're a NoVa parent, not a tourism board
 - Use neighborhood names (Reston Town Center, Mosaic District, One Loudoun) not just county names
-- Acknowledge the "busy parent" reality in copy — "no registration required", "drop-in welcome"
+- Acknowledge the "busy parent" reality in copy, "no registration required", "drop-in welcome"
 
 ---
 
-## 13. Pre-Ship Checklist — Every new page type
+## 13. Pre-Ship Checklist, Every new page type
 
 - [ ] Title: 50–60 chars, includes geographic signal
 - [ ] Meta description: 140–155 chars, includes date + location

@@ -7,9 +7,9 @@ on:
       - 'apps/web/**'
   workflow_dispatch:
   schedule:
-    # Rebuild at 7:30am EST (12:30 UTC) — 90 min after scraper runs at 6am
+    # Rebuild at 7:30am EST (12:30 UTC), 90 min after scraper runs at 6am
     - cron: '30 12 * * *'
-    # Second rebuild at 3pm EST (20:00 UTC) — catches afternoon submissions
+    # Second rebuild at 3pm EST (20:00 UTC), catches afternoon submissions
     - cron: '0 20 * * *'
 
 jobs:
@@ -80,7 +80,7 @@ jobs:
           echo "- **Commit:** ${{ github.sha }}" >> $GITHUB_STEP_SUMMARY
 
       # P0-B: Run fast QA immediately after deploy to catch regressions within minutes
-      # CloudFront invalidation takes ~30s to propagate — wait before checking
+      # CloudFront invalidation takes ~30s to propagate, wait before checking
       - name: Wait for CloudFront propagation
         run: sleep 45
 
@@ -100,5 +100,5 @@ jobs:
       - name: Fail if post-deploy QA failed
         if: steps.post_deploy_qa.outcome == 'failure'
         run: |
-          echo "❌ Post-deploy QA failed — site may be broken. Check the QA output above."
+          echo "❌ Post-deploy QA failed, site may be broken. Check the QA output above."
           exit 1

@@ -1,9 +1,9 @@
 """
-Pokémon TCG Events Scraper — Northern Virginia
+Pokémon TCG Events Scraper, Northern Virginia
 
 Sources:
   1. Play! Pokémon official event locator (zip code search API)
-  2. Nerd Rage Gaming (Manassas) — major NoVa LGS
+  2. Nerd Rage Gaming (Manassas), major NoVa LGS
   3. Battlegrounds Games & Hobbies (Leesburg/Ashburn)
   4. The Game Parlor (Chantilly)
   5. Collector's Cache (Alexandria)
@@ -147,9 +147,9 @@ class PokemonEventsScraper(BaseScraper):
         events: list[RawEvent] = []
         seen_ids: set[str] = set()
 
-        for zip_code in _NOVA_ZIPS[:6]:  # Sample key zips — full list would hit rate limits
+        for zip_code in _NOVA_ZIPS[:6]:  # Sample key zips, full list would hit rate limits
             try:
-                # Play! Pokémon uses a search endpoint — get the HTML and extract via AI
+                # Play! Pokémon uses a search endpoint, get the HTML and extract via AI
                 html = self._fetch_html(
                     f"https://www.pokemon.com/us/play-pokemon/where-to-play/?zipCode={zip_code}&distance=25"
                 )
@@ -265,7 +265,7 @@ class PokemonEventsScraper(BaseScraper):
         )
 
     def _parse_date(self, date_str: str) -> str | None:
-        """Best-effort ISO date parse — return None if unparseable."""
+        """Best-effort ISO date parse, return None if unparseable."""
         if not date_str:
             return None
         try:

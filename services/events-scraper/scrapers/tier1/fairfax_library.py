@@ -1,5 +1,5 @@
 """
-Tier 1 scraper — Fairfax County Public Library events.
+Tier 1 scraper, Fairfax County Public Library events.
 Fairfax uses Springshare LibCal for event management.
 Attempts JSON-LD extraction first, falls back to AI extraction.
 """
@@ -34,7 +34,7 @@ class FairfaxLibraryScraper(BaseScraper):
                 logger.info("[%s] LibCal API returned %d events", self.source_name, len(events))
                 return events
         except Exception as exc:
-            logger.warning("[%s] LibCal API failed: %s — trying HTML", self.source_name, exc)
+            logger.warning("[%s] LibCal API failed: %s, trying HTML", self.source_name, exc)
 
         # Strategy 2: JSON-LD structured data on the events page
         try:
@@ -43,9 +43,9 @@ class FairfaxLibraryScraper(BaseScraper):
                 logger.info("[%s] JSON-LD extraction returned %d events", self.source_name, len(events))
                 return events
         except Exception as exc:
-            logger.warning("[%s] JSON-LD failed: %s — trying AI", self.source_name, exc)
+            logger.warning("[%s] JSON-LD failed: %s, trying AI", self.source_name, exc)
 
-        # Strategy 3: AI extraction (fallback — costs ~$0.001/page)
+        # Strategy 3: AI extraction (fallback, costs ~$0.001/page)
         try:
             from ..tier2.ai_extractor import AIEventExtractor
             extractor = AIEventExtractor(source_name=self.source_name)

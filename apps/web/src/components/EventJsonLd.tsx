@@ -26,7 +26,7 @@ function buildEventSchema(event: Event) {
     name:        event.title,
     description: stripHtml(event.description ?? '').slice(0, 500),
     startDate,
-    endDate:     endDate ?? startDate,   // GSC requires endDate — fall back to startDate
+    endDate:     endDate ?? startDate,   // GSC requires endDate, fall back to startDate
     eventStatus:          'https://schema.org/EventScheduled',
     eventAttendanceMode:  'https://schema.org/OfflineEventAttendanceMode',
     location: {
@@ -91,7 +91,7 @@ function buildFaqSchema(event: Event) {
   const regAnswer =
     event.registration_url
       ? `Register online at ${event.registration_url}.`
-      : 'No registration required — just show up.'
+      : 'No registration required, just show up.'
 
   return {
     '@context': 'https://schema.org',

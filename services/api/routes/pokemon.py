@@ -1,8 +1,8 @@
 """
 Pokémon TCG section endpoints:
-  GET /pokemon/events    — leagues, prereleases, tournaments
-  GET /pokemon/drops     — upcoming set releases with retailer matrix
-  GET /pokemon/retailers — full NoVa retailer matrix
+  GET /pokemon/events   , leagues, prereleases, tournaments
+  GET /pokemon/drops    , upcoming set releases with retailer matrix
+  GET /pokemon/retailers, full NoVa retailer matrix
 """
 from __future__ import annotations
 
@@ -111,7 +111,7 @@ def pokemon_drops(event: dict, ctx) -> dict:
 # ── GET /pokemon/retailers ────────────────────────────────────────────────────
 
 def pokemon_retailers(event: dict, ctx) -> dict:
-    """Return the full NoVa retailer matrix — static data from the scraper config."""
+    """Return the full NoVa retailer matrix, static data from the scraper config."""
     origin = event.get("_origin")
     # Import directly from the scraper module (same data, no DB query needed)
     import sys
@@ -122,7 +122,7 @@ def pokemon_retailers(event: dict, ctx) -> dict:
         from scrapers.pokemon.drops_scraper import get_nova_retailers
         retailers = get_nova_retailers()
     except ImportError:
-        # Fallback if scraper not co-deployed — return static summary
+        # Fallback if scraper not co-deployed, return static summary
         retailers = _static_retailer_summary()
 
     qs       = event.get("queryStringParameters") or {}

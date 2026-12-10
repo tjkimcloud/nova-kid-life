@@ -41,7 +41,7 @@ class BaseScraper(ABC):
     All scrapers inherit from this class.
 
     Subclasses must define:
-      source_name: str          — unique identifier stored in events.source_name
+      source_name: str         , unique identifier stored in events.source_name
       scrape() -> list[RawEvent]
     """
 
@@ -79,7 +79,7 @@ class BaseScraper(ABC):
             except httpx.HTTPStatusError as exc:
                 if exc.response.status_code == 429:
                     wait = 2 ** attempt
-                    logger.warning("Rate limited by %s — waiting %ss", url, wait)
+                    logger.warning("Rate limited by %s, waiting %ss", url, wait)
                     time.sleep(wait)
                     last_exc = exc
                 elif exc.response.status_code in (403, 404):
@@ -162,5 +162,5 @@ class BaseScraper(ABC):
 
     @staticmethod
     def _url_hash(url: str) -> str:
-        """Short hash of a URL — used as slug suffix for deduplication."""
+        """Short hash of a URL, used as slug suffix for deduplication."""
         return hashlib.md5(url.encode()).hexdigest()[:8]

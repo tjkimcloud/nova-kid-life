@@ -1,6 +1,6 @@
-# Skill: Autonomous Agent Architecture — NovaKidLife
+# Skill: Autonomous Agent Architecture, NovaKidLife
 
-**Purpose:** Document the full autonomous operation vision for NovaKidLife — what runs automatically, what triggers it, how failures are handled, and where human review is needed. The goal is a system that discovers, enriches, publishes, and promotes family events with zero daily intervention.
+**Purpose:** Document the full autonomous operation vision for NovaKidLife, what runs automatically, what triggers it, how failures are handled, and where human review is needed. The goal is a system that discovers, enriches, publishes, and promotes family events with zero daily intervention.
 
 ---
 
@@ -12,31 +12,31 @@ NovaKidLife runs as a self-sustaining content pipeline:
 [World: 59+ event sources update daily]
          │
          ▼
-[Scraper Agent — daily 6am EST]
+[Scraper Agent, daily 6am EST]
   Discovers new events across all sources
          │
          ▼
-[Event Queue — SQS]
+[Event Queue, SQS]
   Buffers new events for processing
          │
-         ├──► [Image Gen Agent — SQS trigger]
+         ├──► [Image Gen Agent, SQS trigger]
          │      Sources/generates images, warm-grades, uploads to CDN
          │      Updates all 10 image columns in Supabase
          │
-         ├──► [Content Enrichment — future agent]
+         ├──► [Content Enrichment, future agent]
          │      Generates full_description, short_description, FAQ content
          │      Marks event status = 'published'
          │
-         └──► [Social Poster Agent — SQS trigger]
+         └──► [Social Poster Agent, SQS trigger]
                 Schedules platform-optimized posts via Buffer
                 Respects cadence limits (1 post/event/platform)
          │
          ▼
-[Monitoring — CloudWatch + SNS]
+[Monitoring, CloudWatch + SNS]
   Alerts on failures, DLQ depth, error rates
          │
          ▼
-[You — receive SNS alert only if something breaks]
+[You, receive SNS alert only if something breaks]
 ```
 
 ---
@@ -115,7 +115,7 @@ The system is designed to be fully hands-off. The only situations requiring huma
 
 ---
 
-## Monitoring Dashboard (CloudWatch — Session 12)
+## Monitoring Dashboard (CloudWatch, Session 12)
 
 **`novakidlife-prod` dashboard widgets:**
 ```
@@ -157,7 +157,7 @@ Weekly intelligence:
 - Sends summary to SNS topic (your email) every Monday
 - Suggests new scrape sources if coverage gaps found
 
-### Facebook/Nextdoor agent (deferred — see memory)
+### Facebook/Nextdoor agent (deferred, see memory)
 - Playwright-based scraper for logged-in social platforms
 - Requires ToS review before implementation
 - Human-in-the-loop curation step required

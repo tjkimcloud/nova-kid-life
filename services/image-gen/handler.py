@@ -1,18 +1,18 @@
 """
-Lambda handler — image generation pipeline.
+Lambda handler, image generation pipeline.
 
 Triggered by SQS messages from the events scraper.
 Each message contains an event row (or partial dict with at minimum: id, slug, title).
 
 Pipeline per event:
   1. Check if images already exist → skip if yes
-  2. source   — find existing image (scraped URL or Google Places)
-  3. generate — AI image if no source found (website + social separately)
-  4. enhance  — warm color grade on all sourced/generated images
-  5. process  — resize to all variants, WebP conversion, LQIP + blurhash
-  6. alt_text — AI-generated SEO alt text
-  7. upload   — S3 with cache headers
-  8. db       — update events row with all URLs + metadata
+  2. source  , find existing image (scraped URL or Google Places)
+  3. generate, AI image if no source found (website + social separately)
+  4. enhance , warm color grade on all sourced/generated images
+  5. process , resize to all variants, WebP conversion, LQIP + blurhash
+  6. alt_text, AI-generated SEO alt text
+  7. upload  , S3 with cache headers
+  8. db      , update events row with all URLs + metadata
 """
 from __future__ import annotations
 
@@ -101,7 +101,7 @@ def _upsert_event(event: dict) -> dict:
     so it is always present on INSERT and ignored on UPDATE (merge-duplicates).
     """
     if not _SUPABASE_URL or not _SUPABASE_KEY:
-        logger.warning("Supabase credentials not set — skipping upsert")
+        logger.warning("Supabase credentials not set, skipping upsert")
         return event
 
     source_url = event.get("source_url", event.get("registration_url", ""))
@@ -137,7 +137,7 @@ def _upsert_event(event: dict) -> dict:
     headers = {**_headers(), "Prefer": "resolution=merge-duplicates,return=representation"}
     resp = httpx.post(url, json=row, headers=headers, timeout=15)
     if not resp.is_success:
-        logger.error("Upsert failed %s — body: %s — row keys: %s", resp.status_code, resp.text[:500], list(row.keys()))
+        logger.error("Upsert failed %s, body: %s, row keys: %s", resp.status_code, resp.text[:500], list(row.keys()))
     resp.raise_for_status()
 
     saved = resp.json()
@@ -149,7 +149,7 @@ def _upsert_event(event: dict) -> dict:
 def _update_event_images(event_id: str, payload: dict) -> None:
     """PATCH the events row with image URLs and metadata."""
     if not _SUPABASE_URL or not _SUPABASE_KEY:
-        logger.warning("Supabase credentials not set — skipping DB update")
+        logger.warning("Supabase credentials not set, skipping DB update")
         return
 
     url = f"{_SUPABASE_URL}/rest/v1/events?id=eq.{event_id}"
@@ -178,7 +178,7 @@ def process_event(event: dict) -> dict:
 
     # Skip if images already generated (idempotent)
     if image_already_exists(event_slug):
-        logger.info("Images already exist for %s — skipping", event_slug)
+        logger.info("Images already exist for %s, skipping", event_slug)
         return {"status": "skipped", "slug": event_slug}
 
     try:
@@ -192,7 +192,7 @@ def process_event(event: dict) -> dict:
             logger.info("Using sourced image: %s", source_url)
             raw_bytes = _download_image(source_url)
         else:
-            logger.info("No source found — generating with AI")
+            logger.info("No source found, generating with AI")
             website_prompt = (
                 get_pokemon_prompt(event, style="website")
                 if is_pokemon else get_website_prompt(event)
@@ -284,7 +284,7 @@ def lambda_handler(event: dict, context) -> dict:
     error_count = sum(1 for r in results if r.get("status") == "error")
 
     logger.info(
-        "Done — ok: %d  skipped: %d  errors: %d",
+        "Done, ok: %d  skipped: %d  errors: %d",
         ok_count, skip_count, error_count,
     )
 

@@ -1,5 +1,5 @@
 """
-Tier 3 — Google News RSS deal monitor.
+Tier 3, Google News RSS deal monitor.
 Queries Google News RSS for viral deal keywords, fetches article content,
 uses AI to extract structured deal data. Free, no API key required.
 """
@@ -36,7 +36,7 @@ Set "is_nova_available": true ONLY when:
 
 Set "is_nova_available": false when:
   - The deal is tied to a specific non-DMV sports team or stadium event
-    (e.g. "Tigers", "Cubs", "Astros", "Saints" — these are not DC metro teams)
+    (e.g. "Tigers", "Cubs", "Astros", "Saints", these are not DC metro teams)
   - The deal is for a restaurant chain with no DC metro presence
   - The deal explicitly applies ONLY to locations in another city/region
   - The venue is a resort or attraction outside the DC metro area
@@ -46,14 +46,14 @@ Set "is_nova_available": false when:
 Provide accurate dates based on the article content.
 A deal tied to a past holiday (Easter, Halloween, Thanksgiving, April Fools,
 Burrito Day, etc.) that has already occurred should be flagged by setting
-valid_until to that past date — the caller will skip expired deals.
+valid_until to that past date, the caller will skip expired deals.
 
 If a deal is found:
 {
   "found": true,
   "title": "short deal title (max 80 chars)",
   "brand": "restaurant or brand name",
-  "discount_description": "what the deal is — e.g. 'BOGO entrée', 'Free burger on your birthday'",
+  "discount_description": "what the deal is, e.g. 'BOGO entrée', 'Free burger on your birthday'",
   "description": "full deal description including any conditions",
   "is_free": true/false,
   "is_nova_available": true/false,

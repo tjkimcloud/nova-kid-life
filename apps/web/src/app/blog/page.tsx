@@ -7,9 +7,9 @@ import type { BlogPost } from '@/types/blog'
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://novakidlife.com'
 
 export const metadata: Metadata = {
-  title: 'Things To Do With Kids in Northern Virginia — Weekend Roundups',
+  title: 'Things To Do With Kids in Northern Virginia, Weekend Roundups',
   description:
-    'Weekly guides to family events in Northern Virginia. Things to do this weekend in Fairfax, Loudoun, Arlington, and Alexandria — updated every Thursday.',
+    'Weekly guides to family events in Northern Virginia. Things to do this weekend in Fairfax, Loudoun, Arlington, and Alexandria, updated every Thursday.',
   openGraph: {
     title:       'Things To Do With Kids in Northern Virginia | NovaKidLife',
     description: 'Weekly weekend roundups for NoVa parents. Free events, indoor activities, and the best things to do with kids this weekend.',
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
 const BLOG_LIST_SCHEMA = {
   '@context': 'https://schema.org',
   '@type':    'Blog',
-  name:       'NovaKidLife — Things To Do With Kids in Northern Virginia',
+  name:       'NovaKidLife, Things To Do With Kids in Northern Virginia',
   description:'Weekly family event roundups for Northern Virginia parents.',
   url:        `${SITE_URL}/blog`,
   publisher: {
@@ -47,7 +47,7 @@ export default async function BlogPage() {
     const data = await getBlogPosts({ limit: 24 })
     posts = data.items
   } catch {
-    // API unavailable at build time — render empty state gracefully
+    // API unavailable at build time, render empty state gracefully
   }
 
   // Pin the main weekend roundup to the top
@@ -74,7 +74,7 @@ export default async function BlogPage() {
               Things To Do With Kids in Northern Virginia
             </h1>
             <p className="mt-3 text-lg text-secondary-600 max-w-2xl">
-              Updated every Thursday — every free event, farm day, storytime, and outdoor
+              Updated every Thursday, every free event, farm day, storytime, and outdoor
               adventure worth loading the kids into the car for this weekend.
             </p>
           </div>

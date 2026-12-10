@@ -1,5 +1,5 @@
 """
-AI image generation — Imagen 3 primary, DALL-E 3 fallback.
+AI image generation, Imagen 3 primary, DALL-E 3 fallback.
 
 Both providers return raw PNG/JPEG bytes that are passed directly
 to the enhancer and processor pipelines.
@@ -26,7 +26,7 @@ _DALLE_SIZE: dict[ImageSize, str] = {
 }
 
 
-# ── Google Vertex AI — Imagen 3 ────────────────────────────────────────────────
+# ── Google Vertex AI, Imagen 3 ────────────────────────────────────────────────
 
 def _imagen3_generate(prompt: str, size: ImageSize) -> bytes | None:
     """Call Imagen 3 via Vertex AI REST API. Returns raw PNG bytes or None."""
@@ -88,7 +88,7 @@ def _imagen3_generate(prompt: str, size: ImageSize) -> bytes | None:
         return None
 
 
-# ── OpenAI — DALL-E 3 ─────────────────────────────────────────────────────────
+# ── OpenAI, DALL-E 3 ─────────────────────────────────────────────────────────
 
 def _dalle3_generate(prompt: str, size: ImageSize) -> bytes | None:
     """Call DALL-E 3 via OpenAI API. Returns raw PNG bytes or None."""

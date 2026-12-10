@@ -1,8 +1,8 @@
 """
-Tier 1 — DullesMoms.com calendar scraper.
+Tier 1, DullesMoms.com calendar scraper.
 
 DullesMoms uses The Events Calendar (tribe) WordPress plugin and embeds a
-Schema.org JSON-LD array in every list page — 20 structured events per page
+Schema.org JSON-LD array in every list page, 20 structured events per page
 with full ISO timestamps, venue addresses, and descriptions.
 
 This scraper bypasses the AI extractor entirely: it reads the JSON-LD directly,
@@ -117,11 +117,11 @@ class DullesMomsScraper(BaseScraper):
 
         location_text = f"{venue_name}, {city}, {state}".strip(", ") if venue_name else f"{city}, {state}".strip(", ")
 
-        # Description — strip HTML tags
+        # Description, strip HTML tags
         desc_html = item.get("description") or ""
         description = BeautifulSoup(desc_html, "html.parser").get_text(separator=" ").strip()[:2000]
 
-        # Cost — not in Schema.org for this site; check description for clues
+        # Cost, not in Schema.org for this site; check description for clues
         is_free = any(w in description.lower()[:200] for w in ("free", "no cost", "no charge", "free admission"))
 
         # Categories from URL path (e.g. dullesmoms.com/event-category/free-events/)
@@ -208,7 +208,7 @@ class DullesMomsScraper(BaseScraper):
         soup = BeautifulSoup(html, "html.parser")
         for script in soup.find_all("script"):
             text = script.string or ""
-            # Look for the TEC view state block — starts with {"next_url":
+            # Look for the TEC view state block, starts with {"next_url":
             if '"next_url"' in text and '"events"' in text:
                 try:
                     data = json.loads(text)

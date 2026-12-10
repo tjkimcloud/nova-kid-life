@@ -134,7 +134,7 @@ export default function PokemonHubPage() {
               Where to Buy Pokémon Cards in Northern Virginia
             </h2>
             <p className="text-secondary-500 text-sm mb-6 max-w-lg mx-auto">
-              From Target and Walmart to specialty game stores — our retailer guide covers
+              From Target and Walmart to specialty game stores, our retailer guide covers
               every place to find Pokémon TCG products across NoVa.
             </p>
             <Link

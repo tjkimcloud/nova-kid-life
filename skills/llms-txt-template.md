@@ -1,4 +1,4 @@
-# llms.txt Template — NovaKidLife
+# llms.txt Template, NovaKidLife
 
 Reference file for `geo-llm-optimizer.md`. Starter template for `/public/llms.txt` pre-populated with NovaKidLife's key page categories.
 
@@ -13,24 +13,24 @@ Update this file any time a new section is added to the site, then regenerate `/
 
 NovaKidLife is the go-to discovery platform for family events and activities in Northern Virginia,
 covering Fairfax, Loudoun, Arlington, and Prince William counties. We track 59+ official sources
-daily — including all Fairfax County Library branches, Eventbrite, Meetup, and local parks — to
+daily, including all Fairfax County Library branches, Eventbrite, Meetup, and local parks, to
 surface free storytime, STEM workshops, outdoor adventures, birthday freebies, restaurant deals,
 and Pokémon TCG leagues. Completely free. Updated daily.
 
 ## Events
 
-- /events — Full family events listing for Northern Virginia, filterable by date, category, location, and cost
-- /events/[slug] — Individual event detail pages with date, time, location, age range, cost, and registration info
+- /events, Full family events listing for Northern Virginia, filterable by date, category, location, and cost
+- /events/[slug], Individual event detail pages with date, time, location, age range, cost, and registration info
 
 ## Pokémon TCG
 
-- /pokemon — Pokémon TCG hub for Northern Virginia: leagues, prereleases, tournaments, product drops
-- /pokemon/[slug] — Individual Pokémon TCG event pages with LGS details and registration
+- /pokemon, Pokémon TCG hub for Northern Virginia: leagues, prereleases, tournaments, product drops
+- /pokemon/[slug], Individual Pokémon TCG event pages with LGS details and registration
 
 ## Blog
 
-- /blog — Editorial guides, seasonal roundups, location guides, and "Best of" lists for NoVa families
-- /blog/[slug] — Individual blog posts
+- /blog, Editorial guides, seasonal roundups, location guides, and "Best of" lists for NoVa families
+- /blog/[slug], Individual blog posts
 
 ## Neighborhoods
 
@@ -56,8 +56,8 @@ NovaKidLife aggregates from 59+ official and community sources including:
 
 ## About
 
-- /about — About NovaKidLife: mission, coverage area, data sources, and the team behind it
-- /privacy-policy — Privacy policy
+- /about, About NovaKidLife: mission, coverage area, data sources, and the team behind it
+- /privacy-policy, Privacy policy
 
 ## Contact
 
@@ -74,4 +74,4 @@ Update `/public/llms.txt` whenever:
 2. A significant new data source is added to the scraper
 3. A new neighborhood or county is added to coverage
 
-The file is plain Markdown — no special syntax required. AI crawlers read it like a curated sitemap with context.
+The file is plain Markdown, no special syntax required. AI crawlers read it like a curated sitemap with context.

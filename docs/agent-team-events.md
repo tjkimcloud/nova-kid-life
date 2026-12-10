@@ -38,11 +38,11 @@ Team Leader (Opus 4)
     ├── writes final events to Supabase
     └── appends run summary to memory.md
          │
-         ├── Tier 1 Sub-Agents (Sonnet × 9) — region-specific
+         ├── Tier 1 Sub-Agents (Sonnet × 9), region-specific
          │     Each scrapes one source, returns normalized events
          │     with city + county already populated
          │
-         └── Tier 2 Sub-Agents (Sonnet × 6) — aggregate
+         └── Tier 2 Sub-Agents (Sonnet × 6), aggregate
                Each scrapes one source, returns ALL events found
                with city = null, county = null
                location_raw preserved exactly as scraped
@@ -56,20 +56,20 @@ Every sub-agent (both tiers) returns events in this exact shape. No exceptions.
 
 ```json
 {
-  "source_url":       "string — canonical URL of the individual event page",
-  "source_name":      "string — human-readable source name (e.g. 'Fairfax County Library')",
+  "source_url":       "string, canonical URL of the individual event page",
+  "source_name":      "string, human-readable source name (e.g. 'Fairfax County Library')",
   "title":            "string",
   "description":      "string",
-  "start_date":       "ISO 8601 — e.g. 2026-03-21T10:00:00-04:00",
+  "start_date":       "ISO 8601, e.g. 2026-03-21T10:00:00-04:00",
   "end_date":         "ISO 8601 or null",
-  "location_raw":     "string — EXACT location text as scraped, NEVER modified",
-  "location_name":    "string — venue name if identifiable, else null",
-  "city":             "string — Tier 1: populated by agent. Tier 2: null",
-  "county":           "string — Tier 1: populated by agent. Tier 2: null",
-  "cost":             "string — e.g. 'Free', '$5/person', 'Free with admission'",
+  "location_raw":     "string, EXACT location text as scraped, NEVER modified",
+  "location_name":    "string, venue name if identifiable, else null",
+  "city":             "string, Tier 1: populated by agent. Tier 2: null",
+  "county":           "string, Tier 1: populated by agent. Tier 2: null",
+  "cost":             "string, e.g. 'Free', '$5/person', 'Free with admission'",
   "registration_url": "string or null",
-  "age_range":        "string or null — e.g. 'Ages 2–6', 'All ages'",
-  "scraped_at":       "ISO 8601 — time this agent ran"
+  "age_range":        "string or null, e.g. 'Ages 2–6', 'All ages'",
+  "scraped_at":       "ISO 8601, time this agent ran"
 }
 ```
 
@@ -77,9 +77,9 @@ Every sub-agent (both tiers) returns events in this exact shape. No exceptions.
 
 ---
 
-## Tier 1 — Region-Specific Source Agents (Sonnet)
+## Tier 1, Region-Specific Source Agents (Sonnet)
 
-One agent per source. Each receives a specific URL or URL list, scrapes, normalizes, and returns events with `city` and `county` already populated — the source tells us the region.
+One agent per source. Each receives a specific URL or URL list, scrapes, normalizes, and returns events with `city` and `county` already populated, the source tells us the region.
 
 | Agent | Source | county | city (populated) |
 |-------|--------|--------|-----------------|
@@ -95,7 +95,7 @@ One agent per source. Each receives a specific URL or URL list, scrapes, normali
 
 ---
 
-## Tier 2 — Aggregate Source Agents (Sonnet)
+## Tier 2, Aggregate Source Agents (Sonnet)
 
 One agent per source. Each scrapes the full source without regional filtering and returns ALL events with `city = null`, `county = null`. The Team Leader classifies location after ingestion.
 
@@ -104,7 +104,7 @@ One agent per source. Each scrapes the full source without regional filtering an
 | `agent-dullesmoms` | dullesmoms.com | Covers all of NoVa + DC suburbs |
 | `agent-eventbrite` | Eventbrite (NoVA search) | Events from all counties mixed together |
 | `agent-meetup` | Meetup (NoVA search) | Events from all counties mixed together |
-| `agent-patch` | Patch.com (all NoVA editions) | Multi-edition — no per-county API |
+| `agent-patch` | Patch.com (all NoVA editions) | Multi-edition, no per-county API |
 | `agent-facebook-groups` | Facebook community groups (NoVa parent groups) | Cross-regional community posts |
 | `agent-nextdoor` | Nextdoor local posts (NoVa neighborhoods) | Neighborhood-level, no county structure |
 
@@ -146,7 +146,7 @@ After receiving events from aggregate agents, classify `city` and `county` using
 4. If none of the above resolve:
    Set county = "unclassified", city = "unclassified"
    Log to memory.md under "unclassified_events"
-   DO NOT discard — store in Supabase with unclassified flag
+   DO NOT discard, store in Supabase with unclassified flag
 ```
 
 ### 3. Deduplication
@@ -180,7 +180,7 @@ If an event has `source_urls[]` (merged duplicate), use the primary source URL a
 
 After all agents complete, append to `memory.md`:
 ```
-## Discover Events Run — [ISO timestamp]
+## Discover Events Run, [ISO timestamp]
 - Total events found: [N] (across all agents)
 - Tier 1 events: [N]
 - Tier 2 events: [N] (before classification)
@@ -217,8 +217,8 @@ events_written_to_db: 156                       # final count written
 When triggered:
 
 1. Team Leader initializes, builds master source list with `status = unassigned`
-2. Assigns all Tier 1 agents their source URLs — they run in parallel
-3. Assigns all Tier 2 agents their source URLs — they run in parallel with Tier 1
+2. Assigns all Tier 1 agents their source URLs, they run in parallel
+3. Assigns all Tier 2 agents their source URLs, they run in parallel with Tier 1
 4. Team Leader waits for all agents (does not proceed until all complete or time out after 10 min)
 5. Runs regional classification on all Tier 2 events
 6. Runs deduplication across all events
@@ -230,13 +230,13 @@ When triggered:
 **Failure handling:**
 - If a Tier 1 or Tier 2 agent times out (> 5 min): mark source as `failed`, continue
 - If Supabase write fails: retry up to 3 times with exponential backoff; if still failing, log and halt
-- Never silently discard events — every failure gets logged with the original event payload
+- Never silently discard events, every failure gets logged with the original event payload
 
 ---
 
 ## Implementation Notes (for future Session 14)
 
 - **Model selection:** Team Leader uses Opus 4 for classification judgment calls. Sub-agents use Sonnet for cost efficiency.
-- **Facebook + Nextdoor agents** will require the human-in-the-loop scraping approach discussed in `project_facebook_nextdoor.md` memory entry — these cannot be automated headlessly at launch. Include in design but mark as `manual_trigger_required` until that approach is built.
-- **Rate limiting:** Tier 2 aggregate sources (Eventbrite, Meetup) have API rate limits — sub-agents must include backoff logic.
-- **Existing scraper relationship:** This agent team design eventually replaces the current `events-scraper` Lambda for Tier 1/2 sources. The Tier 3 deal monitor and Pokémon scrapers are out of scope for this agent team — they remain as Lambda functions.
+- **Facebook + Nextdoor agents** will require the human-in-the-loop scraping approach discussed in `project_facebook_nextdoor.md` memory entry, these cannot be automated headlessly at launch. Include in design but mark as `manual_trigger_required` until that approach is built.
+- **Rate limiting:** Tier 2 aggregate sources (Eventbrite, Meetup) have API rate limits, sub-agents must include backoff logic.
+- **Existing scraper relationship:** This agent team design eventually replaces the current `events-scraper` Lambda for Tier 1/2 sources. The Tier 3 deal monitor and Pokémon scrapers are out of scope for this agent team, they remain as Lambda functions.

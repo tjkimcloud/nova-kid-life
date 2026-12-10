@@ -1,5 +1,5 @@
 """
-Image processing pipeline — resize, convert to WebP, generate LQIP + blurhash.
+Image processing pipeline, resize, convert to WebP, generate LQIP + blurhash.
 
 Outputs a ProcessedImages bundle with all size variants ready for upload.
 
@@ -62,13 +62,13 @@ class ProcessedImages:
     social: bytes = field(default=b"")
     og:     bytes = field(default=b"")
 
-    # LQIP — tiny placeholder encoded as a base64 WebP data URL
+    # LQIP, tiny placeholder encoded as a base64 WebP data URL
     lqip_data_url: str = field(default="")
 
-    # Blurhash — compact visual hash for CSS blur-up (stored in DB)
+    # Blurhash, compact visual hash for CSS blur-up (stored in DB)
     blurhash: str = field(default="")
 
-    # Dimensions (always fixed per variant — stored in DB to prevent CLS)
+    # Dimensions (always fixed per variant, stored in DB to prevent CLS)
     image_width:  int = 1200
     image_height: int = 675
 
@@ -85,11 +85,11 @@ def _smart_crop(img: Image.Image, target_w: int, target_h: int) -> Image.Image:
     src_ratio    = src_w  / src_h
 
     if src_ratio > target_ratio:
-        # Source is wider — scale by height, then crop width
+        # Source is wider, scale by height, then crop width
         new_h = target_h
         new_w = int(src_w * (target_h / src_h))
     else:
-        # Source is taller — scale by width, then crop height
+        # Source is taller, scale by width, then crop height
         new_w = target_w
         new_h = int(src_h * (target_w / src_w))
 

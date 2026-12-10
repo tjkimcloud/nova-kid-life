@@ -1,9 +1,9 @@
-# NovaKidLife — Design System
+# NovaKidLife, Design System
 > **For Claude Code:** This file is the single source of truth for all visual design decisions on novakidlife.com. Apply these tokens, patterns, and rules to every component, page, and layout you build. Do not deviate without explicit instruction.
 
 ---
 
-## 1. Palette — "Creamsicle Modern"
+## 1. Palette, "Creamsicle Modern"
 
 | Token | Hex | Usage |
 |---|---|---|
@@ -27,11 +27,11 @@
 | `--purple` | `#6D28D9` | Age/special tags |
 | `--purple-pale` | `#EDE9FE` | Purple tag background |
 
-**Rule:** Every section must have an explicit `background-color` set to a CSS variable — never rely on inheritance. This prevents dark mode bleed on iOS/Android.
+**Rule:** Every section must have an explicit `background-color` set to a CSS variable, never rely on inheritance. This prevents dark mode bleed on iOS/Android.
 
 ---
 
-## 2. Dark Mode — DISABLED
+## 2. Dark Mode, DISABLED
 
 NovaKidLife is a light-only product. Apply the following to every page:
 
@@ -47,7 +47,7 @@ body {
 * { color-scheme: light only; }
 ```
 
-And always add explicit `background-color` to `.hero`, `.section`, `.footer`, `.nav`, `.search-wrap` — never leave them transparent.
+And always add explicit `background-color` to `.hero`, `.section`, `.footer`, `.nav`, `.search-wrap`, never leave them transparent.
 
 ---
 
@@ -55,7 +55,7 @@ And always add explicit `background-color` to `.hero`, `.section`, `.footer`, `.
 
 ### Font Stack
 ```css
-/* Google Fonts import — always include this */
+/* Google Fonts import, always include this */
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap');
 ```
 
@@ -165,7 +165,7 @@ And always add explicit `background-color` to `.hero`, `.section`, `.footer`, `.
   padding: 0 20px; /* 0 32px desktop */
 }
 ```
-- Logo: `Nova` (dark) + `Kid` (orange) + `Life` (dark) — always split this way
+- Logo: `Nova` (dark) + `Kid` (orange) + `Life` (dark), always split this way
 - Mobile: show logo + orange pill CTA only. Hide nav links.
 - Desktop (768px+): show nav links + pill CTA
 
@@ -190,8 +190,8 @@ And always add explicit `background-color` to `.hero`, `.section`, `.footer`, `.
 - Input: `var(--bg)` background, `var(--border)` border, focus → orange border
 
 ### Category Pills (horizontal scroll)
-- `overflow-x: auto`, `scrollbar-width: none` — no scrollbar visible
-- `flex-shrink: 0` on each pill — never wrap
+- `overflow-x: auto`, `scrollbar-width: none`, no scrollbar visible
+- `flex-shrink: 0` on each pill, never wrap
 - Active: orange fill. Hover: orange pale bg + orange border.
 
 ### Age Browse Grid
@@ -204,7 +204,7 @@ And always add explicit `background-color` to `.hero`, `.section`, `.footer`, `.
 - City items: white cards, orange-pale icon square, hover → orange border
 
 ### Newsletter
-- Background: `var(--orange-pale)` — NOT dark/black
+- Background: `var(--orange-pale)`, NOT dark/black
 - Centered layout on mobile
 - Pill-style email form: white background container, orange submit button fused to right
 - Below form: fine print + benefit chips row
@@ -237,27 +237,27 @@ mobile:  1 column
 ## 8. Mobile-First Rules
 
 1. **Always design mobile layout first.** Add `@media(min-width: Npx)` breakpoints for desktop upgrades.
-2. **Nav links hidden on mobile** — only logo + pill CTA visible.
-3. **Horizontal scroll** for category pills and city tabs — never wrap or truncate.
-4. **Full-width buttons** on mobile search bar — `width: 100%`, auto width on 640px+.
+2. **Nav links hidden on mobile**, only logo + pill CTA visible.
+3. **Horizontal scroll** for category pills and city tabs, never wrap or truncate.
+4. **Full-width buttons** on mobile search bar, `width: 100%`, auto width on 640px+.
 5. **Touch targets** minimum 44px height on all interactive elements.
-6. **No hover-only interactions** — all states must work without hover.
+6. **No hover-only interactions**, all states must work without hover.
 7. **Sticky nav** with `backdrop-filter: blur(14px)` for depth on scroll.
 
 ---
 
 ## 9. Animations
 
-Keep animations subtle and purposeful — not decorative noise.
+Keep animations subtle and purposeful, not decorative noise.
 
 ```css
-/* Fade up on load — use on major sections */
+/* Fade up on load, use on major sections */
 @keyframes fadeUp {
   from { opacity: 0; transform: translateY(16px); }
   to   { opacity: 1; transform: translateY(0); }
 }
 
-/* Blinking dot — hero eyebrow only */
+/* Blinking dot, hero eyebrow only */
 @keyframes blink {
   0%, 100% { opacity: 1; } 50% { opacity: 0.3; }
 }
@@ -305,13 +305,13 @@ The hero always follows this structure:
 
 ## 11. What NOT to Do
 
-- ❌ Never use dark backgrounds (`#1C1714`, `#111`, black) on any page section — only inside the newsletter card
+- ❌ Never use dark backgrounds (`#1C1714`, `#111`, black) on any page section, only inside the newsletter card
 - ❌ Never use Inter, Roboto, Arial, or system-ui fonts
-- ❌ Never use amber or sage green — those are the old palette, fully retired
-- ❌ Never rely on CSS inheritance for background colors — always set explicitly
-- ❌ Never let dark mode override styles — `color-scheme: light only` must be on both `html` and `*`
+- ❌ Never use amber or sage green, those are the old palette, fully retired
+- ❌ Never rely on CSS inheritance for background colors, always set explicitly
+- ❌ Never let dark mode override styles, `color-scheme: light only` must be on both `html` and `*`
 - ❌ Never use purple gradients, generic card shadows, or bootstrap-style layouts
-- ❌ Never wrap category pills or city tabs — always horizontal scroll
+- ❌ Never wrap category pills or city tabs, always horizontal scroll
 
 ---
 

@@ -1,4 +1,4 @@
-# NovaKidLife — Master System Map
+# NovaKidLife, Master System Map
 
 > One-stop reference for the entire platform. Read this first in any new session.
 > Last updated: 2026-03-23 | Sessions complete: 1–18 | Site LIVE at novakidlife.com
@@ -60,33 +60,33 @@
   (WebP uploads)
 
 Social Poster Lambda: code in services/social-poster/, NOT deployed
-(pending Ayrshare API integration — Buffer removed public API access)
+(pending Ayrshare API integration, Buffer removed public API access)
 ```
 
 ---
 
 ## Component Inventory
 
-### Frontend — `apps/web/`
+### Frontend, `apps/web/`
 
 | File / Directory | Purpose | Status |
 |-----------------|---------|--------|
 | `src/app/layout.tsx` | Root layout, fonts, global SEO metadata, title template | ✅ |
-| `src/app/page.tsx` | Homepage V2 — async server component, live API data, blog section | ✅ |
+| `src/app/page.tsx` | Homepage V2, async server component, live API data, blog section | ✅ |
 | `src/app/globals.css` | CSS custom properties (color tokens) | ✅ |
 | `src/app/error.tsx` | App Router error boundary (`'use client'`) | ✅ |
-| `src/app/global-error.tsx` | Global error boundary — wraps root layout | ✅ |
-| `src/app/not-found.tsx` | 404 page — required for static export | ✅ |
-| `src/app/sitemap.ts` | Dynamic sitemap.xml — fetches all slugs from /sitemap API | ✅ |
-| `src/app/robots.ts` | robots.txt — allows all crawlers + explicit AI bot list | ✅ |
+| `src/app/global-error.tsx` | Global error boundary, wraps root layout | ✅ |
+| `src/app/not-found.tsx` | 404 page, required for static export | ✅ |
+| `src/app/sitemap.ts` | Dynamic sitemap.xml, fetches all slugs from /sitemap API | ✅ |
+| `src/app/robots.ts` | robots.txt, allows all crawlers + explicit AI bot list | ✅ |
 | `src/app/about/page.tsx` | E-E-A-T about page (mission, 59+ sources, coverage area) | ✅ |
 | `src/app/privacy-policy/page.tsx` | Privacy policy (noindex) | ✅ |
-| `src/app/pokemon/page.tsx` | Pokémon TCG hub — event types, 5 LGS cards, retailer guide | ✅ |
-| `src/app/events/page.tsx` | Events listing — server component, metadata, Suspense wrapper | ✅ |
+| `src/app/pokemon/page.tsx` | Pokémon TCG hub, event types, 5 LGS cards, retailer guide | ✅ |
+| `src/app/events/page.tsx` | Events listing, server component, metadata, Suspense wrapper | ✅ |
 | `src/app/events/EventsClient.tsx` | URL-synced filters, semantic search, pagination | ✅ |
-| `src/app/events/[slug]/page.tsx` | Event detail — generateStaticParams + full SEO layout | ✅ |
-| `src/app/blog/page.tsx` | Blog listing — PostCard grid, Suspense skeleton | ✅ |
-| `src/app/blog/[slug]/page.tsx` | Blog detail — Article JSON-LD, Markdown renderer, EventCard grid | ✅ |
+| `src/app/events/[slug]/page.tsx` | Event detail, generateStaticParams + full SEO layout | ✅ |
+| `src/app/blog/page.tsx` | Blog listing, PostCard grid, Suspense skeleton | ✅ |
+| `src/app/blog/[slug]/page.tsx` | Blog detail, Article JSON-LD, Markdown renderer, EventCard grid | ✅ |
 | `src/components/BlurImage.tsx` | LQIP blur-up image, explicit dimensions (CLS prevention) | ✅ |
 | `src/components/EventCard.tsx` | Event card with date, cost badge, tags | ✅ |
 | `src/components/EventCardSkeleton.tsx` | Pulse skeleton placeholder | ✅ |
@@ -99,14 +99,14 @@ Social Poster Lambda: code in services/social-poster/, NOT deployed
 | `src/components/EventJsonLd.tsx` | Event + BreadcrumbList + FAQPage JSON-LD scripts | ✅ |
 | `src/components/RelatedEvents.tsx` | 3 related events by section + tags (client fetch) | ✅ |
 | `src/components/ShareButtons.tsx` | Copy link, Twitter/X, Facebook share | ✅ |
-| `src/components/Header.tsx` | Sticky top nav — logo, Events + Pokémon TCG links, CTA | ✅ |
-| `src/components/Footer.tsx` | Dark sage — brand, social icons, coverage area, site links | ✅ |
-| `src/components/HeroSearch.tsx` | `'use client'` — Airbnb-style search + live day-count calendar strip | ✅ |
-| `src/components/WeekendEventsSection.tsx` | `'use client'` — Sat/Sun tab toggle, save buttons, Editor's Pick | ✅ |
-| `src/components/FreeEventsSection.tsx` | Free events spotlight — SEO H2 for free NoVa events | ✅ |
+| `src/components/Header.tsx` | Sticky top nav, logo, Events + Pokémon TCG links, CTA | ✅ |
+| `src/components/Footer.tsx` | Dark sage, brand, social icons, coverage area, site links | ✅ |
+| `src/components/HeroSearch.tsx` | `'use client'`, Airbnb-style search + live day-count calendar strip | ✅ |
+| `src/components/WeekendEventsSection.tsx` | `'use client'`, Sat/Sun tab toggle, save buttons, Editor's Pick | ✅ |
+| `src/components/FreeEventsSection.tsx` | Free events spotlight, SEO H2 for free NoVa events | ✅ |
 | `src/components/CityStripsSection.tsx` | 4 city strips (Reston/Fairfax/Arlington/Leesburg) | ✅ |
-| `src/components/NewsletterForm.tsx` | `'use client'` — POSTs to API /newsletter/subscribe | ✅ |
-| `src/lib/api.ts` | Typed API client — all endpoints | ✅ |
+| `src/components/NewsletterForm.tsx` | `'use client'`, POSTs to API /newsletter/subscribe | ✅ |
+| `src/lib/api.ts` | Typed API client, all endpoints | ✅ |
 | `src/types/events.ts` | TypeScript interfaces: Event, Category, Location, etc. | ✅ |
 | `src/types/supabase.ts` | Generated Supabase types | ✅ |
 | `public/llms.txt` | LLM crawler file for GEO (ChatGPT, Perplexity, Claude, etc.) | ✅ |
@@ -115,7 +115,7 @@ Social Poster Lambda: code in services/social-poster/, NOT deployed
 
 ---
 
-### API — `services/api/`
+### API, `services/api/`
 
 | File | Purpose | Status |
 |------|---------|--------|
@@ -154,11 +154,11 @@ GET  /admin/health/detailed         [X-Api-Key required]
 
 ---
 
-### Events Scraper — `services/events-scraper/`
+### Events Scraper, `services/events-scraper/`
 
 | Component | Purpose | Status |
 |-----------|---------|--------|
-| `handler.py` | Lambda entry — runs all tiers, reports stats | ✅ |
+| `handler.py` | Lambda entry, runs all tiers, reports stats | ✅ |
 | `scrapers/base.py` | BaseScraper: httpx retry, JSON-LD extraction, HTML cleaning | ✅ |
 | `scrapers/models.py` | RawEvent dataclass, EventType + DealCategory enums | ✅ |
 | `scrapers/publisher.py` | SQS batch publisher (10/batch) | ✅ |
@@ -167,20 +167,20 @@ GET  /admin/health/detailed         [X-Api-Key required]
 | `scrapers/tier3/` | KrazyCouponLady, Hip2Save, Google News RSS deals | ✅ |
 | `scrapers/pokemon/events_scraper.py` | Play! Pokémon + 5 NoVa LGS | ✅ |
 | `scrapers/pokemon/drops_scraper.py` | Release calendar + 15-store retailer matrix | ✅ |
-| `config/sources.json` | All 111 sources — add Tier 2 here, zero code | ✅ |
+| `config/sources.json` | All 111 sources, add Tier 2 here, zero code | ✅ |
 
 **Source breakdown:**
 ```
 Tier 1 (5):  Fairfax Library, Loudoun Library, Arlington Library, Eventbrite, Meetup API
 Tier 2 (98): Patch cities, local news, gov/parks, venues, blogs, museum sites, etc.
-             (birthday_freebies disabled — scraper not implemented)
+             (birthday_freebies disabled, scraper not implemented)
 Tier 3 (5):  KrazyCouponLady, Hip2Save, Google News RSS × 3
 Pokémon (3): Play! Pokémon locator, 5 LGS websites, Google News RSS
 ```
 
 ---
 
-### Image Generation — `services/image-gen/`
+### Image Generation, `services/image-gen/`
 
 | File | Purpose | Status |
 |------|---------|--------|
@@ -191,7 +191,7 @@ Pokémon (3): Play! Pokémon locator, 5 LGS websites, Google News RSS
 | `processor.py` | All WebP variants + LQIP base64 + blurhash | ✅ |
 | `alt_text.py` | gpt-4o-mini → ≤125 char SEO alt text | ✅ |
 | `uploader.py` | S3 upload, 1-year cache headers, skip-if-exists | ✅ |
-| `handler.py` | SQS orchestrator — full pipeline + Supabase PATCH | ✅ |
+| `handler.py` | SQS orchestrator, full pipeline + Supabase PATCH | ✅ |
 
 **Output variants per event:**
 ```
@@ -206,7 +206,7 @@ social.webp   1080×1080   Social post (always AI illustration)
 
 ---
 
-### Content Generator — `services/content-generator/` ✅ Session 8b
+### Content Generator, `services/content-generator/` ✅ Session 8b
 
 | Component | Purpose | Status |
 |-----------|---------|--------|
@@ -221,12 +221,12 @@ Seasonal detection built-in: Easter, cherry blossom (April 1–20), spring break
 
 ---
 
-### Social Poster — `services/social-poster/` ⚠️ Code preserved, NOT deployed
+### Social Poster, `services/social-poster/` ⚠️ Code preserved, NOT deployed
 
 | Component | Purpose |
 |-----------|---------|
 | `handler.py` | EventBridge-triggered Lambda entry point |
-| `buffer_client.py` | Buffer API wrapper (Platform enum — **NOT USED**, Buffer removed public API) |
+| `buffer_client.py` | Buffer API wrapper (Platform enum, **NOT USED**, Buffer removed public API) |
 | `copy_builder.py` | Platform-specific copy builder (Twitter/Instagram/Facebook) |
 | `scheduler.py` | Optimal posting slot calculator (Eastern timezone) |
 | `tests/` | pytest: test_copy_builder.py, test_scheduler.py |
@@ -235,7 +235,7 @@ Seasonal detection built-in: Easter, cherry blossom (April 1–20), spring break
 
 ---
 
-### Database — `supabase/`
+### Database, `supabase/`
 
 **All 13 migrations (all applied ✅ to cloud Supabase `ovdnkgpdgkceulkpwedj`):**
 ```
@@ -254,7 +254,7 @@ Seasonal detection built-in: Easter, cherry blossom (April 1–20), spring break
 20260318000001  blog_posts table (slug unique, post_type, trigger_type, content Markdown, event_ids uuid[], RLS)
 ```
 
-**Critical DB note — column name mapping:**
+**Critical DB note, column name mapping:**
 ```
 DB column          → API response / TypeScript type
 venue_name         → location_name
@@ -266,7 +266,7 @@ Handled by `event_to_response()` in `services/api/models.py`.
 
 ---
 
-### Infrastructure — `infra/terraform/` ✅ Session 9
+### Infrastructure, `infra/terraform/` ✅ Session 9
 
 | File | Purpose | Status |
 |------|---------|--------|
@@ -274,7 +274,7 @@ Handled by `event_to_response()` in `services/api/models.py`.
 | `variables.tf` | All input variables (region, domains, cert ARNs, Lambda sizing, alarm config) | ✅ |
 | `s3.tf` | novakidlife-web + novakidlife-media + novakidlife-tfstate + DynamoDB lock table | ✅ |
 | `cloudfront.tf` | 2 distributions (web + media CDN), OAC, cache policies, CloudFront Function (URL rewrite) | ✅ |
-| `lambda.tf` | 4 Lambda functions + IAM roles (api, events-scraper, image-gen, content-generator — social-poster removed) | ✅ |
+| `lambda.tf` | 4 Lambda functions + IAM roles (api, events-scraper, image-gen, content-generator, social-poster removed) | ✅ |
 | `api_gateway.tf` | Regional REST API, /{proxy+} catch-all, CORS OPTIONS, prod stage, custom domain | ✅ |
 | `sqs.tf` | 4 queues (events-queue + events-dlq + social-queue + social-dlq), queue policies | ✅ |
 | `eventbridge.tf` | Daily scraper cron(0 11 * * ? *) + content-gen Thu/Mon rules → Lambdas | ✅ |
@@ -293,7 +293,7 @@ aws dynamodb create-table --table-name novakidlife-tflock \
   --billing-mode PAY_PER_REQUEST --region us-east-1
 ```
 
-**ACM certs (required for custom domains — create in us-east-1):**
+**ACM certs (required for custom domains, create in us-east-1):**
 ```bash
 aws acm request-certificate --domain-name novakidlife.com \
   --subject-alternative-names "*.novakidlife.com" \
@@ -303,14 +303,14 @@ Then pass ARN as `web_acm_certificate_arn` and `api_acm_certificate_arn` variabl
 
 ---
 
-### CI/CD — `.github/workflows/` ⬜ Session 10
+### CI/CD, `.github/workflows/` ⬜ Session 10
 
 | Workflow | Trigger | Action |
 |---------|---------|--------|
 | `test.yml` | PR to main | pytest + TypeScript type-check |
 | `deploy-frontend.yml` | Push to main | npm build → S3 sync → CloudFront invalidation |
 | `deploy-api.yml` | Push to main | pip install → zip → Lambda update × 5 |
-| `lighthouse.yml` | PR to main | Lighthouse CI — enforce 90+ scores |
+| `lighthouse.yml` | PR to main | Lighthouse CI, enforce 90+ scores |
 | `terraform.yml` | Push to main | fmt + validate + plan (no auto-apply) |
 
 ---
@@ -334,7 +334,7 @@ Then pass ARN as `web_acm_certificate_arn` and `api_acm_certificate_arn` variabl
       │
       │
       ▼
-[Supabase events table]  — enriched with images
+[Supabase events table] , enriched with images
       │
       │   [Content Generator Lambda]  Thu 8pm + Mon 6am EST
       │         queries recent events → GPT-4o-mini blog post
@@ -346,7 +346,7 @@ Then pass ARN as `web_acm_certificate_arn` and `api_acm_certificate_arn` variabl
       ▼
 [S3 + CloudFront]   HTML served globally
 
-[Social Poster Lambda]   NOT deployed — pending Ayrshare integration
+[Social Poster Lambda]   NOT deployed, pending Ayrshare integration
 ```
 
 ### Search Flow
@@ -383,7 +383,7 @@ NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:54321     ← local dev only
 NEXT_PUBLIC_SUPABASE_ANON_KEY=sb_publishable_...
 ```
 
-**`services/*/.env`** (local dev — SSM in production)
+**`services/*/.env`** (local dev, SSM in production)
 ```
 SUPABASE_URL=http://127.0.0.1:54321
 SUPABASE_SERVICE_KEY=sb_secret_...

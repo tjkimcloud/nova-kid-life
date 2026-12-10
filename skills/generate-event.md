@@ -89,6 +89,6 @@ def validate_generated_event(raw: dict) -> EventContent:
 ```
 
 ## Error Handling
-- Catch `json.JSONDecodeError` — retry once with explicit JSON reminder
-- Catch `openai.RateLimitError` — exponential backoff
+- Catch `json.JSONDecodeError`, retry once with explicit JSON reminder
+- Catch `openai.RateLimitError`, exponential backoff
 - Log failures to CloudWatch and continue batch (don't fail entire run)

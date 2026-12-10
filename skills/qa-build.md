@@ -2,7 +2,7 @@
 
 **Purpose:** Pre-build checklist for NovaKidLife. Run through this before every `npm run build`.
 
-> For Next.js 15 gotchas, TypeScript patterns, and environment variable rules — see `next-15-patterns.md`.
+> For Next.js 15 gotchas, TypeScript patterns, and environment variable rules, see `next-15-patterns.md`.
 
 ---
 
@@ -10,7 +10,7 @@
 
 ```powershell
 cd apps/web
-npm run type-check   # TypeScript only — fast, fix errors here first
+npm run type-check   # TypeScript only, fast, fix errors here first
 npm run build        # Full static export
 ```
 
@@ -25,8 +25,8 @@ Fix type errors before running build. They're the same errors, type-check is jus
 Before every `git commit` that touches `apps/web/`:
 
 ### Required
-- [ ] `npm run type-check` — zero errors
-- [ ] `npm run build` — "Export successful", check output in `apps/web/out/`
+- [ ] `npm run type-check`, zero errors
+- [ ] `npm run build`, "Export successful", check output in `apps/web/out/`
 - [ ] Every new `[param]` dynamic route has `generateStaticParams` + `dynamicParams = false`
 - [ ] Every new `robots.ts` / `sitemap.ts` has `export const dynamic = 'force-static'`
 - [ ] No `notFound()` inside catch blocks
@@ -62,7 +62,7 @@ ls apps/web/out/about/     # should have index.html
 
 Spot-check that key pages exist and aren't empty:
 ```powershell
-(Get-Content apps/web/out/index.html).Length         # homepage — should be >10000 chars
+(Get-Content apps/web/out/index.html).Length         # homepage, should be >10000 chars
 (Get-Content apps/web/out/events/index.html).Length  # events listing
 (Get-Content apps/web/out/about/index.html).Length   # about page
 ```
@@ -85,4 +85,4 @@ Export encountered an error on /_error: /404, exiting the build.
 ⚠ Specified "headers" will not automatically work with "output: export"
 ```
 
-Harmless and expected if `async headers()` is in `next.config.js`. Remove it — CloudFront handles headers.
+Harmless and expected if `async headers()` is in `next.config.js`. Remove it, CloudFront handles headers.

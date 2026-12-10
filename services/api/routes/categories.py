@@ -1,5 +1,5 @@
 """
-GET /categories — all categories with event counts
+GET /categories, all categories with event counts
 """
 from __future__ import annotations
 

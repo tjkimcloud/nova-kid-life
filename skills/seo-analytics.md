@@ -1,6 +1,6 @@
 ---
 name: seo-analytics
-description: Analytics and measurement setup for NovaKidLife — Google Search Console tracking items, GA4 key events with parameters, KPI table with month 3 and month 6 targets, and SEO health monitoring for CloudWatch. Activates during infra and monitoring sessions.
+description: Analytics and measurement setup for NovaKidLife, Google Search Console tracking items, GA4 key events with parameters, KPI table with month 3 and month 6 targets, and SEO health monitoring for CloudWatch. Activates during infra and monitoring sessions.
 triggers:
   - analytics
   - Google Search Console
@@ -22,11 +22,11 @@ triggers:
 
 Set up at launch. Track weekly:
 
-- **Index coverage** — are event pages being indexed?
-- **Search queries** — what are people actually searching to find us?
-- **Click-through rates by page** — which titles/descriptions underperform? (Fix in `seo-technical.md`)
-- **Core Web Vitals report** — field data from real users (targets in `seo-technical.md` section 8)
-- **Rich results** — are Event schema rich results appearing? (Schema in `seo-schema.md`)
+- **Index coverage**, are event pages being indexed?
+- **Search queries**, what are people actually searching to find us?
+- **Click-through rates by page**, which titles/descriptions underperform? (Fix in `seo-technical.md`)
+- **Core Web Vitals report**, field data from real users (targets in `seo-technical.md` section 8)
+- **Rich results**, are Event schema rich results appearing? (Schema in `seo-schema.md`)
 
 Submit sitemap at launch:
 - Google Search Console → Sitemaps → Submit `https://novakidlife.com/sitemap.xml`
@@ -62,7 +62,7 @@ Track from day 1 with these event names and parameters:
 
 ---
 
-## 4. SEO Health Monitoring — CloudWatch Alarms
+## 4. SEO Health Monitoring, CloudWatch Alarms
 
 Add these to the monitoring stack (Session 12 infra):
 

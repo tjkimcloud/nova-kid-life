@@ -1,5 +1,5 @@
 """
-NovaKidLife Social Poster — Lambda handler.
+NovaKidLife Social Poster, Lambda handler.
 
 Triggered by EventBridge on a schedule (9am, 12pm, 5pm ET weekdays;
 10am, 2pm ET weekends). Queries Supabase for published events that
@@ -153,7 +153,7 @@ def _process_platform(
 
 
 def lambda_handler(event: dict, context) -> dict:
-    """Lambda entry point — called by EventBridge schedule.
+    """Lambda entry point, called by EventBridge schedule.
 
     Also handles manual invocation with optional payload:
     { "platforms": ["twitter"], "dry_run": true }

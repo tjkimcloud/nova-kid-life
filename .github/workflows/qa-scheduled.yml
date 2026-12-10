@@ -2,7 +2,7 @@ name: Daily QA Orchestrator
 
 on:
   schedule:
-    # 9:00 AM EST (14:00 UTC) — after scraper (6am) and rebuild (7:30am)
+    # 9:00 AM EST (14:00 UTC), after scraper (6am) and rebuild (7:30am)
     - cron: '0 14 * * *'
   workflow_dispatch:
     inputs:
@@ -11,7 +11,7 @@ on:
         required: false
         default: 'full'
 
-# Only one QA run at a time — new run waits instead of canceling previous
+# Only one QA run at a time, new run waits instead of canceling previous
 concurrency:
   group: qa-orchestrator
   cancel-in-progress: false
@@ -73,7 +73,7 @@ jobs:
         run: |
           FAILURES=$(grep -c "^  ❌" qa-output.txt 2>/dev/null) || FAILURES=0
           WARNINGS=$(grep -c "^  ⚠️" qa-output.txt 2>/dev/null) || WARNINGS=0
-          echo "## QA Orchestrator — $(date -u '+%Y-%m-%d %H:%M UTC')" >> "$GITHUB_STEP_SUMMARY"
+          echo "## QA Orchestrator, $(date -u '+%Y-%m-%d %H:%M UTC')" >> "$GITHUB_STEP_SUMMARY"
           echo "" >> "$GITHUB_STEP_SUMMARY"
           echo "| | Count |" >> "$GITHUB_STEP_SUMMARY"
           echo "|---|---|" >> "$GITHUB_STEP_SUMMARY"

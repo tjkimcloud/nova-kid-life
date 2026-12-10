@@ -1,5 +1,5 @@
 """
-Tests for the Lambda router — path matching, CORS, error handling.
+Tests for the Lambda router, path matching, CORS, error handling.
 No DB or external calls required.
 """
 import sys

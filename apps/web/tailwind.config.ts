@@ -19,7 +19,7 @@ const config: Config = {
           200: '#FFC09A',
           300: '#FF9E6E',
           400: '#FF8C55',  // orange-soft
-          500: '#E85D1A',  // orange — main brand CTA
+          500: '#E85D1A',  // orange, main brand CTA
           600: '#D44E10',
           700: '#B8410D',
           800: '#92400E',

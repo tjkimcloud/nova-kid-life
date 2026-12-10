@@ -178,7 +178,7 @@ SOCIAL_PROMPTS: dict[str, str] = {
     ),
     "deal_restaurant": (
         f"{_ILLUSTRATION_BASE}. "
-        "Bold illustrated food deal graphic — stylized burger or meal icon "
+        "Bold illustrated food deal graphic, stylized burger or meal icon "
         "with celebratory stars and confetti in amber and sage green, "
         "punchy energetic composition, no text. "
         f"{_NEGATIVE}"
@@ -249,7 +249,7 @@ POKEMON_PROMPTS: dict[str, str] = {
         f"{_ILLUSTRATION_BASE}. "
         "Bold flat illustration of a Pokémon TCG booster pack exploding open with cards, "
         "stars and sparkles in amber and sage green, energetic composition, "
-        "no specific Pokémon characters — abstract colorful card art, hype aesthetic. "
+        "no specific Pokémon characters, abstract colorful card art, hype aesthetic. "
         f"{_NEGATIVE}"
     ),
     "league_social": (

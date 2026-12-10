@@ -36,7 +36,7 @@ export function HeroVideo({ src, poster }: HeroVideoProps) {
 
   return (
     <>
-      {/* Desktop video — hidden on mobile */}
+      {/* Desktop video, hidden on mobile */}
       <video
         ref={videoRef}
         className="hidden md:block absolute inset-0 w-full h-full object-cover"
@@ -49,7 +49,7 @@ export function HeroVideo({ src, poster }: HeroVideoProps) {
         aria-hidden="true"
       />
 
-      {/* Mobile static image — shown only under 768px */}
+      {/* Mobile static image, shown only under 768px */}
       <div
         className="md:hidden absolute inset-0"
         style={{

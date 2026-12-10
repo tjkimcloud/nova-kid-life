@@ -12,9 +12,9 @@ triggers:
 
 # Skill: SEO Content Writer
 
-**Activation:** Apply when drafting or editing any long-form content — blog posts, location guides, seasonal roundups, "Best of" lists.
+**Activation:** Apply when drafting or editing any long-form content, blog posts, location guides, seasonal roundups, "Best of" lists.
 
-**Reference file:** `skills/content-structure-templates.md` — templates for event roundups, neighborhood guides, seasonal content, and "Best of" lists.
+**Reference file:** `skills/content-structure-templates.md`, templates for event roundups, neighborhood guides, seasonal content, and "Best of" lists.
 
 ---
 
@@ -24,7 +24,7 @@ Every piece of long-form content must lead with a **Quick Answer block** in the 
 - A numbered or bulleted list of top entries with one-line descriptions
 - No images, no links, no JavaScript-dependent content in this block
 - Clear heading: `## Quick Answer: Top [N] [Category] in Northern Virginia`
-- Purpose: AI systems (Perplexity, ChatGPT, Google AI Overviews) extract this block directly — it's the GEO citation target
+- Purpose: AI systems (Perplexity, ChatGPT, Google AI Overviews) extract this block directly, it's the GEO citation target
 
 ---
 
@@ -32,7 +32,7 @@ Every piece of long-form content must lead with a **Quick Answer block** in the 
 
 - **H2** = each major section or each item in a list (Google and LLMs use H2s as entity anchors)
 - **H3** = sub-items, sub-categories, or FAQ questions within an H2 section
-- **Never skip levels** — no H4 without an H3 above it
+- **Never skip levels**, no H4 without an H3 above it
 - **FAQ section** = H2 for the section heading, H3 for each question
 - Cross-reference `seo-technical.md` section 3 for per-page-type heading hierarchy
 
@@ -43,7 +43,7 @@ Every piece of long-form content must lead with a **Quick Answer block** in the 
 Follow the clusters and placement rules in `seo-content-strategy.md`:
 - Primary keyword in first 100 words (naturally, not forced)
 - Secondary keywords in H2s and body copy
-- Geographic modifiers on every page — city names, county names, "Northern Virginia", "NoVa"
+- Geographic modifiers on every page, city names, county names, "Northern Virginia", "NoVa"
 - Neighborhood landmarks as entity signals (Reston Town Center, One Loudoun, Tysons Corner, etc.)
 
 ---
@@ -52,17 +52,17 @@ Follow the clusters and placement rules in `seo-content-strategy.md`:
 
 - Primary keyword: 3–5 occurrences per 1,000 words (do not count in headings)
 - Never repeat the same phrase more than twice in a paragraph
-- Read the paragraph aloud — if it sounds unnatural, remove the extra keyword
+- Read the paragraph aloud, if it sounds unnatural, remove the extra keyword
 
 ---
 
-## FAQ Section — Required on All Long-Form Content
+## FAQ Section, Required on All Long-Form Content
 
 - Minimum 4 questions, maximum 8
 - Phrase as conversational parent queries: "What are the best free things to do with kids in Fairfax this weekend?"
-- Answers: 40–50 words each — concise enough to be read aloud by voice assistants
+- Answers: 40–50 words each, concise enough to be read aloud by voice assistants
 - These double as FAQPage JSON-LD schema (cross-reference `seo-schema.md` section 1)
-- They are also GEO boosts — AI systems extract FAQ pairs directly from structured content
+- They are also GEO boosts, AI systems extract FAQ pairs directly from structured content
 
 ---
 
@@ -72,14 +72,14 @@ Follow the clusters and placement rules in `seo-content-strategy.md`:
 - Avoid: "We cover hundreds of events"
 - Use: "59+ scrape sources" not "many sources"
 - Add citations to authoritative external sources (Fairfax County Parks, VisitLoudoun, local news)
-- LLMs cite sources that cite other trusted sources — external links to .gov and established local media carry weight
+- LLMs cite sources that cite other trusted sources, external links to .gov and established local media carry weight
 
 ---
 
 ## Content Freshness Signals
 
-- Add "Last Updated: [Month Year] — based on events tracked [date range]" to evergreen content
-- This is a GEO signal — LLMs deprioritize stale content
+- Add "Last Updated: [Month Year], based on events tracked [date range]" to evergreen content
+- This is a GEO signal, LLMs deprioritize stale content
 - Update seasonal content at the same URL each year (do NOT create new URLs per year)
 
 ---
@@ -113,5 +113,5 @@ Follow the clusters and placement rules in `seo-content-strategy.md`:
 - [ ] "Last Updated" date visible on page
 - [ ] 3–5 internal links to event pages
 - [ ] 2–3 external links to authoritative sources
-- [ ] No vague claims — specific stats and source attribution
+- [ ] No vague claims, specific stats and source attribution
 - [ ] Article + FAQPage + ItemList (if list) schema included

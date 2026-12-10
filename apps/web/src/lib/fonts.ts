@@ -1,7 +1,7 @@
 import { Plus_Jakarta_Sans, DM_Sans } from 'next/font/google'
 
 /**
- * Plus Jakarta Sans — display / headings
+ * Plus Jakarta Sans, display / headings
  * Weights: 400–800 (all needed for responsive scale)
  * CSS var: --font-plus-jakarta
  */
@@ -14,7 +14,7 @@ export const plusJakarta = Plus_Jakarta_Sans({
 })
 
 /**
- * DM Sans — body / UI text
+ * DM Sans, body / UI text
  * Weights: 400, 500, 600
  * CSS var: --font-dm-sans
  */
@@ -26,5 +26,5 @@ export const dmSans = DM_Sans({
   preload:  true,
 })
 
-// Legacy alias — layout.tsx uses this name
+// Legacy alias, layout.tsx uses this name
 export const nunito = plusJakarta

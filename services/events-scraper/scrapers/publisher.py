@@ -1,5 +1,5 @@
 """
-Publisher — two paths for scraped events:
+Publisher, two paths for scraped events:
 
 1. publish_direct()  → upsert directly to Supabase (fast, no image).
    Events appear on the site immediately after the scraper runs.
@@ -28,7 +28,7 @@ logger = logging.getLogger(__name__)
 
 _sqs = None
 
-# Sites that aggregate events from other sources — their URLs are NOT
+# Sites that aggregate events from other sources, their URLs are NOT
 # the organizer's own website and should not be stored as registration_url.
 _AGGREGATOR_DOMAINS = {
     # Calendar aggregators
@@ -44,7 +44,7 @@ _AGGREGATOR_DOMAINS = {
     "novamomsblog.com", "fairfaxfamilyfun.com",
     # Tourism boards (they aggregate from venues)
     "visitfairfax.org", "visitloudoun.org", "visitalexandriava.com", "visitarlington.com",
-    # Deal / coupon aggregators — their article URLs are NOT the brand's deal page
+    # Deal / coupon aggregators, their article URLs are NOT the brand's deal page
     "hip2save.com", "krazycouponlady.com", "slickdeals.net",
     "dealnews.com", "fatwallet.com", "thekrazy couponlady.com",
     # News aggregators used by Google News RSS deals
@@ -130,7 +130,7 @@ def _make_slug(title: str, start_at) -> str:
 
 def publish_direct(events: list[RawEvent]) -> int:
     """
-    Upsert events directly to Supabase — events are visible on the site
+    Upsert events directly to Supabase, events are visible on the site
     immediately (no SQS, no image pipeline).  Image URLs are left empty;
     image-gen will fill them in later if SQS publishing is also active.
 
@@ -139,7 +139,7 @@ def publish_direct(events: list[RawEvent]) -> int:
     supabase_url = os.getenv("SUPABASE_URL", "")
     supabase_key = os.getenv("SUPABASE_SERVICE_KEY", "")
     if not supabase_url or not supabase_key:
-        logger.warning("Supabase credentials missing — skipping direct publish")
+        logger.warning("Supabase credentials missing, skipping direct publish")
         return 0
 
     headers_bytes = {
@@ -169,7 +169,7 @@ def publish_direct(events: list[RawEvent]) -> int:
 
     for event in events:
         try:
-            # Hard title filter — drop government meetings, admin sessions, brand
+            # Hard title filter, drop government meetings, admin sessions, brand
             # sweepstakes, and anything that is clearly not a family activity.
             # This is a second-line-of-defense after the AI prompt exclusions.
             if _is_excluded_by_title(event.title):
@@ -198,7 +198,7 @@ def publish_direct(events: list[RawEvent]) -> int:
             #   1. Source is an aggregator domain (can't use their URL as CTA)
             #   2. start_at time is midnight (AI couldn't find the real event time)
             #   3. No registration_url found (users have nowhere to go)
-            # These events have wrong/missing times AND no CTA — publishing them
+            # These events have wrong/missing times AND no CTA, publishing them
             # damages site credibility (e.g. "Celebrate Reston at 12:00 AM").
             if registration_url is None and _is_aggregator(source_url):
                 start_dt = event.start_at
@@ -206,7 +206,7 @@ def publish_direct(events: list[RawEvent]) -> int:
                 start_min  = start_dt.minute if hasattr(start_dt, 'minute') else 0
                 if start_hour == 0 and start_min == 0:
                     logger.warning(
-                        "Dropping ghost event '%s' from %s — aggregator source, "
+                        "Dropping ghost event '%s' from %s, aggregator source, "
                         "midnight time, no registration URL",
                         event.title, source_url,
                     )
@@ -251,7 +251,7 @@ def publish_direct(events: list[RawEvent]) -> int:
 
         except urllib.error.HTTPError as exc:
             if exc.code == 409:
-                # Slug conflict — the same event (same title+date) already exists
+                # Slug conflict, the same event (same title+date) already exists
                 # from a different source. Try to upgrade the existing row if this
                 # source has better data: a real registration_url or a non-midnight time.
                 event_slug = row.get("slug", "")
@@ -297,7 +297,7 @@ def publish_direct(events: list[RawEvent]) -> int:
                     except Exception as patch_exc:
                         logger.debug("Slug-conflict patch failed for '%s': %s", event.title, patch_exc)
                 else:
-                    logger.debug("Slug conflict for '%s' — existing data is already as good", event.title)
+                    logger.debug("Slug conflict for '%s', existing data is already as good", event.title)
                 upserted += 1
                 continue
             body_snippet = exc.read(300).decode(errors="replace")
@@ -349,7 +349,7 @@ def publish(events: list[RawEvent], queue_url: str) -> int:
             if batch_fail:
                 for failure in resp.get("Failed", []):
                     logger.error(
-                        "SQS publish failed for entry %s: %s — %s",
+                        "SQS publish failed for entry %s: %s, %s",
                         failure["Id"],
                         failure["Code"],
                         failure["Message"],

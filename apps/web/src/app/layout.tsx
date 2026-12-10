@@ -7,7 +7,7 @@ import './globals.css'
 
 export const metadata: Metadata = {
   title: {
-    default:  'NovaKidLife — Family Events in Northern Virginia',
+    default:  'NovaKidLife, Family Events in Northern Virginia',
     template: '%s | NovaKidLife',
   },
   description:
