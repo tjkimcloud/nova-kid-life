@@ -136,7 +136,7 @@ resource "aws_iam_role_policy_attachment" "api_ssm" {
 
 resource "aws_lambda_function" "api" {
   function_name    = "${local.name_prefix}-api"
-  description      = "NovaKidLife REST API — 15 endpoints"
+  description      = "NovaKidLife REST API, 15 endpoints"
   role             = aws_iam_role.api.arn
   runtime          = var.lambda_runtime
   handler          = "handler.handler"
@@ -215,7 +215,7 @@ resource "aws_iam_role_policy" "events_scraper_sqs" {
 
 resource "aws_lambda_function" "events_scraper" {
   function_name    = "${local.name_prefix}-events-scraper"
-  description      = "3-tier event scraper — 59 sources, daily via EventBridge"
+  description      = "3-tier event scraper, 59 sources, daily via EventBridge"
   role             = aws_iam_role.events_scraper.arn
   runtime          = var.lambda_runtime
   handler          = "handler.handler"
@@ -285,7 +285,7 @@ resource "aws_iam_role_policy" "image_gen_s3" {
 
 resource "aws_lambda_function" "image_gen" {
   function_name    = "${local.name_prefix}-image-gen"
-  description      = "AI image generation pipeline — Imagen 3 → DALL-E 3 fallback"
+  description      = "AI image generation pipeline, Imagen 3 → DALL-E 3 fallback"
   role             = aws_iam_role.image_gen.arn
   runtime          = var.lambda_runtime
   handler          = "handler.handler"
@@ -345,7 +345,7 @@ resource "aws_iam_role_policy_attachment" "content_generator_ssm" {
 
 resource "aws_lambda_function" "content_generator" {
   function_name    = "${local.name_prefix}-content-generator"
-  description      = "Blog post generator — GPT-4o-mini weekend/week-ahead roundups"
+  description      = "Blog post generator, GPT-4o-mini weekend/week-ahead roundups"
   role             = aws_iam_role.content_generator.arn
   runtime          = var.lambda_runtime
   handler          = "handler.handler"
@@ -389,12 +389,12 @@ resource "aws_lambda_permission" "eventbridge_invoke_content_generator_week_ahea
 }
 
 # ── Social Poster Lambda ──────────────────────────────────────────────────────
-# Deferred — social posting via direct platform APIs when ready (no Ayrshare cost).
+# Deferred, social posting via direct platform APIs when ready (no Ayrshare cost).
 # SQS social queue stays active (scraper writes to it). Lambda re-added in future session.
 # To re-enable: uncomment this block and run terraform apply.
 
 # ── Scheduler Lambda ──────────────────────────────────────────────────────────
-# Stub function — EventBridge targets events-scraper directly.
+# Stub function, EventBridge targets events-scraper directly.
 # Reserved for future multi-step orchestration (e.g. fan-out, rate control).
 
 resource "aws_iam_role" "scheduler" {
@@ -409,7 +409,7 @@ resource "aws_iam_role_policy_attachment" "scheduler_basic_execution" {
 
 resource "aws_lambda_function" "scheduler" {
   function_name    = "${local.name_prefix}-scheduler"
-  description      = "EventBridge trigger stub — future orchestration"
+  description      = "EventBridge trigger stub, future orchestration"
   role             = aws_iam_role.scheduler.arn
   runtime          = var.lambda_runtime
   handler          = "handler.handler"
@@ -473,7 +473,7 @@ resource "aws_cloudwatch_log_group" "lambda_quality_agent" {
 
 resource "aws_lambda_function" "quality_agent" {
   function_name    = "${local.name_prefix}-quality-agent"
-  description      = "Post-scrape quality filter — removes off-NoVA events, scores sources"
+  description      = "Post-scrape quality filter, removes off-NoVA events, scores sources"
   role             = aws_iam_role.quality_agent.arn
   runtime          = var.lambda_runtime
   handler          = "handler.handler"
@@ -537,7 +537,7 @@ resource "aws_cloudwatch_log_group" "lambda_orchestrator" {
 
 resource "aws_lambda_function" "orchestrator" {
   function_name    = "${local.name_prefix}-orchestrator"
-  description      = "Weekly autoresearch loop — metrics, source health, content recommendations"
+  description      = "Weekly autoresearch loop, metrics, source health, content recommendations"
   role             = aws_iam_role.orchestrator.arn
   runtime          = var.lambda_runtime
   handler          = "handler.handler"

@@ -64,7 +64,7 @@ output "lambda_image_gen_arn" {
   value       = aws_lambda_function.image_gen.arn
 }
 
-# Social poster ARN output removed — Lambda deferred
+# Social poster ARN output removed, Lambda deferred
 
 # ── SQS ───────────────────────────────────────────────────────────────────────
 

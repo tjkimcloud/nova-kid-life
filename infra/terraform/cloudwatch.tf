@@ -1,13 +1,13 @@
 # ── CloudWatch ────────────────────────────────────────────────────────────────
 #
 # Resources:
-#   SNS topic + email subscription  — alarm notifications
-#   Lambda log groups               — 5 functions, 30-day retention
-#   Lambda error alarms             — 5 functions
-#   Lambda duration alarms          — scraper + image-gen (long-running)
-#   SQS DLQ depth alarms            — events-dlq + social-dlq
-#   API Gateway 5xx alarm           — API error rate
-#   Dashboard                       — unified ops view
+#   SNS topic + email subscription , alarm notifications
+#   Lambda log groups              , 5 functions, 30-day retention
+#   Lambda error alarms            , 5 functions
+#   Lambda duration alarms         , scraper + image-gen (long-running)
+#   SQS DLQ depth alarms           , events-dlq + social-dlq
+#   API Gateway 5xx alarm          , API error rate
+#   Dashboard                      , unified ops view
 
 # ── SNS ───────────────────────────────────────────────────────────────────────
 
@@ -39,7 +39,7 @@ resource "aws_cloudwatch_log_group" "lambda_image_gen" {
   retention_in_days = 30
 }
 
-# Social poster log group — deferred (Lambda removed, re-add when social posting is implemented)
+# Social poster log group, deferred (Lambda removed, re-add when social posting is implemented)
 # resource "aws_cloudwatch_log_group" "lambda_social_poster" { ... }
 
 resource "aws_cloudwatch_log_group" "lambda_scheduler" {
@@ -124,7 +124,7 @@ resource "aws_cloudwatch_metric_alarm" "image_gen_duration" {
 
 resource "aws_cloudwatch_metric_alarm" "events_dlq_depth" {
   alarm_name          = "${local.name_prefix}-events-dlq-depth"
-  alarm_description   = "Messages in events DLQ — image-gen failures"
+  alarm_description   = "Messages in events DLQ, image-gen failures"
   comparison_operator = "GreaterThanOrEqualToThreshold"
   evaluation_periods  = 1
   metric_name         = "ApproximateNumberOfMessagesVisible"
@@ -144,7 +144,7 @@ resource "aws_cloudwatch_metric_alarm" "events_dlq_depth" {
 
 resource "aws_cloudwatch_metric_alarm" "social_dlq_depth" {
   alarm_name          = "${local.name_prefix}-social-dlq-depth"
-  alarm_description   = "Messages in social DLQ — social-poster failures"
+  alarm_description   = "Messages in social DLQ, social-poster failures"
   comparison_operator = "GreaterThanOrEqualToThreshold"
   evaluation_periods  = 1
   metric_name         = "ApproximateNumberOfMessagesVisible"

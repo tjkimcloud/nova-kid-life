@@ -1,7 +1,7 @@
 # ── SSM Parameter Store ───────────────────────────────────────────────────────
 #
 # All secrets are stored as SecureString parameters under /novakidlife/.
-# Values are initialized to "PLACEHOLDER" — update them manually after first
+# Values are initialized to "PLACEHOLDER", update them manually after first
 # `terraform apply` or via the deploy runbook:
 #
 #   aws ssm put-parameter --name /novakidlife/openai/api-key \

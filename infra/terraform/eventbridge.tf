@@ -55,10 +55,10 @@ resource "aws_cloudwatch_event_target" "quality_agent" {
 # ── Content Generator schedules ────────────────────────────────────────────────
 #
 # Weekend roundup: Thursday 8:00 PM EST = Friday 01:00 UTC
-#   cron(0 1 ? * FRI *) — fires every Friday at 01:00 UTC
+#   cron(0 1 ? * FRI *), fires every Friday at 01:00 UTC
 #
 # Week-ahead guide: Monday 6:00 AM EST = Monday 11:00 UTC
-#   cron(0 11 ? * MON *) — fires every Monday at 11:00 UTC
+#   cron(0 11 ? * MON *), fires every Monday at 11:00 UTC
 
 resource "aws_cloudwatch_event_rule" "content_generator_weekend" {
   name                = "${local.name_prefix}-content-generator-weekend"

@@ -13,7 +13,7 @@
 
 resource "aws_sqs_queue" "events_dlq" {
   name                       = "${local.name_prefix}-events-dlq"
-  message_retention_seconds  = 1209600 # 14 days — longer retention for dead letters
+  message_retention_seconds  = 1209600 # 14 days, longer retention for dead letters
   visibility_timeout_seconds = 30
   kms_master_key_id          = "alias/aws/sqs"
 
@@ -75,7 +75,7 @@ resource "aws_sqs_queue" "social" {
   }
 }
 
-# ── Queue policies — allow scraper Lambda to send messages ────────────────────
+# ── Queue policies, allow scraper Lambda to send messages ────────────────────
 
 data "aws_iam_policy_document" "events_queue_policy" {
   statement {

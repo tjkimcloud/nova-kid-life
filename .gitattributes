@@ -18,7 +18,7 @@
 *.txt text eol=lf
 *.env text eol=lf
 
-# Binary files — no conversion
+# Binary files, no conversion
 *.png binary
 *.jpg binary
 *.jpeg binary

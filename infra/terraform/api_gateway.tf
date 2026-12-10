@@ -17,7 +17,7 @@ resource "aws_api_gateway_rest_api" "main" {
 
 # ── Resources ─────────────────────────────────────────────────────────────────
 
-# Root resource (/) — handles requests to the root path
+# Root resource (/), handles requests to the root path
 resource "aws_api_gateway_method" "root" {
   rest_api_id   = aws_api_gateway_rest_api.main.id
   resource_id   = aws_api_gateway_rest_api.main.root_resource_id

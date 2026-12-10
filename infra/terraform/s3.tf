@@ -1,9 +1,9 @@
 # ── S3 Buckets ────────────────────────────────────────────────────────────────
 #
 # Three buckets:
-#   novakidlife-web    — Next.js static export (served via CloudFront)
-#   novakidlife-media  — WebP images / LQIP assets (served via media CDN)
-#   novakidlife-tfstate — Terraform remote state (bootstrapped manually, see main.tf)
+#   novakidlife-web   , Next.js static export (served via CloudFront)
+#   novakidlife-media , WebP images / LQIP assets (served via media CDN)
+#   novakidlife-tfstate, Terraform remote state (bootstrapped manually, see main.tf)
 
 # ── Web bucket ────────────────────────────────────────────────────────────────
 

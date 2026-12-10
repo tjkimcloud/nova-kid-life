@@ -138,7 +138,7 @@ variable "sqs_message_retention_seconds" {
 }
 
 variable "sqs_visibility_timeout_seconds" {
-  description = "SQS visibility timeout — must be >= Lambda timeout"
+  description = "SQS visibility timeout, must be >= Lambda timeout"
   type        = number
   default     = 900
 }
